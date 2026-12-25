@@ -20,7 +20,8 @@
     const week = D.weeks.find((w) => w.n === D.site.currentWeek) || D.weeks[0];
     const list = `week-${week.n}`;
     const body = html`<header class="hero"><h1 tabindex="-1">간호대학생을 위한<br>「${D.site.course}」 영상&nbsp;큐레이션</h1>
-        <p>국내외 영상 ${D.videos.length}편을 골라 15주 수업과 주제별로 묶었습니다. 영상마다 요약과 토론 질문이 있습니다.</p></header>
+        <p>국내외 영상 ${D.videos.length}편을 골라 15주 수업과 주제별로 묶었습니다. 영상마다 요약과 토론 질문이 있습니다.</p>
+        ${D.latest.at ? html`<p class="hero-date">최종 영상 수집일: <time datetime="${D.latest.at.slice(0, 10)}">${U.dateText(D.latest.at.slice(0, 10))}</time></p>` : ''}</header>
       <form class="filters home-filters"><div class="chips" role="radiogroup" aria-label="주제">${chip('', '전체')}${Object.entries(D.site.topics).map(([k, t]) => chip(k, t))}</div>
         ${U.select('lang', '언어', VOICE)}${U.select('level', '수준', LEVELS)}${U.select('size', '길이', LENGTHS)}${U.select('sort', '정렬', { views: '조회수 순', short: '짧은 순' }, '최신순')}</form>
       <div class="shelves">${U.shelf('추천 영상', '', D.videos.filter((v) => v.pick).slice(0, 8))}${U.shelf('이어서 보기', '', unfinished())}${U.shelf(`이번 주: ${week.title}`, '', U.playlist(list).videos, list)}
