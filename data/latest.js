@@ -1,7 +1,47 @@
 // 자동으로 만들어지는 파일입니다. 직접 고치지 마세요. (만드는 법: README.md)
 AIN.data.latest = {
- "at": "2026-12-25 11:37",
+ "at": "2026-12-26 07:31",
  "items": [
+  {
+   "id": "y-nLtkTQXyOYI",
+   "kind": "video",
+   "region": "kr",
+   "date": "2026-12-26",
+   "org": "MBCNEWS",
+   "title": "\"은밀한 촬영으로 사생활 침해\"..네덜란드, AI 안경 판매 중단..각국 확산 - [핫이슈PLAY] MBC뉴스 2026년 12월 25일",
+   "url": "https://www.youtube.com/watch?v=nLtkTQXyOYI",
+   "yt": "nLtkTQXyOYI"
+  },
+  {
+   "id": "y-KGK13XI4F9g",
+   "kind": "video",
+   "region": "kr",
+   "date": "2026-12-26",
+   "org": "YTN",
+   "title": "AI의 무한 진화, 미래의 주인은 누구인가 [더 프롬프트+] EP.4 | YTN",
+   "url": "https://www.youtube.com/watch?v=KGK13XI4F9g",
+   "yt": "KGK13XI4F9g"
+  },
+  {
+   "id": "y-O6OdPVz-XAc",
+   "kind": "video",
+   "region": "kr",
+   "date": "2026-12-26",
+   "org": "YTN",
+   "title": "삼성·LG·현대차, 'AI·로봇'으로 새해 연다! / YTN",
+   "url": "https://www.youtube.com/watch?v=O6OdPVz-XAc",
+   "yt": "O6OdPVz-XAc"
+  },
+  {
+   "id": "y-TGdBCAXS3tw",
+   "kind": "video",
+   "region": "int",
+   "date": "2026-12-26",
+   "org": "TED",
+   "title": "If you want to work in the AI space, learn more about language models #TEDTalks",
+   "url": "https://www.youtube.com/watch?v=TGdBCAXS3tw",
+   "yt": "TGdBCAXS3tw"
+  },
   {
    "id": "y-qll4qdTESbE",
    "kind": "video",
@@ -114,16 +154,6 @@ AIN.data.latest = {
    "url": "https://zdnet.co.kr/view/?no=20261225072141"
   },
   {
-   "id": "y-nLtkTQXyOYI",
-   "kind": "video",
-   "region": "kr",
-   "date": "2026-12-25",
-   "org": "MBCNEWS",
-   "title": "\"은밀한 촬영으로 사생활 침해\"..네덜란드, AI 안경 판매 중단..각국 확산 - [핫이슈PLAY] MBC뉴스 2026년 12월 25일",
-   "url": "https://www.youtube.com/watch?v=nLtkTQXyOYI",
-   "yt": "nLtkTQXyOYI"
-  },
-  {
    "id": "y-KOmqDskhB_Q",
    "kind": "video",
    "region": "kr",
@@ -167,7 +197,7 @@ AIN.data.latest = {
    "region": "kr",
    "date": "2026-12-25",
    "org": "AI타임스",
-   "title": "미국, 빅테크의 AI 스타트업 우회 인수에 제동...기술·인력 확보도 신고 대상",
+   "title": "미국, 빅테크 AI 스타트업 우회 인수에 제동...기술·인력도 신고 대상",
    "url": "https://www.aitimes.com/news/articleView.html?idxno=218859"
   },
   {
@@ -194,7 +224,7 @@ AIN.data.latest = {
    "region": "kr",
    "date": "2026-12-25",
    "org": "AI타임스",
-   "title": "오픈AI, 미공개 모델 7종 성능 공개...수면 위로 드러나는 '내부 AI' 경쟁",
+   "title": "오픈AI, 내부 모델 7종 성능 공개...드러나는 '내부 AI' 경쟁",
    "url": "https://www.aitimes.com/news/articleView.html?idxno=218861"
   },
   {
@@ -221,7 +251,7 @@ AIN.data.latest = {
    "region": "kr",
    "date": "2026-12-25",
    "org": "AI타임스",
-   "title": "[12월24일] 크리스마스에 다시 불거진 AI 슬롭...음식은 다르다",
+   "title": "[12월24일] 크리스마스 마켓 흔든 AI 슬롭…“음식은 진짜여야 한다”",
    "url": "https://www.aitimes.com/news/articleView.html?idxno=218829"
   },
   {
@@ -232,6 +262,78 @@ AIN.data.latest = {
    "org": "AI타임스",
    "title": "트럼프, AI 칩 중국 수출 규제법 서명키로...보복 경고에도 강행",
    "url": "https://www.aitimes.com/news/articleView.html?idxno=218855"
+  },
+  {
+   "id": "https://www.aitimes.com/news/articleView.html?idxno=218871",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-25",
+   "org": "AI타임스",
+   "title": "오픈AI, 첫 AI 기기 오프라인 판매 준비...한국서도 인력 채용",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=218871"
+  },
+  {
+   "id": "https://www.aitimes.com/news/articleView.html?idxno=218870",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-25",
+   "org": "AI타임스",
+   "title": "MS, 해커와 AI 에이전트의 실제 대화 공개...5일간 AI 비용은 30달러",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=218870"
+  },
+  {
+   "id": "https://www.aitimes.com/news/articleView.html?idxno=218854",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-25",
+   "org": "AI타임스",
+   "title": "[AI 이슈트렌드] 조희대 탄핵 반발 속 공공기관 지방 이전·에일리 이혼 주목",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=218854"
+  },
+  {
+   "id": "https://www.etnews.com/20261225000143",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-25",
+   "org": "전자신문",
+   "title": "휴가 없는 AI 해커에…호주, 연말연시 정부 온라인서비스 중단",
+   "url": "https://www.etnews.com/20261225000143"
+  },
+  {
+   "id": "https://zdnet.co.kr/view/?no=20261225143351",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-25",
+   "org": "ZDNet Korea",
+   "title": "\"사람 상담원 연결해 주세요\"…美 캘리포니아, AI 고객센터에 제동",
+   "url": "https://zdnet.co.kr/view/?no=20261225143351"
+  },
+  {
+   "id": "https://zdnet.co.kr/view/?no=20261225114738",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-25",
+   "org": "ZDNet Korea",
+   "title": "韓 공무원이 만든 법령 검색·공문서 처리 도구, 챗GPT 공식 플러그인 등재",
+   "url": "https://zdnet.co.kr/view/?no=20261225114738"
+  },
+  {
+   "id": "https://zdnet.co.kr/view/?no=20261224223949",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-25",
+   "org": "ZDNet Korea",
+   "title": "옥타브 CPO \"한국 산업 AI 경쟁력, 제조 현장에 있다\"",
+   "url": "https://zdnet.co.kr/view/?no=20261224223949"
+  },
+  {
+   "id": "https://zdnet.co.kr/view/?no=20261225103413",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-25",
+   "org": "ZDNet Korea",
+   "title": "한국 AI안전연구소, 모델 42종 평가했지만…출시 전 점검 '0건'",
+   "url": "https://zdnet.co.kr/view/?no=20261225103413"
   },
   {
    "id": "p-43239264",
@@ -331,33 +433,6 @@ AIN.data.latest = {
    "doi": "10.1126/science.ael6556"
   },
   {
-   "id": "https://www.aitimes.com/news/articleView.html?idxno=218833",
-   "kind": "news",
-   "region": "kr",
-   "date": "2026-12-24",
-   "org": "AI타임스",
-   "title": "오픈AI '닷츠', 이제 회의도 듣는다...후속 업무 알아서 준비",
-   "url": "https://www.aitimes.com/news/articleView.html?idxno=218833"
-  },
-  {
-   "id": "https://www.aitimes.com/news/articleView.html?idxno=218843",
-   "kind": "news",
-   "region": "kr",
-   "date": "2026-12-24",
-   "org": "AI타임스",
-   "title": "오픈AI, 금융용 챗GPT에 'GPT-6.3 아스트라' 적용...MS 오피스 연동 강화",
-   "url": "https://www.aitimes.com/news/articleView.html?idxno=218843"
-  },
-  {
-   "id": "https://www.aitimes.com/news/articleView.html?idxno=218850",
-   "kind": "news",
-   "region": "kr",
-   "date": "2026-12-24",
-   "org": "AI타임스",
-   "title": "앤트로픽, AI로 오픈소스 취약점 등 8만5000건 보고...25% 수정",
-   "url": "https://www.aitimes.com/news/articleView.html?idxno=218850"
-  },
-  {
    "id": "https://www.etnews.com/20261224000220",
    "kind": "news",
    "region": "kr",
@@ -428,15 +503,6 @@ AIN.data.latest = {
    "org": "전자신문",
    "title": "HDC랩스, 독자적인 AI 홈 에이전트 모델로 공동주택 AX경쟁력 강화",
    "url": "https://www.etnews.com/20261224000163"
-  },
-  {
-   "id": "https://www.etnews.com/20261224000135",
-   "kind": "news",
-   "region": "kr",
-   "date": "2026-12-24",
-   "org": "전자신문",
-   "title": "링키솔루션, AI 업무 플랫폼 '마이두'로 업무 혁신 시장 공략",
-   "url": "https://www.etnews.com/20261224000135"
   },
   {
    "id": "https://zdnet.co.kr/view/?no=20261224094646",
@@ -1045,42 +1111,6 @@ AIN.data.latest = {
    "org": "ScienceDaily",
    "title": "AI reveals why deadly brain cancer may be so difficult to stop",
    "url": "https://www.sciencedaily.com/releases/2026/11/261129014723.htm"
-  },
-  {
-   "id": "https://news.mit.edu/2026/children-ai-and-chatbots-1201",
-   "kind": "news",
-   "region": "int",
-   "date": "2026-12-02",
-   "org": "MIT News",
-   "title": "Children, AI, and chatbots",
-   "url": "https://news.mit.edu/2026/children-ai-and-chatbots-1201"
-  },
-  {
-   "id": "https://www.sciencedaily.com/releases/2026/11/261129014725.htm",
-   "kind": "news",
-   "region": "int",
-   "date": "2026-12-01",
-   "org": "ScienceDaily",
-   "title": "A tiny electronic device that learns like the brain could transform AI",
-   "url": "https://www.sciencedaily.com/releases/2026/11/261129014725.htm"
-  },
-  {
-   "id": "https://www.sciencedaily.com/releases/2026/11/261128193125.htm",
-   "kind": "news",
-   "region": "int",
-   "date": "2026-12-01",
-   "org": "ScienceDaily",
-   "title": "Princeton scientists build a computer with living brain cells that could transform AI",
-   "url": "https://www.sciencedaily.com/releases/2026/11/261128193125.htm"
-  },
-  {
-   "id": "https://news.mit.edu/2026/new-model-helps-ai-and-humans-team-up-effectively-1130",
-   "kind": "news",
-   "region": "int",
-   "date": "2026-11-30",
-   "org": "MIT News",
-   "title": "A new model helps AI and humans team up effectively",
-   "url": "https://news.mit.edu/2026/new-model-helps-ai-and-humans-team-up-effectively-1130"
   },
   {
    "id": "y-IAvy0eL1cqs",
