@@ -27,9 +27,9 @@
       ${weeks.length ? html`<h2>주차 학습</h2><ul class="links">${weeks.map((w) => html`<li><a href="#/week/${w.n}">${w.n}주 ${w.title}</a></li>`)}</ul>` : ''}
       ${words.length ? html`<h2>용어</h2><dl class="glossary">${words.map(AIN.ui.term)}</dl>` : ''}
       ${res.length ? html`<h2>소식, 논문, 도구</h2>${res.map((x) => U.resource(x))}` : ''}`
-      : U.empty('찾은 자료가 없습니다. 더 짧은 낱말로 검색하거나 주차 학습에서 찾아보세요.');
+      : U.empty('찾은 자료가 없습니다. 더 짧은 낱말로 검색하거나 15주 로드맵에서 찾아보세요.');
     return { title: '검색', body: U.page(`"${q}" 검색 결과`, `${total}개를 찾았습니다.`, body) };
   };
 
-  V.missing = () => ({ title: '찾을 수 없는 화면', body: U.page('찾을 수 없는 화면입니다', '주소가 바뀌었거나 잘못 입력되었습니다.', html`<p class="row"><a class="btn" href="#/">홈으로</a><a class="btn ghost" href="#/weeks">15주 학습 경로 보기</a></p>`) });
+  V.missing = () => ({ title: '찾을 수 없는 화면', body: U.page('찾을 수 없는 화면입니다', '주소가 바뀌었거나 잘못 입력되었습니다.', html`<p class="row"><a class="btn" href="#/">홈으로</a><a class="btn ghost" href="#/weeks">15주 로드맵 보기</a></p>`) });
 })();

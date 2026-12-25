@@ -21,11 +21,10 @@
     const list = `week-${week.n}`;
     const body = html`<header class="hero"><div><h1 tabindex="-1">간호대학생을 위한<br>「${D.site.course}」 영상&nbsp;큐레이션</h1>
         <p>국내외 영상 ${D.videos.length}편을 골라 15주 수업과 주제별로 묶었습니다. 영상마다 요약과 토론 질문이 있습니다.</p></div>
-        <div class="hero-actions"><a class="btn" href="${U.watchUrl(U.playlist(list).videos[0], list)}">${U.icon('play')}${week.n}주 영상 보기</a>${AIN.news.button()}</div></header>
+        <a class="btn" href="${U.watchUrl(U.playlist(list).videos[0], list)}">${U.icon('play')}${week.n}주 영상 보기</a></header>
       <form class="filters home-filters"><div class="chips" role="radiogroup" aria-label="주제">${chip('', '전체')}${Object.entries(D.site.topics).map(([k, t]) => chip(k, t))}</div>
         ${U.select('lang', '언어', VOICE)}${U.select('level', '수준', LEVELS)}${U.select('size', '길이', LENGTHS)}${U.select('sort', '정렬', { views: '조회수 순', short: '짧은 순' }, '최신순')}</form>
-      <div class="shelves">${U.shelf('이어서 보기', '', unfinished())}${U.shelf(`이번 주: ${week.title}`, '', U.playlist(list).videos, list)}
-        ${AIN.news.strip()}
+      <div class="shelves">${U.shelf('추천 영상', '', D.videos.filter((v) => v.pick).slice(0, 8))}${U.shelf('이어서 보기', '', unfinished())}${U.shelf(`이번 주: ${week.title}`, '', U.playlist(list).videos, list)}
         ${U.shelf('AI와 인류의 미래', 'AGI와 초지능의 뜻부터 경고와 반론까지', U.playlist('agi').videos.concat(U.playlist('debate').videos.slice(0, 4), U.playlist('future').videos))}
         </div>
       <section class="shelf"><h2>모든 영상 <small class="count" role="status"></small></h2><div class="results"></div></section>`;
@@ -38,7 +37,6 @@
         root.querySelector('.count').textContent = `${found.length}편`;
         root.querySelector('.results').innerHTML = String(found.length ? U.grid(found) : U.empty('조건에 맞는 영상이 없습니다. 조건을 하나씩 "전체"로 바꿔 보세요.'));
       };
-      AIN.news.bind(root);
       form.addEventListener('input', update);
       form.addEventListener('submit', (e) => e.preventDefault());
       update();

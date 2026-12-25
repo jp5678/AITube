@@ -105,3 +105,14 @@ test('이전 판의 저장 기록을 새 형식으로 옮긴다', () => {
   const s = store.create(memory({ 'aitube-nursing': '{"saved":["v-1","r-1"],"watched":["v-2"]}' })).get();
   same(s.later, ['v-1']); same(s.saved, ['r-1']); same(Object.keys(s.history), ['v-2']);
 });
+test('다른 탭에서 적은 기록을 다시 읽어 덮어쓰지 않는다', () => {
+  const box = {};
+  const shared = { getItem: (k) => (k in box ? box[k] : null), setItem: (k, v) => { box[k] = v; } };
+  const A = load(['js/core.js', 'js/store.js']);
+  const one = A.store.create(shared);
+  const two = A.store.create(shared);
+  one.setNote(1, '첫 탭의 메모');
+  two.sync();
+  two.setNote(2, '둘째 탭의 메모');
+  assert.deepEqual({ ...A.store.create(shared).get().notes }, { 1: '첫 탭의 메모', 2: '둘째 탭의 메모' });
+});

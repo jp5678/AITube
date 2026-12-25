@@ -37,9 +37,14 @@ AIN.ui = (function () {
   };
   const thumb = (v) => html`<span class="thumb"><img src="https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="badge ${v.sub ? '' : 'badge-ko'}">${v.sub ? SUB[v.sub] : LANG[v.lang]}</span><span class="time">${duration(v.sec)}</span>${watched(v)}</span>`;
   const watchUrl = (v, list) => `#/watch/${v.id}${list ? `?list=${list}` : ''}`;
+  // 등록한 영상은 조회수나 게시일을 모를 수 있다. 모르면 표시하지 않는다.
+  const seen = (v) => (v.views ? `조회수 ${compact(v.views)}회` : '');
+  const when = (v) => (v.date ? ago(v.date) : '');
+  const pick = (v) => (v.pick ? html` <span class="pick">교수 추천</span>` : '');
+  const facts = (list) => list.filter(Boolean).map((x) => html`<span>${x}</span>`);
   const video = (v, list) => html`<article class="video"><a href="${watchUrl(v, list)}">${thumb(v)}<h3>${v.title}</h3></a>
-    <p class="channel">${v.channel}${v.by ? html` <span class="by">${v.by}</span>` : ''}</p>
-    <p class="meta"><span>조회수 ${compact(v.views)}회</span><span>${ago(v.date)}</span><span>${v.level}</span></p></article>`;
+    <p class="channel">${v.channel}${v.by ? html` <span class="by">${v.by}</span>` : ''}${pick(v)}</p>
+    <p class="meta">${facts([seen(v), when(v), v.level])}</p></article>`;
   const grid = (videos, list) => html`<div class="video-grid">${videos.map((v) => video(v, list))}</div>`;
   const shelf = (title, note, videos, list) => (videos.length ? html`<section class="shelf"><h2>${title}${note ? html` <small>${note}</small>` : ''}</h2><div class="video-grid lane">${videos.map((v) => video(v, list))}</div></section>` : '');
 
@@ -93,5 +98,5 @@ AIN.ui = (function () {
     return p ? { ...p, videos: p.videos.map((v) => D.videos.find((x) => x.id === v)).filter(Boolean) } : null;
   }
 
-  return { icon, page, link, empty, toggle, LABELS, resource, video, grid, shelf, thumb, watchUrl, playlist, select, searchField, liveList, privacyNotice, copyAndSay, say, dateText, LANG, SUB, REGION, NEAR_END };
+  return { seen, when, pick, facts, icon, page, link, empty, toggle, LABELS, resource, video, grid, shelf, thumb, watchUrl, playlist, select, searchField, liveList, privacyNotice, copyAndSay, say, dateText, LANG, SUB, REGION, NEAR_END };
 })();

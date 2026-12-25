@@ -25,7 +25,7 @@ AIN.core = (function () {
   }
   const filter = (items, conditions) => items.filter((item) =>
     Object.entries(conditions).every(([k, v]) => !v || item[k] === v));
-  const newest = (items) => [...items].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  const newest = (items) => [...items].sort((a, b) => (b.date || b.added || '').localeCompare(a.date || a.added || ''));
 
   function grade(questions, answers) {
     const results = questions.map((q, i) => answers[i] === q[2]);

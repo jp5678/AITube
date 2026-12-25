@@ -108,7 +108,7 @@
     const res = D.resources.filter((r) => st.saved.includes(r.id));
     const body = html`${AIN.chart(st)}
       <p>15주 중 <strong>${st.done.length}주</strong>를 마쳤고, 영상 <strong>${Object.keys(st.history).length}편</strong>을 열어 보았습니다.</p>
-      <section class="shelf"><h2>저장한 소식과 논문</h2>${res.length ? res.map((r) => U.resource(r)) : U.empty('저장한 자료가 없습니다. 최신 동향에서 "저장"을 누르면 여기에 모입니다.')}</section>
+      <section class="shelf"><h2>저장한 자료</h2>${res.length ? res.map((r) => U.resource(r)) : U.empty('저장한 자료가 없습니다. 최신 동향이나 학습 도구에서 "저장"을 누르면 여기에 모입니다.')}</section>
       <section class="shelf"><h2>기록 관리</h2><p>기록은 지금 쓰는 브라우저에만 저장됩니다. 다른 기기로 옮겨지지 않으며, 공용 컴퓨터를 썼다면 마친 뒤 지우세요.</p><p class="row"><button type="button" class="btn" data-export>기록 내려받기</button><button type="button" class="btn danger" data-reset>기록 모두 지우기</button></p></section>`;
     return { title: '내 학습', body: U.page('내 학습', '', body), mount: (root) => {
       AIN.chart.place(root);
@@ -123,7 +123,7 @@
   };
 
   V.about = () => ({ title: '사이트 안내', body: U.page('사이트 안내', `${D.site.audience} 「${D.site.course}」 수업을 돕는 사이트입니다.`, html`
-    <section><h2>자료를 고른 기준</h2><p>정부와 국제기구의 문서, 학술지 논문, 병원 현장을 다룬 보도를 우선했습니다. 자료마다 발행일, 확인일, 실제로 확인한 범위를 적었습니다. 소식은 자동으로 갱신되지 않으며 마지막 확인일은 ${U.dateText(D.site.checked)}입니다.</p></section>
+    <section><h2>자료를 고른 기준</h2><p>정부와 국제기구의 문서, 학술지 논문, 병원 현장을 다룬 보도를 우선했습니다. 자료마다 발행일, 확인일, 실제로 확인한 범위를 적었습니다. 읽을 자료를 마지막으로 확인한 날은 ${U.dateText(D.site.checked)}입니다. 최신 동향의 뉴스와 영상은 날마다 자동으로 모으며, "교수 추천" 영상은 교수자가 직접 골랐습니다.</p></section>
     <section><h2>알아 둘 한계</h2><ul class="points"><li>논문 소개는 대부분 PubMed의 초록을 바탕으로 썼습니다. 과제에 인용하려면 원문을 읽으세요.</li><li>영상 소개는 제목과 설명란을 바탕으로 썼습니다. 영상 속 주장도 확인하며 보세요.</li><li>조회수는 확인일 기준이며 자동으로 바뀌지 않습니다. "자동 번역 자막"은 YouTube가 기계로 번역한 것이라 틀릴 수 있습니다.</li><li>AI 기업이나 제품 회사가 만든 영상에는 제작 주체를 표시했습니다.</li><li>병원과 회사가 밝힌 효과는 독립적으로 검증된 결과가 아닐 수 있습니다.</li><li>요약과 문제 작성에 생성형 AI의 도움을 받았습니다. 틀린 내용을 찾으면 담당 교수자에게 알려 주세요.</li></ul></section>
     <section><h2>안전</h2><p>이 사이트는 교육용입니다. 실제 환자의 간호는 처방, 기관 지침, 담당 의료진의 판단을 따르세요. 마음이 힘들 때는 자살예방 상담전화 109, 긴급한 상황에는 119로 연락하세요.</p></section>
     <section><h2>개인정보</h2><p>가입이 없고 학습 기록을 서버로 보내지 않습니다. 영상 미리보기 그림과 재생 화면은 YouTube에서 불러오므로 접속 정보가 YouTube에 전달될 수 있습니다.</p></section>

@@ -7,7 +7,6 @@
   const { tool, ...TYPES } = { ...D.site.types, video: '영상' };
   const LOAD_LIMIT = 15000;
   const COLLECT_LIMIT = 60000;
-  const PER_REGION = 3; // 홈에 보여 줄 지역별 소식 수
 
   // 이미 골라 소개한 자료는 뺀다.
   function collected() {
@@ -18,7 +17,7 @@
   const trends = () => newest([...collected(), ...D.resources.filter((r) => r.type !== 'tool')]);
   const meta = (x) => html`<p class="meta"><span class="tag tag-${x.region}">${U.REGION[x.region]}</span><time datetime="${x.date}">${U.dateText(x.date)}</time><span>${x.org}</span><span>${TYPES[x.type]}</span></p>`;
   const row = (x) => (!x.kind ? U.resource(x) : html`<article class="entry fresh">${x.yt ? html`<a class="thumb" href="${x.url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://i.ytimg.com/vi/${x.yt}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></a>` : ''}
-    <div>${meta(x)}<h3>${U.link(x.url, x.title)}</h3></div></article>`);
+    <div>${meta(x)}<h3>${U.link(x.url, x.title)}</h3>${x.yt ? html`<p class="row"><a class="pill small" href="#/picks?yt=${x.yt}">${U.icon('picks')}<span>추천 영상으로 등록</span></a></p>` : ''}</div></article>`);
 
   // 수집 파일을 다시 읽는다. 파일로 연 화면에서도 되도록 script 태그를 쓴다.
   const reload = () => new Promise((resolve, reject) => {
@@ -71,15 +70,7 @@
       U.say(message(result));
     });
   }
-  // 홈: 국내와 해외 소식을 같은 수로, 매체가 겹치지 않게 고른다.
-  function headlines() {
-    const news = trends().filter((x) => x.type === 'news');
-    return ['kr', 'int'].flatMap((region) => news.filter((x) => x.region === region)
-      .filter((x, i, list) => list.findIndex((y) => y.org === x.org) === i).slice(0, PER_REGION));
-  }
-  const strip = () => html`<section class="shelf"><h2>국내외 AI 동향 <a href="#/news">모두 보기</a> <small>${D.latest.at}에 모음</small></h2>
-    <div class="news-strip">${headlines().map((x) => html`<article>${meta(x)}<h3>${U.link(x.url, x.title)}</h3></article>`)}</div></section>`;
-  AIN.news = { button, bind, strip, headlines, message };
+  AIN.news = { message };
 
   V.news = () => {
     const body = html`<div class="row update-bar">${button()}<p class="checked">뉴스와 영상을 마지막으로 모은 때: ${D.latest.at}</p></div>

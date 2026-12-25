@@ -14,14 +14,10 @@ test('메뉴에서 새 자료와 용어집을 뺐고, 예전 새 자료 주소�
   assert.equal(AIN.views.latest().title, '국내외 AI 동향');
   assert.equal(AIN.views.glossary, undefined);
 });
-test('홈과 동향 화면에 업데이트 단추가 하나씩 있다', () => {
-  ['home', 'news'].forEach((name) => assert.equal((String(AIN.views[name]().body).match(/data-update/g) || []).length, 1, name));
+test('업데이트 단추는 동향 화면에만 하나 있다', () => {
+  [['home', 0], ['news', 1]].forEach(([name, n]) => assert.equal((String(AIN.views[name]().body).match(/data-update/g) || []).length, n, name));
 });
-test('홈 동향은 국내와 해외를 함께, 매체가 겹치지 않게 보여 준다', () => {
-  const list = AIN.news.headlines();
-  ['kr', 'int'].forEach((r) => assert.ok(list.filter((x) => x.region === r).length >= 2, r));
-  assert.equal(new Set(list.map((x) => x.region + x.org)).size, list.length);
-});
+test('홈에는 동향 소식을 두지 않는다', () => assert.doesNotMatch(String(AIN.views.home().body), /국내외 AI 동향/));
 test('업데이트 안내: 새로 모으지 못한 뉴스는 모은 때를 밝힌다', () => {
   const say = (x) => AIN.news.message({ all: false, added: 0, papersOk: true, fileOk: true, at: '2026-12-25 11:19', ...x });
   assert.equal(say({ all: true, added: 3 }), '새 자료 3개를 추가했습니다.');
@@ -62,4 +58,10 @@ test('15주 로드맵에는 퀴즈 단추가 없다', () => assert.doesNotMatch(
 test('푸터에 저작권 문구가 있다', () => {
   const footer = page.match(/<footer[\s\S]*<\/footer>/)[0];
   ['© 2026 제프리 교수 · 청암대학교 간호학과. All rights reserved.', '소개된 영상의 저작권은 각 제작자와 채널에 있으며, 영상은 YouTube에서 재생됩니다.'].forEach((x) => assert.ok(footer.includes(x), x));
+});
+test('왼쪽 메뉴에 추천 영상이 있고 등록 칸은 그 화면 안에 있다', () => {
+  const menu = page.match(/<nav id="menu"[\s\S]*?<\/nav>/)[0];
+  assert.match(menu, /href="#\/picks"[^>]*title="추천 영상"/);
+  assert.doesNotMatch(page.match(/<footer[\s\S]*<\/footer>/)[0], /등록/);
+  assert.match(String(AIN.views.picks().body), /영상 등록하기 \(교수자용\)/);
 });

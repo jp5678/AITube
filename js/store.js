@@ -43,6 +43,7 @@ AIN.store = (function () {
     return {
       get: () => state,
       persistent: () => persistent,
+      sync: () => { state = read(); }, // 다른 탭에서 바꾼 기록을 다시 읽는다
       has: (list, id) => state[list].includes(id),
       toggle(list, id) {
         const on = state[list].includes(id);
@@ -62,5 +63,5 @@ AIN.store = (function () {
       reset: () => save(empty())
     };
   }
-  return { create };
+  return { KEY, create };
 })();

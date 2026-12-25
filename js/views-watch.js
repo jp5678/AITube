@@ -1,13 +1,13 @@
 // 영상 시청 화면
 (function () {
-  const { html, compact, ago, stamps, duration } = AIN.core;
+  const { html, stamps, duration } = AIN.core;
   const D = AIN.data;
   const U = AIN.ui;
   const SAVE_EVERY = 5; // 초
   const needsCaption = (v) => ['ko', 'auto'].includes(v.sub); // in은 화면에 이미 자막이 있다
   const isFile = () => location.protocol === 'file:';
 
-  const row = (v, list, current) => html`<li class="${current ? 'current' : ''}"><a href="${U.watchUrl(v, list)}" ${current ? html`aria-current="true"` : ''}>${U.thumb(v)}<span class="mini-text"><strong>${v.title}</strong><span>${v.channel}</span><span>조회수 ${compact(v.views)}회, ${ago(v.date)}</span></span></a></li>`;
+  const row = (v, list, current) => html`<li class="${current ? 'current' : ''}"><a href="${U.watchUrl(v, list)}" ${current ? html`aria-current="true"` : ''}>${U.thumb(v)}<span class="mini-text"><strong>${v.title}</strong><span>${v.channel}</span><span>${[U.seen(v), U.when(v)].filter(Boolean).join(', ')}</span></span></a></li>`;
 
   function related(v) {
     const weeks = D.weeks.filter((w) => w.videos.includes(v.id));
@@ -88,9 +88,9 @@
     const weeks = D.weeks.filter((w) => w.videos.includes(v.id));
     const body = html`<div class="watch"><div class="watch-main"><div class="player">${player(v, url)}</div>
       <h1 tabindex="-1">${v.title}</h1>
-      <div class="watch-bar"><p class="owner"><span class="avatar" aria-hidden="true">${v.channel.slice(0, 1)}</span><strong>${v.channel}</strong>${v.by ? html`<span class="by">${v.by}</span>` : ''}</p>
+      <div class="watch-bar"><p class="owner"><span class="avatar" aria-hidden="true">${v.channel.slice(0, 1)}</span><strong>${v.channel}</strong>${v.by ? html`<span class="by">${v.by}</span>` : ''}${U.pick(v)}</p>
         <div class="row">${U.toggle('liked', v.id)}${U.toggle('later', v.id)}${needsCaption(v) && !isFile() ? html`<button type="button" class="pill" data-korean>${U.icon('caption')}<span>한국어 자막</span></button>` : ''}${U.link(url, 'YouTube에서 보기', 'pill')}</div></div>
-      <section class="box"><p class="meta strong"><span>조회수 ${compact(v.views)}회</span><span>${ago(v.date)} (${U.dateText(v.date)})</span><span>${duration(v.sec)}</span><span>${v.level}</span><span>${v.sub ? `영어 음성, ${U.SUB[v.sub]}` : '한국어 음성'}</span></p>
+      <section class="box"><p class="meta strong">${U.facts([U.seen(v), v.date && `${U.when(v)} (${U.dateText(v.date)})`, duration(v.sec), v.level, v.sub ? `영어 음성, ${U.SUB[v.sub]}` : `${U.LANG[v.lang]} 음성`])}</p>
         <p>${v.summary}</p><p class="row">${weeks.map((w) => html`<a class="tag" href="#/week/${w.n}">${w.n}주 ${w.title}</a>`)}<a class="tag tag-int" href="#/topics">${D.site.topics[v.topic]}</a></p></section>
       ${v.topic === 'future' ? html`<aside class="box plain" role="note"><p>영상에 나오는 시기와 확률은 말하는 사람의 예측이며 확정된 사실이 아닙니다. 전문가의 의견도 크게 갈립니다. <a href="${U.watchUrl(U.playlist('debate').videos[0], 'debate')}">찬반 재생목록</a>으로 다른 주장도 들어 보세요.</p></aside>` : ''}
       <section class="box ask"><h2>토론 질문</h2><p>${v.ask}</p></section>

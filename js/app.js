@@ -68,7 +68,7 @@
     slim = !document.body.classList.contains('mini');
     fold(slim);
   });
-  narrow.addEventListener('change', () => { menu.classList.remove('open'); document.body.classList.remove('menu-open'); });
+  narrow.addEventListener('change', () => { menu.classList.remove('open'); document.body.classList.remove('menu-open'); menuButton.setAttribute('aria-expanded', String(!narrow.matches && !document.body.classList.contains('mini'))); });
   document.getElementById('search').addEventListener('submit', (e) => {
     e.preventDefault();
     location.hash = `#/search?q=${encodeURIComponent(new FormData(e.target).get('q').trim())}`;
@@ -89,6 +89,8 @@
     setTheme(dark);
     try { storage.setItem(THEME, dark ? 'dark' : 'light'); } catch (e) { console.warn('화면 설정을 저장하지 못했습니다.', e); }
   });
+  // 탭을 여러 개 열어도 서로의 기록을 지우지 않게 한다.
+  window.addEventListener('storage', (e) => { if (e.key === AIN.store.KEY || e.key === null) AIN.state.sync(); });
   window.addEventListener('hashchange', () => { AIN.render(); main.querySelector('h1').focus({ preventScroll: true }); });
   AIN.render();
 })();
