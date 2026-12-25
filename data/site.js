@@ -5,7 +5,6 @@ AIN.data.site = {
   name: 'AITube 간호',
   course: '디지털리터러시와 AI활용',
   repo: 'jp5678/AITube',      // 영상 등록 요청을 받는 GitHub 저장소
-  checked: '2026-12-25',      // 자료를 마지막으로 확인한 날
   currentWeek: 1,             // 홈 화면의 "이번 주"로 표시할 주차
   phases: [
     { id: 'base', name: '기초', from: 1, to: 5, note: '정보를 가려 읽고 AI의 원리를 이해합니다' },

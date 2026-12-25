@@ -13,7 +13,7 @@ h2 { font-size: 1.25rem; margin-bottom: .8rem; }
 h2 small { font-size: .9rem; font-weight: 400; color: var(--soft); margin-left: .4rem; }
 h2 a { font-size: .9rem; font-weight: 600; margin-left: .5rem; }
 h3 { font-size: 1.02rem; }
-p { margin: 0 0 .8rem; max-width: 46rem; }
+p { margin: 0 0 .8rem; }
 a { color: var(--accent); text-underline-offset: .2em; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }

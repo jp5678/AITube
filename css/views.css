@@ -45,7 +45,7 @@
 .path b { min-width: 2.2rem; font-size: 1.5rem; line-height: 1.2; color: var(--accent); text-align: right; }
 .path span span { display: block; color: var(--soft); }
 .stamp { font-style: normal; font-weight: 800; color: var(--red-text); border: 2px solid; border-radius: 4px; padding: 0 .6rem; margin: 0 .5rem; rotate: -4deg; white-space: nowrap; }
-.points { padding-left: 1.2rem; max-width: 46rem; }
+.points { padding-left: 1.2rem; }
 .points li { margin-bottom: .6rem; }
 .points li::marker { color: var(--accent); }
 .do { background: var(--tint); border-radius: 16px; padding: 1.3rem 1.5rem; }
@@ -60,9 +60,9 @@
 .note p { white-space: pre-wrap; }
 
 /* 퀴즈와 실습 */
-fieldset { margin: 0 0 1.6rem; padding: 0; border: 0; max-width: 46rem; }
+fieldset { margin: 0 0 1.6rem; padding: 0; border: 0; }
 legend { font-weight: 700; font-size: 1.08rem; padding: 0; margin-bottom: .5rem; }
-.option { display: flex; gap: .7rem; padding: .6rem .8rem; margin-bottom: .4rem; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; cursor: pointer; max-width: 46rem; }
+.option { display: flex; gap: .7rem; padding: .6rem .8rem; margin-bottom: .4rem; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
 .option:hover, .option:has(:checked) { border-color: var(--accent); }
 .option:has(:checked) { background: var(--tint); }
 .option input { width: 1.15rem; height: 1.15rem; margin: .28rem 0 0; flex: none; accent-color: var(--accent); }
@@ -81,7 +81,7 @@ legend { font-weight: 700; font-size: 1.08rem; padding: 0; margin-bottom: .5rem;
 .two > * { min-width: 0; }
 pre { white-space: pre-wrap; font: inherit; margin: 0 0 1rem; padding: 1rem; background: var(--paper); border: 1px solid var(--line); }
 .case { margin: 2.4rem 0; }
-blockquote { margin: 0 0 1rem; padding: 1rem; background: var(--paper); border: 1px solid var(--line); max-width: 46rem; }
+blockquote { margin: 0 0 1rem; padding: 1rem; background: var(--paper); border: 1px solid var(--line); }
 
 /* 홈 */
 .hero { position: relative; isolation: isolate; overflow: hidden; padding: 1.8rem; border-radius: 20px; color: #fff; background: #a81c28; }

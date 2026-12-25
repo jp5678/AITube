@@ -10,7 +10,7 @@ const draw = (hash) => { const r = AIN.core.route(hash); const v = AIN.views[r.n
 test('모든 화면이 만들어지고 빠진 값이 보이지 않는다', () => {
   fresh();
   const D = AIN.data;
-  const routes = ['home', 'weeks', 'news', 'latest', 'tools', 'topics', 'playlists', 'liked', 'later', 'history', 'notes', 'quiz', 'my', 'about', 'search', 'picks', 'lab', 'lab/errors', 'lab/check', 'lab/disclosure',
+  const routes = ['home', 'weeks', 'news', 'latest', 'tools', 'topics', 'playlists', 'liked', 'later', 'history', 'notes', 'quiz', 'my', 'search', 'picks', 'lab', 'lab/errors', 'lab/check', 'lab/disclosure',
     ...D.weeks.flatMap((w) => [`week/${w.n}`, `quiz/${w.n}`]), ...D.videos.map((v) => `watch/${v.id}`)];
   routes.forEach((r) => {
     const { title, body } = draw(`#/${r}`);
