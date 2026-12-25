@@ -1,0 +1,42 @@
+# 매일 새 자료를 모으고 사이트를 GitHub Pages에 올린다.
+name: update-and-deploy
+on:
+  schedule:
+    - cron: '0 21 * * *' # 한국 시간 오전 6시
+  push:
+    branches: [index]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 새 자료 모으기
+        if: github.event_name != 'push'
+        run: node tools/update.js
+      - run: node --test
+      - name: 바뀐 자료 저장
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/latest.js
+          git diff --cached --quiet || (git commit -m "chore: update latest items" && git push)
+      - name: 사이트 파일만 담기
+        run: mkdir _site && cp -r index.html icon.svg css js data _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+      - id: deploy
+        uses: actions/deploy-pages@v4

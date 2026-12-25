@@ -1,0 +1,65 @@
+// 메뉴, 국내외 AI 동향, 학습 도구, 업데이트 단추, 내 컴퓨터용 서버
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { load, scripts, root } = require('./load.js');
+const { createServer } = require('../tools/serve.js');
+const AIN = load(scripts().filter((f) => f !== 'js/app.js'), { location: { protocol: 'https:', hash: '', origin: 'https://example.test' } });
+AIN.state = AIN.store.create(null);
+const page = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+
+test('메뉴에서 새 자료와 용어집을 뺐고, 예전 새 자료 주소는 동향으로 이어진다', () => {
+  assert.doesNotMatch(page, /새 자료|용어집/);
+  assert.equal(AIN.views.latest().title, '국내외 AI 동향');
+  assert.equal(AIN.views.glossary, undefined);
+});
+test('홈과 동향 화면에 업데이트 단추가 하나씩 있다', () => {
+  ['home', 'news'].forEach((name) => assert.equal((String(AIN.views[name]().body).match(/data-update/g) || []).length, 1, name));
+});
+test('홈 동향은 국내와 해외를 함께, 매체가 겹치지 않게 보여 준다', () => {
+  const list = AIN.news.headlines();
+  ['kr', 'int'].forEach((r) => assert.ok(list.filter((x) => x.region === r).length >= 2, r));
+  assert.equal(new Set(list.map((x) => x.region + x.org)).size, list.length);
+});
+test('업데이트 안내: 새로 모으지 못한 뉴스는 모은 때를 밝힌다', () => {
+  const say = (x) => AIN.news.message({ all: false, added: 0, papersOk: true, fileOk: true, at: '2026-12-25 11:19', ...x });
+  assert.equal(say({ all: true, added: 3 }), '새 자료 3개를 추가했습니다.');
+  assert.match(say({}), /2026-12-25 11:19에 모은/);
+  assert.match(say({ papersOk: false }), /논문은 가져오지 못/);
+  assert.match(say({ papersOk: false, fileOk: false }), /인터넷 연결/);
+});
+test('학습 도구: 문헌 데이터베이스 없이 AI 연구 도구가 묶음마다 있다', () => {
+  const ids = AIN.data.toolGroups.flatMap((g) => g.tools);
+  assert.equal(new Set(ids).size, ids.length);
+  ids.forEach((id) => assert.equal((AIN.data.resources.find((r) => r.id === id) || {}).type, 'tool', id));
+  const body = String(AIN.views.tools().body);
+  assert.doesNotMatch(body, /PubMed|MeSH|RISS|KCI|JBI/);
+  assert.doesNotMatch(body, /번역하고 다듬기|AI 배우기|DeepL|파파고|Paperpal|K-MOOC/);
+  ['Consensus', 'Elicit', 'DBpia AI', 'ResearchRabbit'].forEach((x) => assert.ok(body.includes(x), x));
+});
+test('서버: 사이트 파일만 내주고, 전용 머리글이 있는 요청만 한 번 모은다', async (t) => {
+  let count = 0;
+  const server = createServer(async () => { count += 1; await new Promise((r) => setTimeout(r, 50)); return { added: 1 }; });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  t.after(() => server.close());
+  const at = (p, o) => fetch(`http://127.0.0.1:${server.address().port}${p}`, o);
+  const post = { method: 'POST', headers: { 'x-aitube': '1' } };
+  assert.equal((await at('/')).status, 200);
+  for (const p of ['/tools/update.js', '/.claude/launch.json', '/js/..%2fREADME.md', '/README.md']) assert.equal((await at(p)).status, 404, p);
+  assert.equal((await at('/update', { method: 'POST' })).status, 403);
+  const both = await Promise.all([at('/update', post), at('/update', post)]);
+  assert.deepEqual([both[0].status, both[1].status, count], [200, 200, 1]);
+});
+test('서버: 모으기에 실패하면 오류를 알린다', async (t) => {
+  const server = createServer(async () => { throw new Error('시험용 실패'); });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  t.after(() => server.close());
+  t.mock.method(console, 'error', () => {});
+  assert.equal((await fetch(`http://127.0.0.1:${server.address().port}/update`, { method: 'POST', headers: { 'x-aitube': '1' } })).status, 502);
+});
+test('15주 로드맵에는 퀴즈 단추가 없다', () => assert.doesNotMatch(String(AIN.views.weeks().body), /#\/quiz\//));
+test('푸터에 저작권 문구가 있다', () => {
+  const footer = page.match(/<footer[\s\S]*<\/footer>/)[0];
+  ['© 2026 제프리 교수 · 청암대학교 간호학과. All rights reserved.', '소개된 영상의 저작권은 각 제작자와 채널에 있으며, 영상은 YouTube에서 재생됩니다.'].forEach((x) => assert.ok(footer.includes(x), x));
+});
