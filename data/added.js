@@ -3,6 +3,19 @@ window.AIN = window.AIN || {};
 AIN.data = AIN.data || {};
 AIN.data.added = [
   {
+    "yt": "YU6jLVRmKso",
+    "title": "500만 뷰 AI 교수, 12살 딸에게는 딱 두 가지만 배우라고 했다",
+    "channel": "쵹쵹",
+    "sec": 532,
+    "topic": "future",
+    "week": 11,
+    "level": "입문",
+    "lang": "ko",
+    "summary": "쵹쵹 채널의 영상입니다. 교수님이 추천했습니다.",
+    "ask": "영상의 예측 가운데 근거가 충분한 것과 부족한 것을 하나씩 고른다면 무엇인가요?",
+    "added": "2026-12-26"
+  },
+  {
     "yt": "iCu3IdqQMcM",
     "title": "\"인류 멸망은 좋은 시나리오입니다\" AI 빅테크들이 숨기는 최악의 결말 (김대식 교수 1부 ㅣ 머니포커스)",
     "channel": "머니인사이드",
