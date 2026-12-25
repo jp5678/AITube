@@ -11,11 +11,13 @@
   V.weeks = () => {
     const st = AIN.state.get();
     const seen = (id) => Object.hasOwn(st.history, id);
-    const all = [...new Set(D.weeks.flatMap((w) => w.videos))];
+    const all = [...new Set(D.weeks.flatMap(U.weekVideos))];
     const stat = (value, label) => html`<div><strong>${value}</strong><span>${label}</span></div>`;
-    const row = (w) => html`<li class="week-card"><a class="week-no" href="#/week/${w.n}">${w.n}주<small>${w.videos.filter(seen).length}/${w.videos.length}</small></a>
+    const item = (w) => (v) => html`<li class="${seen(v.id) ? 'seen' : ''}"><a href="${U.watchUrl(v, `week-${w.n}`)}">${v.title}</a> <span>${duration(v.sec)}${seen(v.id) ? ', 열어 봄' : ''}</span></li>`;
+    const more = (w) => (w.more.length ? html`<details class="more"><summary>더 볼 영상 ${w.more.length}편</summary><ul>${pick(D.videos, w.more).map(item(w))}</ul></details>` : '');
+    const row = (w) => html`<li class="week-card"><a class="week-no" href="#/week/${w.n}">${w.n}주<small>${U.weekVideos(w).filter(seen).length}/${U.weekVideos(w).length}</small></a>
       <div><h3><a href="#/week/${w.n}">${w.title}</a>${st.done.includes(String(w.n)) ? html` <em class="stamp">완료</em>` : ''}</h3>
-      <ul>${pick(D.videos, w.videos).map((v) => html`<li class="${seen(v.id) ? 'seen' : ''}"><a href="${U.watchUrl(v, `week-${w.n}`)}">${v.title}</a> <span>${duration(v.sec)}${seen(v.id) ? ', 열어 봄' : ''}</span></li>`)}</ul></div></li>`;
+      <ul>${pick(D.videos, w.videos).map(item(w))}</ul>${more(w)}</div></li>`;
     const body = html`<div class="stats">${stat(`${all.filter(seen).length}/${all.length}`, '열어 본 영상')}${stat(`${Object.keys(st.quiz).length}/15`, '푼 퀴즈')}${stat(`${st.done.length}/15`, '마친 주차')}</div>
       ${D.site.phases.map((p) => html`<section class="shelf"><h2>${p.name} <small>${p.note}</small></h2><ol class="weeks">${D.weeks.filter((w) => w.n >= p.from && w.n <= p.to).map(row)}</ol></section>`)}`;
     return { title: '15주 로드맵', body: U.page('15주 로드맵', '순서대로 보면 좋지만, 필요한 주차부터 시작해도 됩니다.', body) };
@@ -29,6 +31,7 @@
     const next = findWeek(String(w.n + 1));
     const body = html`<section><h2>핵심 내용</h2><ul class="points">${w.points.map((p) => html`<li>${p}</li>`)}</ul></section>
       <section><h2>영상</h2>${U.grid(pick(D.videos, w.videos), `week-${w.n}`)}</section>
+      ${w.more.length ? html`<section><h2>더 볼 영상 <small>${w.more.length}편</small></h2><p>이번 주 주제와 관련된 영상입니다. 어려운 영상도 있으니 필요한 것만 골라 보세요.</p>${U.grid(pick(D.videos, w.more), `week-${w.n}`)}</section>` : ''}
       <section class="do"><h2>해 보기</h2><p>${w.activity}</p><p class="row"><a class="btn" href="#/lab">실습실 열기</a></p><h2>이야기해 보기</h2><p>${w.discuss}</p></section>
       <section><h2>읽을 자료</h2>${pick(D.resources, w.resources).map((x) => U.resource(x))}</section>
       ${words.length ? html`<section><h2>이번 주 용어</h2><dl class="glossary">${words.map((g) => html`<div><dt>${g.ko} <small lang="en">${g.en}</small></dt><dd>${g.def}</dd></div>`)}</dl></section>` : ''}

@@ -28,6 +28,7 @@ AIN.register = (function () {
     [15, 'practice', ['간호', '임상', '병원', '병동', '환자', '의료', '의사', '수술', '진료', '돌봄', '로봇', 'nurs*', 'midwi*', 'hospital', 'clinic*', 'health*', 'patient*', 'medical'], true],
     [1, 'basics', ['리터러시', '디지털 시민', '디지털 역량', 'ai 역량', 'ai 시대', 'literacy', 'fluency', 'digital skill*'], true]
   ];
+  const TOPIC_WEEK = { basics: 1, learning: 6, evidence: 7, practice: 15, privacy: 12, ethics: 13, policy: 14, future: 11 }; // 제목으로 모를 때 주제마다 넣을 주차
   const ASK = {
     basics: '이 영상에서 새로 알게 된 것을 친구에게 한 문장으로 설명한다면 무엇이라고 하겠습니까?',
     learning: '영상에서 알려 준 방법 가운데 이번 주 과제에 바로 써 볼 것은 무엇인가요?',
@@ -55,6 +56,13 @@ AIN.register = (function () {
     const best = special.hits ? special : top(scores.filter((x) => x.common));
     const sure = best.hits > 0;
     return { sure, week: sure ? best.week : 0, topic: sure ? best.topic : 'basics', level: '입문', lang: /[가-힣]/.test(text) ? 'ko' : 'en' };
+  }
+
+  // 주차를 정하지 않은 영상이 들어갈 주차. 제목의 분류가 영상의 주제와 맞으면 그 주차, 아니면 주제의 주차에 넣는다.
+  function weekOf(v) {
+    if (v.week) return v.week;
+    const guess = classify(v.title);
+    return guess.sure && guess.topic === v.topic ? guess.week : TOPIC_WEEK[v.topic];
   }
 
   const line = (v, max) => String(v === undefined || v === null ? '' : v).replace(/[\u0000-\u001f\u007f\s]+/g, ' ').trim().slice(0, max);
@@ -88,12 +96,16 @@ AIN.register = (function () {
   }
 
   const videoOf = (x) => ({ views: 0, date: '', by: '', sub: '', base: '', ...x, id: `v-yt-${x.yt}`, pick: true, checked: x.added });
-  // 등록한 영상을 전체 영상과 주차 목록에 더한 새 자료를 만든다.
+  // 등록한 영상을 더하고, 주차에 없는 영상을 알맞은 주차의 "더 볼 영상"(more)에 나누어 넣은 새 자료를 만든다.
   function apply(data) {
     const known = new Set(data.videos.map((v) => v.yt));
     const added = (data.added || []).filter((x) => !known.has(x.yt)).map(videoOf);
-    return { videos: [...added, ...data.videos], weeks: data.weeks.map((w) => ({ ...w, videos: [...w.videos, ...added.filter((v) => v.week === w.n).map((v) => v.id)] })) };
+    const videos = [...added, ...data.videos];
+    const weeks = data.weeks.map((w) => ({ ...w, videos: [...w.videos, ...added.filter((v) => v.week === w.n).map((v) => v.id)] }));
+    const placed = new Set(weeks.flatMap((w) => w.videos));
+    const rest = videos.filter((v) => !placed.has(v.id)).map((v) => ({ id: v.id, n: weekOf(v) }));
+    return { videos, weeks: weeks.map((w) => ({ ...w, more: rest.filter((x) => x.n === w.n).map((x) => x.id) })) };
   }
-  return { TITLE, LIMIT, LEVELS, ASK, videoId, classify, clean, issueTitle, issueUrl, readIssue, apply };
+  return { TITLE, LIMIT, LEVELS, ASK, videoId, classify, weekOf, clean, issueTitle, issueUrl, readIssue, apply };
 })();
 if (AIN.data && AIN.data.videos && AIN.data.weeks) Object.assign(AIN.data, AIN.register.apply(AIN.data));

@@ -10,8 +10,8 @@
   const row = (v, list, current) => html`<li class="${current ? 'current' : ''}"><a href="${U.watchUrl(v, list)}" ${current ? html`aria-current="true"` : ''}>${U.thumb(v)}<span class="mini-text"><strong>${v.title}</strong><span>${v.channel}</span><span>${[U.seen(v), U.when(v)].filter(Boolean).join(', ')}</span></span></a></li>`;
 
   function related(v) {
-    const weeks = D.weeks.filter((w) => w.videos.includes(v.id));
-    const near = weeks.flatMap((w) => w.videos).map((id) => D.videos.find((x) => x.id === id));
+    const weeks = D.weeks.filter((w) => U.weekVideos(w).includes(v.id));
+    const near = weeks.flatMap(U.weekVideos).map((id) => D.videos.find((x) => x.id === id));
     const same = D.videos.filter((x) => x.topic === v.topic);
     return [...new Set([...near, ...same, ...D.videos])].filter((x) => x.id !== v.id).slice(0, 10);
   }
@@ -85,7 +85,7 @@
     const found = U.playlist(route.query.list);
     const list = found && found.videos.includes(v) ? found : null;
     const url = `https://www.youtube.com/watch?v=${v.yt}`;
-    const weeks = D.weeks.filter((w) => w.videos.includes(v.id));
+    const weeks = D.weeks.filter((w) => U.weekVideos(w).includes(v.id));
     const body = html`<div class="watch"><div class="watch-main"><div class="player">${player(v, url)}</div>
       <h1 tabindex="-1">${v.title}</h1>
       <div class="watch-bar"><p class="owner"><span class="avatar" aria-hidden="true">${v.channel.slice(0, 1)}</span><strong>${v.channel}</strong>${v.by ? html`<span class="by">${v.by}</span>` : ''}${U.pick(v)}</p>

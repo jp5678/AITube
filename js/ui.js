@@ -90,13 +90,14 @@ AIN.ui = (function () {
   }
   const copyAndSay = async (text) => say((await copy(text)) ? '복사했습니다.' : '복사하지 못했습니다. 글을 직접 선택해 복사하세요.');
 
+  const weekVideos = (w) => [...w.videos, ...w.more]; // 필수 영상 다음에 더 볼 영상
   // 재생목록 찾기: week-3 처럼 주차 번호이거나 data/playlists.js의 id
   function playlist(id) {
     const week = /^week-(\d+)$/.exec(id || '');
     const w = week && D.weeks.find((x) => x.n === Number(week[1]));
-    const p = w ? { id, name: `${w.n}주 ${w.title}`, desc: w.goal, videos: w.videos } : D.playlists.find((x) => x.id === id);
+    const p = w ? { id, name: `${w.n}주 ${w.title}`, desc: w.goal, videos: weekVideos(w) } : D.playlists.find((x) => x.id === id);
     return p ? { ...p, videos: p.videos.map((v) => D.videos.find((x) => x.id === v)).filter(Boolean) } : null;
   }
 
-  return { seen, when, pick, facts, icon, page, link, empty, toggle, LABELS, resource, video, grid, shelf, thumb, watchUrl, playlist, select, searchField, liveList, privacyNotice, copyAndSay, say, dateText, LANG, SUB, REGION, NEAR_END };
+  return { seen, when, pick, facts, icon, page, link, empty, toggle, LABELS, resource, video, grid, shelf, thumb, watchUrl, weekVideos, playlist, select, searchField, liveList, privacyNotice, copyAndSay, say, dateText, LANG, SUB, REGION, NEAR_END };
 })();

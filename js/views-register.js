@@ -6,7 +6,7 @@
   const U = AIN.ui;
   const PLAYER = 'https://www.youtube-nocookie.com';
   const WAIT = 12000; // 재생기의 답을 기다리는 시간
-  const NO_WEEK = '주차에 넣지 않음';
+  const NO_WEEK = '주제에 맞게 자동 분류';
 
   async function readTitle(yt) {
     const res = await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(`https://www.youtube.com/watch?v=${yt}`)}`, { signal: AbortSignal.timeout(WAIT) });
@@ -36,7 +36,7 @@
   const pickOne = (name, label, pairs, now) => html`<label class="field"><span>${label}</span><select name="${name}">${pairs.map(([k, t]) => option(k, t, now))}</select></label>`;
   const text = (name, label, value, max, hint) => html`<label class="field"><span>${label}</span><input name="${name}" value="${value}" maxlength="${max}" placeholder="${hint || ''}" autocomplete="off"></label>`;
   function details(found, guess) {
-    const note = guess.sure ? `${guess.week}주차, ${D.site.topics[guess.topic]}(으)로 분류했습니다. 다르면 아래에서 바꾸세요.` : '제목만으로는 분류하지 못했습니다. 주제와 주차를 골라 주세요.';
+    const note = guess.sure ? `${guess.week}주차, ${D.site.topics[guess.topic]}(으)로 분류했습니다. 다르면 아래에서 바꾸세요.` : '제목만으로는 분류하지 못했습니다. 주제를 골라 주세요. 주차는 고르지 않으면 주제에 맞게 들어갑니다.';
     return html`<p role="note"><strong>${note}</strong></p><p class="meta"><span>${found.channel}</span><span>${duration(found.sec)}</span></p>
       ${text('title', '제목', found.title, R.LIMIT.title)}
       <div class="choices">${pickOne('topic', '주제', Object.entries(D.site.topics), guess.topic)}${pickOne('week', '주차', [[0, NO_WEEK], ...D.weeks.map((w) => [w.n, `${w.n}주 ${w.title}`])], guess.week)}

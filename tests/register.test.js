@@ -110,3 +110,14 @@ test('최신 동향의 영상마다 등록 단추가 있고, 누르면 링크가
   const bad = String(AIN.views.picks(AIN.core.route('#/picks?yt=%22%3E%3Cimg')).body);
   assert.match(bad, /name="url"[^>]*value=""/);
 });
+test('모든 영상이 한 주차 이상에 있고, 더 볼 영상은 필수 영상과 겹치지 않는다', () => {
+  const { weeks, videos } = AIN.data;
+  const all = new Set(weeks.flatMap((w) => [...w.videos, ...w.more]));
+  assert.deepEqual(Array.from(videos).filter((v) => !all.has(v.id)).map((v) => v.id), []);
+  const main = new Set(weeks.flatMap((w) => w.videos));
+  weeks.forEach((w) => w.more.forEach((id) => assert.ok(!main.has(id), id)));
+  const place = (id) => weeks.find((w) => w.more.includes(id)).n;
+  assert.deepEqual(['v-pubmed-short', 'v-f-normal', 'v-tedx-ethics', 'v-mfds-trial', 'v-sepsis-forum'].map(place), [7, 11, 13, 14, 15]);
+  Object.keys(AIN.data.site.topics).forEach((topic) => assert.ok(R.weekOf({ title: '?', topic }) >= 1, topic));
+  assert.equal(R.weekOf({ title: 'PubMed 검색', topic: 'evidence', week: 3 }), 3);
+});

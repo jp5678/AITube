@@ -52,7 +52,7 @@ async function handle(list, issue, AIN, look, today) {
   const real = await look(item.yt);
   if (real.missing) return no('유튜브에서 영상을 찾을 수 없습니다. 비공개이거나 삭제된 영상일 수 있습니다.');
   const saved = R.clean({ ...item, channel: real.channel || item.channel }, data).item;
-  const place = saved.week ? `${saved.week}주차와 "${data.site.topics[saved.topic]}" 주제` : `"${data.site.topics[saved.topic]}" 주제`;
+  const place = `${R.weekOf(saved)}주차와 "${data.site.topics[saved.topic]}" 주제`;
   return { list: [{ ...saved, added: today }, ...list], ok: true, text: `등록했습니다. ${place}에서 볼 수 있습니다.` };
 }
 async function run() {
