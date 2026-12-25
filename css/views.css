@@ -84,9 +84,20 @@ pre { white-space: pre-wrap; font: inherit; margin: 0 0 1rem; padding: 1rem; bac
 blockquote { margin: 0 0 1rem; padding: 1rem; background: var(--paper); border: 1px solid var(--line); max-width: 46rem; }
 
 /* 홈 */
-.hero { padding: 1.5rem 1.8rem; border-radius: 20px; background: var(--tint); }
+.hero { position: relative; isolation: isolate; overflow: hidden; padding: 1.8rem; border-radius: 20px; color: #fff; background: #a81c28; }
 .hero h1 { font-size: clamp(1.05rem, .88rem + 1vw, 1.75rem); }
 .hero p { margin: .5rem 0 0; }
+/* 배경 그림: 빨강 빛 덩어리와 물결이 천천히 흐른다. 흰 글자가 읽히도록 밝은 빨강은 쓰지 않는다. */
+.hero::before, .hero::after { content: ""; position: absolute; z-index: -1; }
+.hero::before { inset: -60% -25%; background:
+  radial-gradient(closest-side, #cf3a22, transparent) 8% 40% / 45% 85% no-repeat,
+  radial-gradient(closest-side, #6d0d2c, transparent) 50% 70% / 50% 90% no-repeat,
+  radial-gradient(closest-side, #d0312f, transparent) 88% 30% / 45% 90% no-repeat,
+  radial-gradient(closest-side, #8c1148, transparent) 70% 95% / 40% 70% no-repeat; animation: hero-glow 14s ease-in-out infinite alternate; }
+.hero::after { left: 0; bottom: 0; width: 200%; height: 55%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100' preserveAspectRatio='none'%3E%3Cpath fill='%235c0a20' fill-opacity='.38' d='M0 55C200 5 400 5 600 55S1000 105 1200 55V100H0z'/%3E%3Cpath fill='%235c0a20' fill-opacity='.38' d='M0 70C100 100 200 100 300 70S500 40 600 70 800 100 900 70 1100 40 1200 70V100H0z'/%3E%3C/svg%3E") 0 0 / 50% 100% repeat-x; animation: hero-wave 16s linear infinite; }
+@keyframes hero-glow { from { transform: translate(-9%, -7%) rotate(-4deg); } to { transform: translate(9%, 7%) rotate(5deg) scale(1.15); } }
+@keyframes hero-wave { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .hero::before, .hero::after { animation: none; } }
 .home-filters { position: sticky; top: var(--top); z-index: 10; margin: 0 -1.8rem; padding: .8rem 1.8rem; background: var(--bg); align-items: center; }
 .home-filters .field { flex: 0 1 auto; display: flex; align-items: center; gap: .4rem; }
 .home-filters .field select { width: auto; }
