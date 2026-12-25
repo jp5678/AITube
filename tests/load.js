@@ -9,7 +9,7 @@ function scripts() {
   return [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]);
 }
 function load(files, extra) {
-  const window = Object.assign({ URLSearchParams, console, addEventListener() {} }, extra);
+  const window = Object.assign({ URLSearchParams, TextEncoder, console, addEventListener() {} }, extra);
   window.window = window;
   const context = vm.createContext(window);
   files.forEach((f) => vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), context, { filename: path.join(root, f) }));

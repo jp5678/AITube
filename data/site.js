@@ -4,7 +4,6 @@ AIN.data = AIN.data || {};
 AIN.data.site = {
   name: 'AITube 간호',
   course: '디지털리터러시와 AI활용',
-  audience: '간호학과',
   repo: 'jp5678/AITube',      // 영상 등록 요청을 받는 GitHub 저장소
   checked: '2026-12-25',      // 자료를 마지막으로 확인한 날
   currentWeek: 1,             // 홈 화면의 "이번 주"로 표시할 주차

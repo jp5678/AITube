@@ -1,13 +1,13 @@
 /* 학습 기록지 */
 .sheet { margin: 0; background: var(--paper); border-radius: 16px; padding: 1rem 1.2rem 1rem .8rem; }
-.sheet figcaption { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; margin: 0 0 .6rem 3rem; font-size: .92rem; }
+.sheet figcaption { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; margin: 0 0 1rem 3rem; font-size: .92rem; }
 .sheet figcaption strong { margin-right: auto; font-size: 1.05rem; }
 .key::before { content: ""; display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .4rem; background: var(--accent); }
 .key-d::before { background: var(--red); border-radius: 0; }
 .plot { display: grid; grid-template-columns: 3rem 1fr; }
-.axis { display: flex; flex-direction: column; justify-content: space-between; font-size: .82rem; color: var(--soft); text-align: right; padding-right: .5rem; }
-.plot-area { position: relative; height: 9.5rem; border: 1px solid var(--line); border-right: 0; }
-.plot-area svg { display: block; width: 100%; height: 100%; }
+.axis { display: flex; flex-direction: column; justify-content: space-between; margin: -.6rem 0; line-height: 1.2rem; font-size: .82rem; color: var(--soft); text-align: right; padding-right: .5rem; }
+.plot-area { position: relative; height: 11rem; border: solid var(--line); border-width: 0 0 0 1px; }
+.plot-area svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .plot-area line { stroke: var(--line); vector-effect: non-scaling-stroke; }
 .plot-area polyline { fill: none; stroke: var(--accent); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
 .dot { position: absolute; width: 11px; height: 11px; margin: -5.5px; border-radius: 50%; background: var(--accent); border: 2px solid var(--paper); }
@@ -84,7 +84,7 @@ pre { white-space: pre-wrap; font: inherit; margin: 0 0 1rem; padding: 1rem; bac
 blockquote { margin: 0 0 1rem; padding: 1rem; background: var(--paper); border: 1px solid var(--line); max-width: 46rem; }
 
 /* 홈 */
-.hero { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1.5rem 1.8rem; border-radius: 20px; background: var(--tint); }
+.hero { padding: 1.5rem 1.8rem; border-radius: 20px; background: var(--tint); }
 .hero h1 { font-size: clamp(1.05rem, .88rem + 1vw, 1.75rem); }
 .hero p { margin: .5rem 0 0; }
 .home-filters { position: sticky; top: var(--top); z-index: 10; margin: 0 -1.8rem; padding: .8rem 1.8rem; background: var(--bg); align-items: center; }
@@ -178,7 +178,7 @@ blockquote { margin: 0 0 1rem; padding: 1rem; background: var(--paper); border: 
   .two { grid-template-columns: minmax(0, 1fr); }
   .filters .field { flex: 1 1 6rem; }
   .filters .grow { flex-basis: 100%; }
-  .hero { flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.2rem; }
+  .hero { padding: 1.2rem; }
   .home-filters { position: static; margin: 0 -1rem; padding: .8rem 1rem; gap: .5rem; }
   .home-filters .field { flex: 1 1 40%; }
   .home-filters .field > span { flex: none; }
@@ -200,7 +200,6 @@ blockquote { margin: 0 0 1rem; padding: 1rem; background: var(--paper); border: 
 .update-bar { gap: 1rem; margin-bottom: 1rem; }
 .update-bar p { margin: 0; }
 .update { display: inline-flex; align-items: center; gap: .5rem; }
-.hero .btn { flex: none; }
 .fresh { display: flex; gap: 1rem; align-items: center; }
 .fresh > div { min-width: 0; }
 .fresh .thumb { flex: 0 0 9rem; border-radius: 10px; }

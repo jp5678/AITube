@@ -95,16 +95,23 @@ AIN.core = (function () {
     if (by === 'views') return [...videos].sort((a, b) => b.views - a.views);
     return by === 'short' ? [...videos].sort((a, b) => a.sec - b.sec) : newest(videos);
   }
-  function report(state, weeks, videos) {
-    const rows = weeks.map((w) => {
-      const q = state.quiz[w.n];
-      const note = state.notes[w.n];
-      return `${w.n}주 ${w.title}\n  학습: ${state.done.includes(String(w.n)) ? '완료' : '진행 전'}`
-        + `\n  퀴즈 최고 점수: ${q ? `${q.best}/${q.total}` : '없음'}${note ? `\n  메모: ${note}` : ''}`;
-    });
-    const notes = (videos || []).filter((v) => state.videoNotes[v.id])
-      .map((v) => `${v.title} (${v.channel})\nhttps://www.youtube.com/watch?v=${v.yt}\n${state.videoNotes[v.id]}`);
-    return `나의 학습 기록\n\n${rows.join('\n\n')}\n${notes.length ? `\n영상 노트\n\n${notes.join('\n\n')}\n` : ''}`;
+  // 내려받을 문서의 내용. js/docx.js가 문서 파일로 바꾼다.
+  const written = (text) => Boolean(text && text.trim());
+  function noteBlocks(state, weeks, videos) {
+    const ofVideos = videos.filter((v) => written(state.videoNotes[v.id]));
+    const ofWeeks = weeks.filter((w) => written(state.notes[w.n]));
+    const title = (text) => ({ style: 'Heading1', text });
+    return [
+      ...(ofVideos.length ? [title('영상 노트')] : []),
+      ...ofVideos.flatMap((v) => [{ style: 'Heading2', text: v.title }, { text: `${v.channel}\nhttps://www.youtube.com/watch?v=${v.yt}` }, { text: state.videoNotes[v.id] }]),
+      ...(ofWeeks.length ? [title('주차 메모')] : []),
+      ...ofWeeks.flatMap((w) => [{ style: 'Heading2', text: `${w.n}주 ${w.title}` }, { text: state.notes[w.n] }])
+    ];
   }
-  return { escape, html, search, filter, newest, grade, route, prompt, disclosure, privacy, duration, report, compact, ago, stamps, length, order };
+  const noteReport = (state, weeks, videos) => [{ style: 'Title', text: '나의 학습노트' }, ...noteBlocks(state, weeks, videos)];
+  function report(state, weeks, videos) {
+    const row = (w) => { const q = state.quiz[w.n]; return [`${w.n}주`, w.title, state.done.includes(String(w.n)) ? '완료' : '진행 전', q ? `${q.best}/${q.total}` : '없음']; };
+    return [{ style: 'Title', text: '나의 학습 기록' }, { widths: [1, 5, 1.4, 1.8], rows: [['주차', '주제', '학습', '퀴즈 최고 점수'], ...weeks.map(row)] }, ...noteBlocks(state, weeks, videos)];
+  }
+  return { escape, html, search, filter, newest, grade, route, prompt, disclosure, privacy, duration, report, noteReport, compact, ago, stamps, length, order };
 })();

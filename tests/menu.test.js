@@ -65,3 +65,4 @@ test('왼쪽 메뉴에 추천 영상이 있고 등록 칸은 그 화면 안에 �
   assert.doesNotMatch(page.match(/<footer[\s\S]*<\/footer>/)[0], /등록/);
   assert.match(String(AIN.views.picks().body), /영상 등록하기 \(교수자용\)/);
 });
+test('홈 위쪽에는 주차 영상 단추를 두지 않는다', () => assert.doesNotMatch(String(AIN.views.home().body), /주 영상 보기/));

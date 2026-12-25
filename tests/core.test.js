@@ -74,8 +74,10 @@ test('초기화하면 모두 지워진다', () => {
 });
 test('학습 기록을 글로 내보낸다', () => {
   const s = store.create(memory()); s.toggle('done', '1'); s.setNote(1, '기억할 것');
-  const t = core.report(s.get(), [{ n: 1, title: '첫 주' }]);
+  const t = JSON.stringify(core.report(s.get(), [{ n: 1, title: '첫 주' }], []));
   assert.match(t, /첫 주/); assert.match(t, /기억할 것/);
+  const notes = JSON.stringify(core.noteReport(s.get(), [{ n: 1, title: '첫 주' }], []));
+  assert.match(notes, /기억할 것/); assert.doesNotMatch(notes, /퀴즈/);
 });
 
 test('조회수와 올린 때를 유튜브처럼 짧게 쓴다', () => {
