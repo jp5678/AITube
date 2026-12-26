@@ -3,6 +3,13 @@ window.AIN = window.AIN || {};
 AIN.data = AIN.data || {};
 AIN.data.dropped = [
   {
+    "id": "v-factcheck",
+    "yt": "TyPpjhjJCKY",
+    "title": "팩트체크로 가짜 뉴스를 찾아라",
+    "channel": "인공지능미니쌤",
+    "added": "2026-12-26"
+  },
+  {
     "id": "v-deepfake",
     "yt": "B_9jPGOQTBA",
     "title": "기술은 그 자체로 선한가? 딥페이크",
