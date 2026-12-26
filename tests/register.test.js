@@ -21,8 +21,10 @@ test('여러 모양의 유튜브 주소에서 영상 번호를 꺼내고 다른 
 });
 test('제목으로 주제와 주차를 고르고, 모르면 모른다고 한다', () => {
   [['병원 환자 개인정보 유출 사고', 'privacy', 12], ['생성형 AI의 할루시네이션, 왜 생길까', 'evidence', 5], ['AI 이미지 저작권은 누구에게?', 'ethics', 10], ['간호사를 돕는 병동 로봇', 'practice', 15],
-    ['챗GPT 프롬프트 잘 쓰는 법', 'learning', 4], ['AI 기본법 시행, 무엇이 바뀌나', 'policy', 14], ['What is AGI?', 'future', 11], ['Reimagining Nursing Education', 'practice', 15], ['스마트안경 사생활 침해 논란', 'privacy', 12], ['AI ethics in nursing and midwifery', 'ethics', 13], ['대학생을 위한 발표 PPT 만들기', 'learning', 9]]
+    ['챗GPT 프롬프트 잘 쓰는 법', 'learning', 4], ['AI 기본법 시행, 무엇이 바뀌나', 'policy', 14], ['What is AGI?', 'future', 11], ['Reimagining Nursing Education', 'practice', 15], ['스마트안경 사생활 침해 논란', 'privacy', 12], ['AI ethics in nursing and midwifery', 'ethics', 13], ['대학생을 위한 발표 PPT 만들기', 'learning', 9],
+    ['병원 노린 랜섬웨어 해킹', 'hacking', 12], ['AI 보이스피싱 주의보', 'hacking', 12], ['프롬프트 인젝션이란?', 'hacking', 12], ['How hackers trick AI', 'hacking', 12]]
     .forEach(([title, topic, week]) => { const c = R.classify(title); assert.deepEqual([c.topic, c.week], [topic, week], title); });
+  ['대학생 AI 해커톤 현장', '해커스 토익 공부법', 'Nursing hackathon 2026'].forEach((t) => assert.notEqual(R.classify(t).topic, 'hacking', t));
   assert.equal(R.classify('Gemini Canvas 써 보기').sure, false, 'canvas는 캔바가 아니다');
   const none = R.classify('오늘의 브이로그');
   assert.deepEqual([none.sure, none.week], [false, 0]);
@@ -118,6 +120,7 @@ test('모든 영상이 한 주차 이상에 있고, 더 볼 영상은 필수 영
   weeks.forEach((w) => w.more.forEach((id) => assert.ok(!main.has(id), id)));
   const place = (id) => weeks.find((w) => w.more.includes(id)).n;
   assert.deepEqual(['v-pubmed-short', 'v-f-normal', 'v-tedx-ethics', 'v-mfds-trial', 'v-sepsis-forum'].map(place), [7, 11, 13, 14, 15]);
+  Array.from(videos).filter((v) => v.id.startsWith('v-h-')).forEach((v) => assert.equal(place(v.id), 12, v.id));
   Object.keys(AIN.data.site.topics).forEach((topic) => assert.ok(R.weekOf({ title: '?', topic }) >= 1, topic));
   assert.equal(R.weekOf({ title: 'PubMed 검색', topic: 'evidence', week: 3 }), 3);
 });

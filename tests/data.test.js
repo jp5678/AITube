@@ -40,6 +40,10 @@ test('영상 정보가 올바르다', () => {
   });
   assert.equal(new Set(D.videos.map((v) => v.yt)).size, D.videos.length);
 });
+test('모든 주제에 영상이 5편 이상 있다', () => {
+  Object.keys(D.site.topics).forEach((k) => assert.ok(D.videos.filter((v) => v.topic === k).length >= 5, k));
+  assert.equal(D.site.topics.hacking, '해킹');
+});
 test('퀴즈는 주차마다 10문제이고 정답 번호가 보기 안에 고르게 있다', () => {
   D.weeks.forEach((w) => {
     assert.equal(D.quiz[w.n].length, 10, `${w.n}주`);

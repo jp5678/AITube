@@ -7,6 +7,7 @@ AIN.data.playlists = [
   { id: 'pubmed', name: 'PubMed 검색 익히기', desc: '3분 영상에서 시작해 실전 검색까지 이어집니다.', videos: ['v-pubmed-short', 'v-pubmed-basic', 'v-pubmed-real', 'v-pubmed-asan'] },
   { id: 'field', name: '간호 현장의 AI', desc: '음성 기록부터 패혈증 예측까지 병원 사례를 봅니다.', videos: ['v-voice-enr', 'v-voice-id', 'v-mayo-ambient', 'v-jtbc-care', 'v-himss', 'v-sepsis-nurse'] },
   { id: 'privacy', name: '개인정보 지키기', desc: 'AI를 쓰기 전에 알아야 할 개인정보 보호를 다룹니다.', videos: ['v-pipc-six', 'v-privacy-news', 'v-pipc-orbit', 'v-pipc-change'] },
+  { id: 'hacking', name: '해킹 알고 막기', desc: 'AI를 이용한 해킹과 피싱, 병원의 랜섬웨어 피해를 보고 예방법을 생각합니다.', videos: ['v-h-novice', 'v-h-voice', 'v-h-kisa', 'v-h-clinic', 'v-h-kangwon', 'v-h-record', 'v-h-blood', 'v-h-inject', 'v-h-orbit', 'v-h-world', 'v-h-zero'] },
   { id: 'ethics', name: '편향과 윤리', desc: '의료 AI가 누구에게 불리할 수 있는지 살펴봅니다.', videos: ['v-bias-crash', 'v-bias-pbs', 'v-bias-tedx', 'v-tedx-ethics', 'v-ethics-zhang', 'v-ethics-oconnor'] },
   { id: 'llm', name: '언어모델 깊이 알기', desc: '원리를 더 알고 싶은 학생을 위한 긴 강연입니다.', videos: ['v-llm-ibm', 'v-karpathy-1h', 'v-karpathy-use', 'v-karpathy-deep'] },
   { id: 'agi', name: 'AGI와 초지능(ASI) 알아보기', desc: '좁은 AI, 범용인공지능(AGI), 초지능(ASI)의 뜻부터 정렬 문제와 반론까지 차례로 봅니다.', videos: ['v-f-agi-kbs', 'v-f-agi-ibm', 'v-f-singular1', 'v-f-singular2', 'v-f-kurzgesagt', 'v-f-asi-cbs', 'v-f-ng', 'v-f-openai', 'v-f-align', 'v-f-bostrom', 'v-f-ebs-control'] },

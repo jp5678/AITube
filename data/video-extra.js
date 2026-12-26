@@ -104,6 +104,17 @@ AIN.data.videoExtra = {
   'v-f-align': { views: 37821, sub: 'auto', base: 'en-US', ask: "\"환자의 통증을 없애라\"는 목표만 준 AI는 어떤 잘못된 방법을 고를 수 있을까요?" },
   'v-f-openai': { views: 145286, sub: '', base: '', ask: "기업이 스스로 한 약속을 지키는지는 누가 어떻게 확인해야 할까요?" },
   'v-f-ebs-control': { views: 278818, sub: '', base: '', ask: "실험실에서 나타난 행동을 실제 위험이라고 말하려면 무엇을 더 확인해야 할까요?" },
-  'v-f-ng': { views: 6222, sub: '', base: '', ask: "같은 분야의 전문가들이 서로 다르게 예측하는 까닭은 무엇일까요?" }
+  'v-f-ng': { views: 6222, sub: '', base: '', ask: "같은 분야의 전문가들이 서로 다르게 예측하는 까닭은 무엇일까요?" },
+  'v-h-novice': { views: 883, sub: '', base: '', ask: "AI가 위험한 요청을 거절하도록 만드는 일은 누가 책임져야 할까요?" },
+  'v-h-clinic': { views: 176008, sub: '', base: '', ask: "진료 기록을 갑자기 볼 수 없게 되면 환자에게 어떤 위험이 생길까요?" },
+  'v-h-kangwon': { views: 3840, sub: '', base: '', ask: "병동의 전산이 멈췄을 때 간호사가 종이로라도 꼭 남겨야 할 기록은 무엇일까요?" },
+  'v-h-record': { views: 1658, sub: '', base: '', ask: "병원들이 보안점검을 미루는 까닭은 무엇이고, 어떻게 바꿀 수 있을까요?" },
+  'v-h-voice': { views: 2862, sub: '', base: '', ask: "가족을 사칭한 전화를 가려내려면 우리 가족은 어떤 약속을 정해 두면 좋을까요?" },
+  'v-h-kisa': { views: 395234, sub: '', base: '', ask: "영상에 나온 수법 가운데 내가 속을 뻔한 것은 무엇이며, 어떻게 확인하겠습니까?" },
+  'v-h-orbit': { views: 72528, sub: '', base: '', ask: "\"아무도 그냥 믿지 않는다\"는 원칙을 병원에 적용하면 무엇이 달라질까요?" },
+  'v-h-world': { views: 137494, sub: '', base: '', ask: "공격도 방어도 AI가 한다면 사람에게 남는 역할은 무엇일까요?" },
+  'v-h-zero': { views: 153567, sub: '', base: '', ask: "내 휴대폰과 노트북의 보안 업데이트를 미룬 적이 있다면 까닭은 무엇인가요?" },
+  'v-h-inject': { views: 1839, sub: 'auto', base: 'en', ask: "AI에게 내 메일을 읽고 답장하게 맡긴다면 어떤 일이 생길 수 있을까요?" },
+  'v-h-blood': { views: 87160, sub: 'auto', base: 'en', ask: "검사 기관 한 곳의 해킹이 여러 병원의 환자에게까지 번진 까닭은 무엇일까요?" }
 };
 AIN.data.videos = AIN.data.videos.map(function (v) { return Object.assign({ views: 0, sub: '', base: '', ask: '' }, v, AIN.data.videoExtra[v.id]); });

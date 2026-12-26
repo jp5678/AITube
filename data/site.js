@@ -13,7 +13,7 @@ AIN.data.site = {
   ],
   topics: {
     basics: 'AI 기초', learning: '학습·교육', evidence: '근거·검색', practice: '간호 현장',
-    privacy: '개인정보', ethics: '윤리·안전', policy: '정책·법', future: 'AI의 미래·위험'
+    privacy: '개인정보', hacking: '해킹', ethics: '윤리·안전', policy: '정책·법', future: 'AI의 미래·위험'
   },
   types: { official: '공식 문서', paper: '연구 논문', news: '언론 보도', report: '보고서', tool: '학습 도구' }
 };

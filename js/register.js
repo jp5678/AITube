@@ -9,6 +9,7 @@ AIN.register = (function () {
   // [주차, 주제, 낱말, 흔한 말인지]. 제목에 낱말이 많이 맞는 줄을 고르고, 같으면 위에 있는 줄을 고른다.
   // 흔한 말로 된 줄은 다른 줄이 하나도 맞지 않을 때만 쓴다.
   const RULES = [
+    [12, 'hacking', ['해킹', '해커', '랜섬웨어', '피싱', '스미싱', '악성코드', '사이버 공격', '사이버공격', '사이버 보안', '사이버보안', '프롬프트 인젝션', '제로클릭', 'hack', 'hacks', 'hacked', 'hacker*', 'hacking', 'phishing', 'ransomware', 'malware', 'cyber*', 'prompt injection']],
     [12, 'privacy', ['개인정보', '사생활', '내 정보', '프라이버시', '유출', '노출', '의료데이터', '민감정보', '안전하게 쓰는', 'privacy', 'data protection']],
     [14, 'policy', ['기본법', '법안', '규제', '정책', '거버넌스', '워터마크', '파업', '시행', '법률', '가이드라인', 'regulat*', 'policy', 'governance', 'ai act']],
     [10, 'ethics', ['저작권', '저작물', '창작물', '폰트', '글꼴', '초상권', 'copyright']],
@@ -28,13 +29,14 @@ AIN.register = (function () {
     [15, 'practice', ['간호', '임상', '병원', '병동', '환자', '의료', '의사', '수술', '진료', '돌봄', '로봇', 'nurs*', 'midwi*', 'hospital', 'clinic*', 'health*', 'patient*', 'medical'], true],
     [1, 'basics', ['리터러시', '디지털 시민', '디지털 역량', 'ai 역량', 'ai 시대', 'literacy', 'fluency', 'digital skill*'], true]
   ];
-  const TOPIC_WEEK = { basics: 1, learning: 6, evidence: 7, practice: 15, privacy: 12, ethics: 13, policy: 14, future: 11 }; // 제목으로 모를 때 주제마다 넣을 주차
+  const TOPIC_WEEK = { basics: 1, learning: 6, evidence: 7, practice: 15, privacy: 12, hacking: 12, ethics: 13, policy: 14, future: 11 }; // 제목으로 모를 때 주제마다 넣을 주차
   const ASK = {
     basics: '이 영상에서 새로 알게 된 것을 친구에게 한 문장으로 설명한다면 무엇이라고 하겠습니까?',
     learning: '영상에서 알려 준 방법 가운데 이번 주 과제에 바로 써 볼 것은 무엇인가요?',
     evidence: '영상의 주장 하나를 골라, 사실인지 확인하려면 어떤 자료를 찾아보겠습니까?',
     practice: '이 기술이 환자와 간호사에게 주는 도움과 걱정되는 점은 각각 무엇인가요?',
     privacy: '영상 속 상황에서 내 정보나 환자의 정보를 지키려면 무엇을 먼저 해야 할까요?',
+    hacking: '영상 속 공격을 막으려면 나와 병원은 각각 무엇을 미리 해 두어야 할까요?',
     ethics: '영상 속 문제에서 책임은 누구에게 있으며, 나라면 어떻게 행동하겠습니까?',
     policy: '이 법이나 정책이 간호대학생인 나에게 어떤 영향을 줄까요?',
     future: '영상의 예측 가운데 근거가 충분한 것과 부족한 것을 하나씩 고른다면 무엇인가요?'
@@ -49,7 +51,7 @@ AIN.register = (function () {
   const found = (text, word) => (/^[a-z0-9 ]+\*?$/.test(word)
     ? new RegExp(`(^|[^a-z0-9])${word.replace('*', '')}${word.endsWith('*') ? '' : '([^a-z0-9]|$)'}`).test(text) : text.includes(word));
   function classify(title) {
-    const text = String(title || '').normalize('NFC').toLowerCase();
+    const text = String(title || '').normalize('NFC').toLowerCase().replace(/해커(톤|스)/g, ' '); // 해커톤, 해커스(어학원)는 해킹이 아니다
     const scores = RULES.map(([week, topic, words, common]) => ({ week, topic, common, hits: words.filter((w) => found(text, w)).length }));
     const top = (list) => list.reduce((a, b) => (b.hits > a.hits ? b : a));
     const special = top(scores.filter((x) => !x.common));
