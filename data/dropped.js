@@ -3,6 +3,13 @@ window.AIN = window.AIN || {};
 AIN.data = AIN.data || {};
 AIN.data.dropped = [
   {
+    "id": "v-ppt-clean",
+    "yt": "iSBG2dBcpHE",
+    "title": "깔끔한 PPT를 만드는 5가지 방법",
+    "channel": "헤이디_일잘러의 업무스킬",
+    "added": "2026-12-26"
+  },
+  {
     "id": "v-sepsis-nurse",
     "yt": "9h8etNMNBgQ",
     "title": "AI in Nursing: 패혈증 예측과 임상 판단",
