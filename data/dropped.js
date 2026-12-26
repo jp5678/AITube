@@ -3,6 +3,13 @@ window.AIN = window.AIN || {};
 AIN.data = AIN.data || {};
 AIN.data.dropped = [
   {
+    "id": "v-media-literacy",
+    "yt": "zHkdaljwTdg",
+    "title": "이제는 미디어 리터러시 시대",
+    "channel": "YTN",
+    "added": "2026-12-26"
+  },
+  {
     "id": "v-fluency-4d",
     "yt": "W4Ua6XFfX9w",
     "title": "AI Fluency 2B강: 4D 프레임워크",
