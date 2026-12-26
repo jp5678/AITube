@@ -42,7 +42,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/latest.js data/added.js data/hidden.js
+          git add data/latest.js data/added.js data/dropped.js data/hidden.js
           git diff --cached --quiet || (git commit -m "chore: update site data" && git push)
       - name: 사이트 파일만 담기
         # 주소 끝에 번호를 붙여, 브라우저가 예전 파일과 새 파일을 섞어 쓰지 않게 한다

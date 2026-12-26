@@ -8,16 +8,16 @@
   const LOAD_LIMIT = 15000;
   const COLLECT_LIMIT = 60000;
 
-  // 이미 골라 소개한 자료와 교수자가 뺀 소식은 보이지 않는다.
+  // 이미 골라 소개한 자료와 교수자가 뺀 영상과 소식은 보이지 않는다.
   function collected() {
     const urls = new Set(D.resources.map((r) => r.url));
-    const videos = new Set(D.videos.map((v) => v.yt));
+    const videos = new Set([...D.videos, ...D.dropped].map((v) => v.yt));
     const hidden = new Set(D.hidden.map((x) => x.id));
     return D.latest.items.filter((x) => !hidden.has(x.id) && !urls.has(x.url) && !videos.has(x.yt) && !(x.doi && urls.has(`https://doi.org/${x.doi}`))).map((x) => ({ ...x, type: x.kind }));
   }
   const trends = () => newest([...collected(), ...D.resources.filter((r) => r.type !== 'tool')]);
   const meta = (x) => html`<p class="meta"><span class="tag tag-${x.region}">${U.REGION[x.region]}</span><time datetime="${x.date}">${U.dateText(x.date)}</time><span>${x.org}</span><span>${TYPES[x.type]}</span></p>`;
-  const request = (action, x, label) => U.link(AIN.register.issueUrl(D.site.repo, action, AIN.register.cleanFeed(x).item), label, 'pill small');
+  const request = (action, x, label) => U.link(AIN.register.issueUrl(D.site.repo, action, AIN.register.cleanFeed(x).item), label, action === 'hide' ? 'pill small cut' : 'pill small');
   const row = (x) => (!x.kind ? U.resource(x) : html`<article class="entry fresh">${x.yt ? html`<a class="thumb" href="${x.url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://i.ytimg.com/vi/${x.yt}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></a>` : ''}
     <div>${meta(x)}<h3>${U.link(x.url, x.title)}</h3>${x.yt ? html`<p class="row"><a class="pill small" href="#/picks?yt=${x.yt}">${U.icon('picks')}<span>추천 영상으로 등록</span></a></p>` : ''}<p class="row edit-only">${request('hide', x, '이 소식 빼기')}</p></div></article>`);
 
@@ -85,7 +85,7 @@
   AIN.news = { message };
 
   V.news = () => {
-    const body = html`<div class="row update-bar">${button()}<p class="checked">뉴스와 영상을 마지막으로 모은 때: ${D.latest.at}</p><button type="button" class="pill small" data-edit aria-pressed="false">소식 빼기 (교수자용)</button></div>
+    const body = html`<div class="row update-bar">${button()}<p class="checked">뉴스와 영상을 마지막으로 모은 때: ${D.latest.at}</p><button type="button" class="pill small cut" data-edit aria-pressed="false">소식 빼기 (교수자용)</button></div>
       <aside class="box plain" role="note"><p><strong>요약이 없는 소식은 자동으로 모은 것이며 내용을 검토하지 않았습니다.</strong> 과제에 쓰기 전에 원문을 읽고 출처를 확인하세요.</p></aside>
       <div class="feed">${editBox()}<form class="filters">${U.searchField('국내외 AI 동향 검색')}${U.select('region', '지역', U.REGION)}${U.select('type', '자료 종류', TYPES)}</form><p class="count" role="status"></p><div class="results"></div></div>`;
     return { title: '국내외 AI 동향', body: U.page('국내외 AI 동향', '국내외 AI 뉴스, 영상, 정책, 연구를 최신순으로 모았습니다. 제목을 누르면 원문이 열립니다.', body), mount: (root) => {

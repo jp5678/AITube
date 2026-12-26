@@ -1,6 +1,6 @@
 // 영상 등록: 웹 화면(js/views-register.js)과 자동 등록 프로그램(tools/register.js)이 함께 쓴다.
 AIN.register = (function () {
-  const TITLE = { add: '[영상 등록]', remove: '[영상 빼기]', hide: '[동향 빼기]', show: '[동향 되돌리기]' };
+  const TITLE = { add: '[영상 등록]', remove: '[영상 빼기]', restore: '[영상 되돌리기]', hide: '[동향 빼기]', show: '[동향 되돌리기]' };
   const LIMIT = { title: 100, channel: 60, summary: 200, ask: 150 };
   const LEVELS = ['입문', '중급', '심화'];
   const MAX_SEC = 12 * 3600;
@@ -104,15 +104,17 @@ AIN.register = (function () {
   }
 
   const videoOf = (x) => ({ views: 0, date: '', by: '', sub: '', base: '', ...x, id: `v-yt-${x.yt}`, pick: true, checked: x.added });
-  // 등록한 영상을 더하고, 주차에 없는 영상을 알맞은 주차의 "더 볼 영상"(more)에 나누어 넣은 새 자료를 만든다.
+  // 교수자가 뺀 영상을 없애고, 등록한 영상을 더하고, 주차에 없는 영상을 알맞은 주차의 "더 볼 영상"(more)에 나누어 넣은 새 자료를 만든다.
   function apply(data) {
-    const known = new Set(data.videos.map((v) => v.yt));
+    const dropped = data.dropped || [];
+    const gone = new Set(dropped.map((x) => x.id));
+    const known = new Set([...data.videos, ...dropped].map((v) => v.yt));
     const added = (data.added || []).filter((x) => !known.has(x.yt)).map(videoOf);
-    const videos = [...added, ...data.videos];
-    const weeks = data.weeks.map((w) => ({ ...w, videos: [...w.videos, ...added.filter((v) => v.week === w.n).map((v) => v.id)] }));
+    const videos = [...added, ...data.videos.filter((v) => !gone.has(v.id))];
+    const weeks = data.weeks.map((w) => ({ ...w, videos: [...w.videos.filter((id) => !gone.has(id)), ...added.filter((v) => v.week === w.n).map((v) => v.id)] }));
     const placed = new Set(weeks.flatMap((w) => w.videos));
     const rest = videos.filter((v) => !placed.has(v.id)).map((v) => ({ id: v.id, n: weekOf(v) }));
-    return { videos, weeks: weeks.map((w) => ({ ...w, more: rest.filter((x) => x.n === w.n).map((x) => x.id) })) };
+    return { dropped, videos, weeks: weeks.map((w) => ({ ...w, more: rest.filter((x) => x.n === w.n).map((x) => x.id) })) };
   }
   return { TITLE, LIMIT, LEVELS, ASK, videoId, classify, weekOf, clean, cleanFeed, issueTitle, issueUrl, readIssue, apply };
 })();

@@ -49,9 +49,10 @@
   })) });
 
   const stack = (p) => html`<article class="stack"><a href="${U.watchUrl(p.videos[0], p.id)}"><span class="thumb"><img src="https://i.ytimg.com/vi/${p.videos[0].yt}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="stack-count">${U.icon('playlists')}영상 ${p.videos.length}개</span></span><h3>${p.name}</h3></a><p class="meta">${p.desc}</p></article>`;
+  const stacks = (ids) => ids.map(U.playlist).filter((p) => p.videos.length).map(stack); // 영상이 모두 빠진 목록은 보이지 않는다
   V.playlists = () => ({ title: '재생목록', body: U.page('재생목록', '순서대로 이어 보는 영상 묶음입니다. 한 편이 끝나면 다음 영상으로 넘어갑니다.', html`
-    <section class="shelf"><h2>골라 묶은 목록</h2><div class="video-grid">${D.playlists.map((p) => stack(U.playlist(p.id)))}</div></section>
-    <section class="shelf"><h2>주차별 목록</h2><div class="video-grid">${D.weeks.map((w) => stack(U.playlist(`week-${w.n}`)))}</div></section>`) });
+    <section class="shelf"><h2>골라 묶은 목록</h2><div class="video-grid">${stacks(D.playlists.map((p) => p.id))}</div></section>
+    <section class="shelf"><h2>주차별 목록</h2><div class="video-grid">${stacks(D.weeks.map((w) => `week-${w.n}`))}</div></section>`) });
 
   const shelfPage = (title, videos, hint, extra) => ({ title, body: U.page(title, videos.length ? `영상 ${videos.length}편` : '', html`${videos.length ? html`${extra || ''}${U.grid(videos)}` : U.empty(hint)}`) });
   V.liked = () => shelfPage('좋아요', find([...AIN.state.get().liked].reverse()), '좋아요를 누른 영상이 없습니다. 영상 아래의 "좋아요"를 누르면 여기에 모입니다.');

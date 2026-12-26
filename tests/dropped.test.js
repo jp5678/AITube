@@ -1,0 +1,76 @@
+// 골라 둔 영상 빼기: 요청 처리, 모든 화면에서 사라지는지, 되돌리기
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { load, scripts, plain, root } = require('./load.js');
+const { serialize, handle, handleDrop } = require('../tools/register.js');
+const files = scripts().filter((f) => f !== 'js/app.js');
+const place = { location: { protocol: 'https:', hash: '', origin: 'https://example.test' } };
+const AIN = load(files, place);
+const R = AIN.register;
+const issue = (action, v) => ({ title: R.issueTitle(action, v.title), body: new URL(R.issueUrl('a/b', action, { yt: v.yt, title: v.title })).searchParams.get('body') });
+const entry = (v) => ({ id: v.id, yt: v.yt, title: v.title, channel: v.channel, added: '2026-12-26' });
+const curated = AIN.data.videos.filter((v) => !v.pick);
+
+// 뺀 영상 목록을 넣어 사이트를 새로 불러온다. 목록 파일은 주차와 영상 자료 다음, js 앞에 와야 한다.
+function site(dropped) {
+  const file = path.join(os.tmpdir(), `aitube-dropped-${process.pid}.js`);
+  fs.writeFileSync(file, serialize(dropped, 'dropped'));
+  try {
+    const B = load(files.flatMap((f) => (f === 'data/added.js' ? [f, path.relative(root, file)] : [f])), place);
+    B.state = B.store.create(null);
+    return B;
+  } finally { fs.unlinkSync(file); }
+}
+const draw = (B, hash) => { const r = B.core.route(hash); return String(B.views[r.name](r).body); };
+const PAGES = ['home', 'weeks', 'topics', 'playlists', 'picks', 'news', 'notes', 'my', 'search?q=AI', ...AIN.data.weeks.map((w) => `week/${w.n}`)];
+
+test('영상을 빼고 되돌리며, 모자라게 된 주차를 알려 준다', () => {
+  const v = curated.find((x) => x.id === AIN.data.weeks[0].videos[0]);
+  const cut = handleDrop([], issue('remove', v), AIN, '2026-12-26');
+  assert.deepEqual([cut.ok, plain(cut.list)], [true, [plain(entry(v))]]);
+  assert.match(cut.text, /1주차 영상이 4편 남았습니다/);
+  assert.equal(handleDrop(cut.list, issue('remove', v), AIN, '2026-12-26').ok, false, '두 번 빼기');
+  assert.equal(handleDrop(cut.list, issue('restore', v), AIN, '2026-12-26').list.length, 0);
+  assert.equal(handleDrop([], issue('restore', v), AIN, '2026-12-26').ok, false);
+  assert.equal(handleDrop([], issue('remove', { yt: 'aaaaaaaaaaa', title: '없는 영상' }), AIN, '2026-12-26').ok, false);
+  assert.equal(handleDrop([], { title: '[영상 빼기] x', body: '' }, AIN, '2026-12-26').ok, false);
+  const extra = curated.find((x) => AIN.data.weeks.some((w) => w.more.includes(x.id)));
+  assert.equal(handleDrop([], issue('remove', extra), AIN, '2026-12-26').text, '사이트에서 영상을 뺐습니다.');
+});
+test('뺀 영상은 모든 화면에서 사라지고, 적어 둔 노트와 되돌리기는 남는다', async () => {
+  const v = curated.find((x) => x.id === AIN.data.weeks[2].videos[0]);
+  const B = site([entry(v)]);
+  assert.equal(B.data.videos.length, AIN.data.videos.length - 1);
+  PAGES.filter((p) => p !== 'picks').forEach((p) => assert.ok(!draw(B, `#/${p}`).includes(`watch/${v.id}`), p));
+  assert.equal(B.views.watch({ arg: v.id, query: {} }).title, '찾을 수 없는 화면');
+  assert.match(draw(B, '#/picks'), /뺀 영상 되돌리기/);
+  B.state.setVideoNote(v.id, '내가 적은 노트');
+  assert.match(draw(B, '#/notes'), new RegExp(`youtube.com/watch\\?v=${v.yt}[\\s\\S]*내가 적은 노트`));
+  const again = R.clean({ yt: v.yt, title: v.title, channel: v.channel, sec: 60, topic: 'basics', week: 0, level: '입문', lang: 'ko' }, AIN.data).item;
+  const add = { title: R.issueTitle('add', v.title), body: new URL(R.issueUrl('a/b', 'add', again)).searchParams.get('body') };
+  assert.match((await handle([], add, B, async () => ({}), '2026-12-26')).text, /뺀 영상 되돌리기/);
+});
+test('영상을 모두 빼도 화면이 열린다', () => {
+  const B = site(curated.map(entry));
+  PAGES.forEach((p) => assert.doesNotMatch(draw(B, `#/${p}`), /undefined|NaN|\[object Object\]/, p));
+  B.data.videos.forEach((v) => assert.ok(draw(B, `#/watch/${v.id}`)));
+});
+test('시청 화면의 교수자용 칸에 빼기가 있고, 지금 뺀 목록은 형식에 맞는다', () => {
+  AIN.state = AIN.store.create(null);
+  assert.match(draw(AIN, `#/watch/${curated[0].id}`), /영상 관리 \(교수자용\)[\s\S]*이 영상 빼기/);
+  const now = plain(load(['data/dropped.js']).data.dropped);
+  now.forEach((x) => { assert.match(x.id, /^v-/); assert.match(x.yt, /^[\w-]{11}$/); assert.ok(x.title && x.channel); });
+  const B = site(now);
+  PAGES.forEach((p) => assert.ok(draw(B, `#/${p}`), p));
+});
+test('빼기 단추는 빨강이고 되돌리기는 아니다', () => {
+  const B = site([entry(curated[0])]);
+  const picks = draw(B, '#/picks');
+  assert.match(picks, /class="pill cut"[^>]*>빼기/);
+  assert.match(picks, /class="pill"[^>]*>되돌리기/);
+  assert.match(draw(B, '#/news'), /class="pill small cut" data-edit/);
+  assert.match(draw(B, `#/watch/${curated[1].id}`), /class="pill small cut"[^>]*>이 영상 빼기/);
+});

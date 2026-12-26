@@ -44,7 +44,7 @@
       ${text('summary', '한 줄 소개 (선택)', '', R.LIMIT.summary, '비워 두면 기본 문장이 들어갑니다')}${text('ask', '토론 질문 (선택)', '', R.LIMIT.ask, '비워 두면 주제에 맞는 질문이 들어갑니다')}
       <button type="submit" class="btn">GitHub에서 등록 마치기</button>`;
   }
-  const mine = (list) => html`<ul class="added-list">${list.map((v) => html`<li><span>${v.title}</span>${U.link(R.issueUrl(D.site.repo, 'remove', { yt: v.yt, title: v.title }), '빼기', 'pill')}</li>`)}</ul>`;
+  const mine = (list, action, label) => html`<ul class="added-list">${list.map((v) => html`<li><span>${v.title}</span>${U.link(R.issueUrl(D.site.repo, action, { yt: v.yt, title: v.title }), label, action === 'remove' ? 'pill cut' : 'pill')}</li>`)}</ul>`;
 
   function connect(root) {
     const find = root.querySelector('[data-find]');
@@ -62,6 +62,7 @@
       if (!yt) { status.textContent = '유튜브 영상 주소를 붙여 넣어 주세요. 재생목록이나 채널 주소는 쓸 수 없습니다.'; return; }
       const old = D.videos.find((v) => v.yt === yt);
       if (old) { status.innerHTML = String(html`이미 있는 영상입니다: <a href="${U.watchUrl(old)}">${old.title}</a>`); return; }
+      if (D.dropped.some((v) => v.yt === yt)) { status.textContent = '사이트에서 뺀 영상입니다. 아래의 "뺀 영상 되돌리기"를 이용해 주세요.'; return; }
       status.textContent = '영상을 확인하는 중입니다.';
       frame.hidden = false;
       const [info, sec] = await Promise.all([readTitle(yt), readLength(frame, yt)]);
@@ -98,7 +99,8 @@
       <form data-save hidden></form>
       <section><h2>등록 방법</h2><ol class="points"><li>유튜브 링크를 붙여 넣고 "확인"을 누릅니다.</li><li>주제와 주차를 살펴보고 "GitHub에서 등록 마치기"를 누릅니다.</li><li>GitHub에 로그인한 뒤 초록색 "Create" 단추를 누릅니다. 저장소 주인이 올린 요청만 반영됩니다.</li></ol>
         <p>요청 내용은 GitHub에 공개되므로 학생이나 환자의 정보는 적지 마세요.</p></section>
-      ${picks.length ? html`<section><h2>등록한 영상 빼기</h2>${mine(picks)}</section>` : ''}</details>`;
+      ${picks.length ? html`<section><h2>등록한 영상 빼기</h2>${mine(picks, 'remove', '빼기')}</section>` : ''}
+      ${D.dropped.length ? html`<section><h2>뺀 영상 되돌리기</h2>${mine(D.dropped, 'restore', '되돌리기')}</section>` : ''}</details>`;
   // 최신 동향의 "추천 영상으로 등록"을 누르면 #/picks?yt=영상번호 로 들어온다. 이때는 등록 칸을 위에 펴고 바로 확인한다.
   AIN.views.picks = (route) => {
     const yt = (route && route.query.yt) || '';

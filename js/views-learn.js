@@ -6,6 +6,8 @@
   const V = AIN.views;
   const findWeek = (arg) => D.weeks.find((w) => String(w.n) === arg);
   const pick = (list, ids) => ids.map((id) => list.find((x) => x.id === id)).filter(Boolean);
+  const noted = () => [...D.videos, ...D.dropped]; // 교수자가 뺀 영상에 적은 노트도 잃지 않게 한다
+  const noteLink = (v) => (D.dropped.includes(v) ? `https://www.youtube.com/watch?v=${v.yt}` : U.watchUrl(v));
   U.term = (g) => html`<div><dt>${g.ko} <small lang="en">${g.en}</small></dt><dd>${g.def} <a href="#/week/${g.week}">${g.week}주</a></dd></div>`;
 
   V.weeks = () => {
@@ -94,16 +96,16 @@
 
   V.notes = () => {
     const st = AIN.state.get();
-    const ofVideos = D.videos.filter((v) => (st.videoNotes[v.id] || '').trim());
+    const ofVideos = noted().filter((v) => (st.videoNotes[v.id] || '').trim());
     const ofWeeks = D.weeks.filter((w) => (st.notes[w.n] || '').trim());
     const note = (href, title, text) => html`<article class="note box plain"><h3><a href="${href}">${title}</a></h3><p>${text}</p></article>`;
     const body = ofVideos.length + ofWeeks.length ? html`<p class="row"><button type="button" class="btn" data-export>노트 내려받기</button></p><p class="checked">${DOC_HELP}</p>
-      ${ofVideos.length ? html`<section class="shelf"><h2>영상 노트</h2>${ofVideos.map((v) => note(U.watchUrl(v), v.title, st.videoNotes[v.id]))}</section>` : ''}
+      ${ofVideos.length ? html`<section class="shelf"><h2>영상 노트</h2>${ofVideos.map((v) => note(noteLink(v), v.title, st.videoNotes[v.id]))}</section>` : ''}
       ${ofWeeks.length ? html`<section class="shelf"><h2>주차 메모</h2>${ofWeeks.map((w) => note(`#/week/${w.n}`, `${w.n}주 ${w.title}`, st.notes[w.n]))}</section>` : ''}`
       : U.empty('작성한 노트가 없습니다. 영상 아래의 "내 학습노트"에 적으면 여기에 모입니다.');
     return { title: '학습노트', body: U.page('학습노트', '영상과 주차 학습에서 적은 글을 모았습니다.', body), mount: (root) => {
       const button = root.querySelector('[data-export]');
-      if (button) button.addEventListener('click', () => download('나의_학습노트', noteReport(AIN.state.get(), D.weeks, D.videos)));
+      if (button) button.addEventListener('click', () => download('나의_학습노트', noteReport(AIN.state.get(), D.weeks, noted())));
     } };
   };
 
@@ -116,7 +118,7 @@
       <section class="shelf"><h2>기록 관리</h2><p>기록은 지금 쓰는 브라우저에만 저장됩니다. 다른 기기로 옮겨지지 않으며, 공용 컴퓨터를 썼다면 마친 뒤 지우세요.</p><p class="row"><button type="button" class="btn" data-export>기록 내려받기</button><button type="button" class="btn danger" data-reset>기록 모두 지우기</button></p><p class="checked">${DOC_HELP}</p></section>`;
     return { title: '내 학습', body: U.page('내 학습', '', body), mount: (root) => {
       AIN.chart.place(root);
-      root.querySelector('[data-export]').addEventListener('click', () => download('나의_학습_기록', report(AIN.state.get(), D.weeks, D.videos)));
+      root.querySelector('[data-export]').addEventListener('click', () => download('나의_학습_기록', report(AIN.state.get(), D.weeks, noted())));
       root.querySelector('[data-reset]').addEventListener('click', () => {
         if (!window.confirm('시청 기록, 점수, 좋아요, 저장한 자료, 노트를 모두 지울까요? 되돌릴 수 없습니다.')) return;
         const kept = AIN.state.reset();

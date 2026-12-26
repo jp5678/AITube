@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { load, scripts, plain } = require('./load.js');
-const { serialize, wanted, handle, handleFeed, isFeed } = require('../tools/register.js');
+const { serialize, wanted, handle, handleFeed, target } = require('../tools/register.js');
 const files = scripts().filter((f) => f !== 'js/app.js');
 const place = { location: { protocol: 'https:', hash: '', origin: 'https://example.test' } };
 const AIN = load(files, place);
@@ -133,7 +133,9 @@ test('동향 소식 빼기와 되돌리기 요청을 반영한다', () => {
   [{ id: 'javascript:alert(1)' }, { id: 'y-short' }, { id: 7 }, { id: `https://a.kr/${'a'.repeat(600)}` }, { title: ' ' }].forEach((bad) =>
     assert.equal(handleFeed([], ask('hide', { ...NEWS, ...bad }), R, '2026-12-26').ok, false, JSON.stringify(bad)));
   assert.equal(handleFeed([], { title: '[동향 빼기] x', body: '' }, R, '2026-12-26').ok, false);
-  assert.deepEqual([ask('hide', NEWS), ask('show', NEWS), ask('add', good), ask('remove', good)].map((x) => isFeed(x, R)), [true, true, false, false]);
+  assert.deepEqual(['hide', 'show', 'add', 'remove', 'restore'].map((a) => target(ask(a, good), [good], R)), ['hidden', 'hidden', 'added', 'added', 'dropped']);
+  assert.equal(target(ask('remove', good), [], R), 'dropped', '직접 등록하지 않은 영상');
+  assert.equal(target({ title: '[영상 빼기] x', body: '```json\nnull\n```' }, [good], R), 'dropped');
 });
 test('뺀 소식은 다시 모아도 동향에 나오지 않고 되돌릴 수 있다', () => {
   const vm = require('node:vm');
