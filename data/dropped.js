@@ -1,4 +1,12 @@
 // 교수자가 사이트에서 뺀 영상. tools/register.js가 자동으로 고치므로 직접 고치지 않아도 됩니다.
 window.AIN = window.AIN || {};
 AIN.data = AIN.data || {};
-AIN.data.dropped = [];
+AIN.data.dropped = [
+  {
+    "id": "v-sepsis-nurse",
+    "yt": "9h8etNMNBgQ",
+    "title": "AI in Nursing: 패혈증 예측과 임상 판단",
+    "channel": "NJCCN",
+    "added": "2026-12-26"
+  }
+];
