@@ -240,3 +240,8 @@ blockquote { margin: 0 0 1rem; padding: 1rem; background: var(--paper); border: 
 /* 로드맵의 더 볼 영상 */
 .more { margin-top: .4rem; }
 .more summary { cursor: pointer; width: fit-content; min-height: 32px; font-size: .92rem; font-weight: 700; color: var(--accent); }
+
+/* 최신 동향의 교수자용 소식 빼기 */
+.feed:not(.editing) .edit-only { display: none; }
+.feed { margin-top: 1.4rem; }
+.update-bar [data-edit] { margin-left: auto; }

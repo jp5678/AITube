@@ -1,6 +1,6 @@
 // 영상 등록: 웹 화면(js/views-register.js)과 자동 등록 프로그램(tools/register.js)이 함께 쓴다.
 AIN.register = (function () {
-  const TITLE = { add: '[영상 등록]', remove: '[영상 빼기]' };
+  const TITLE = { add: '[영상 등록]', remove: '[영상 빼기]', hide: '[동향 빼기]', show: '[동향 되돌리기]' };
   const LIMIT = { title: 100, channel: 60, summary: 200, ask: 150 };
   const LEVELS = ['입문', '중급', '심화'];
   const MAX_SEC = 12 * 3600;
@@ -83,6 +83,14 @@ AIN.register = (function () {
     return { item: { ...item, summary: item.summary || `${item.channel} 채널의 영상입니다. 교수님이 추천했습니다.` }, errors };
   }
 
+  // 최신 동향에서 뺄 소식의 번호: 영상(y-), 논문(p-), 뉴스(기사 주소)
+  const FEED_ID = /^(y-[\w-]{11}|p-\d{1,12}|https?:\/\/\S{1,500})$/;
+  function cleanFeed(raw) {
+    const r = raw && typeof raw === 'object' ? raw : {};
+    const item = { id: typeof r.id === 'string' && FEED_ID.test(r.id) ? r.id : '', title: line(r.title, LIMIT.title) };
+    return { item, errors: [!item.id && '소식의 번호가 올바르지 않습니다.', !item.title && '제목이 비어 있습니다.'].filter(Boolean) };
+  }
+
   const issueTitle = (action, title) => `${TITLE[action]} ${title}`;
   function issueUrl(repo, action, item) {
     const body = `아래 내용을 고치지 말고 그대로 등록해 주세요. 몇 분 뒤 사이트에 반영됩니다.\n\n\`\`\`json\n${JSON.stringify(item, null, 1)}\n\`\`\`\n`;
@@ -106,6 +114,6 @@ AIN.register = (function () {
     const rest = videos.filter((v) => !placed.has(v.id)).map((v) => ({ id: v.id, n: weekOf(v) }));
     return { videos, weeks: weeks.map((w) => ({ ...w, more: rest.filter((x) => x.n === w.n).map((x) => x.id) })) };
   }
-  return { TITLE, LIMIT, LEVELS, ASK, videoId, classify, weekOf, clean, issueTitle, issueUrl, readIssue, apply };
+  return { TITLE, LIMIT, LEVELS, ASK, videoId, classify, weekOf, clean, cleanFeed, issueTitle, issueUrl, readIssue, apply };
 })();
 if (AIN.data && AIN.data.videos && AIN.data.weeks) Object.assign(AIN.data, AIN.register.apply(AIN.data));

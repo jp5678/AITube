@@ -2,7 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { load, scripts, plain } = require('./load.js');
-const { serialize, wanted, handle } = require('../tools/register.js');
+const { serialize, wanted, handle, handleFeed, isFeed } = require('../tools/register.js');
 const files = scripts().filter((f) => f !== 'js/app.js');
 const place = { location: { protocol: 'https:', hash: '', origin: 'https://example.test' } };
 const AIN = load(files, place);
@@ -95,7 +95,7 @@ test('최신 동향의 영상마다 등록 단추가 있고, 누르면 링크가
   const root = { innerHTML: '' };
   // 날마다 바뀌는 수집 자료가 아니라 정해 둔 자료로 확인한다. 그래야 수집 결과 때문에 배포가 멈추지 않는다.
   const items = ['AAAAAAAAAA1', 'AAAAAAAAAA2'].map((yt) => ({ id: `y-${yt}`, kind: 'video', region: 'kr', date: '2026-12-25', org: '채널', title: yt, url: `https://www.youtube.com/watch?v=${yt}`, yt }));
-  const parts = { 'form.filters': { addEventListener() {} }, '.results': root, '.count': {}, '[data-update]': { addEventListener() {} } };
+  const parts = { 'form.filters': { addEventListener() {} }, '.results': root, '.count': {}, '[data-update]': { addEventListener() {} }, '[data-edit]': { addEventListener() {} } };
   const B = load(files, { ...place, FormData: function () { return []; } });
   B.state = B.store.create(null);
   B.data.latest = { at: '2026-12-25 06:00', items };
@@ -120,4 +120,38 @@ test('모든 영상이 한 주차 이상에 있고, 더 볼 영상은 필수 영
   assert.deepEqual(['v-pubmed-short', 'v-f-normal', 'v-tedx-ethics', 'v-mfds-trial', 'v-sepsis-forum'].map(place), [7, 11, 13, 14, 15]);
   Object.keys(AIN.data.site.topics).forEach((topic) => assert.ok(R.weekOf({ title: '?', topic }) >= 1, topic));
   assert.equal(R.weekOf({ title: 'PubMed 검색', topic: 'evidence', week: 3 }), 3);
+});
+const NEWS = { id: 'https://example.com/a?b=1&c=2', kind: 'news', region: 'kr', date: '2026-12-25', org: '매체', title: '<b>광고</b> 소식', url: 'https://example.com/a?b=1&c=2' };
+test('동향 소식 빼기와 되돌리기 요청을 반영한다', () => {
+  const ask = (action, x) => issue(action, x);
+  const cut = handleFeed([], ask('hide', NEWS), R, '2026-12-26');
+  assert.deepEqual([cut.ok, plain(cut.list)], [true, [{ id: NEWS.id, title: NEWS.title, added: '2026-12-26' }]]);
+  assert.equal(handleFeed(cut.list, ask('hide', NEWS), R, '2026-12-26').ok, false, '두 번 빼기');
+  const back = handleFeed(cut.list, ask('show', NEWS), R, '2026-12-26');
+  assert.deepEqual([back.ok, back.list.length], [true, 0]);
+  assert.equal(handleFeed([], ask('show', NEWS), R, '2026-12-26').ok, false, '뺀 적 없는 소식');
+  [{ id: 'javascript:alert(1)' }, { id: 'y-short' }, { id: 7 }, { id: `https://a.kr/${'a'.repeat(600)}` }, { title: ' ' }].forEach((bad) =>
+    assert.equal(handleFeed([], ask('hide', { ...NEWS, ...bad }), R, '2026-12-26').ok, false, JSON.stringify(bad)));
+  assert.equal(handleFeed([], { title: '[동향 빼기] x', body: '' }, R, '2026-12-26').ok, false);
+  assert.deepEqual([ask('hide', NEWS), ask('show', NEWS), ask('add', good), ask('remove', good)].map((x) => isFeed(x, R)), [true, true, false, false]);
+});
+test('뺀 소식은 다시 모아도 동향에 나오지 않고 되돌릴 수 있다', () => {
+  const vm = require('node:vm');
+  const saved = vm.runInNewContext(`var window = {}, AIN = {}; ${serialize([{ id: NEWS.id, title: NEWS.title, added: '2026-12-26' }], 'hidden').replace('window.AIN = window.AIN || {};', '')} AIN.data.hidden`);
+  const out = { innerHTML: '' };
+  const stub = { addEventListener() {} };
+  const parts = { 'form.filters': stub, '.results': out, '.count': {}, '[data-update]': stub, '[data-edit]': stub };
+  const B = load(files, { ...place, FormData: function () { return []; } });
+  B.state = B.store.create(null);
+  B.data.latest = { at: '2026-12-25 06:00', items: [NEWS, { ...NEWS, id: 'https://example.com/keep', url: 'https://example.com/keep', title: '남는 소식' }] };
+  B.data.hidden = plain(saved);
+  const view = B.views.news();
+  view.mount({ querySelector: (q) => parts[q] });
+  assert.ok(out.innerHTML.includes('남는 소식'));
+  assert.ok(!out.innerHTML.includes('광고'));
+  assert.equal((out.innerHTML.match(/이 소식 빼기/g) || []).length, 1, '자동으로 모은 소식에만 단추가 있다');
+  assert.match(String(view.body), /&lt;b&gt;광고&lt;\/b&gt; 소식<\/span>[\s\S]*되돌리기/);
+});
+test('지금 모은 소식은 모두 뺄 수 있고, 저장된 목록은 형식에 맞는다', () => {
+  [...AIN.data.latest.items, ...AIN.data.hidden].forEach((x) => assert.equal(R.cleanFeed(x).errors.length, 0, x.id));
 });
