@@ -3,6 +3,19 @@ window.AIN = window.AIN || {};
 AIN.data = AIN.data || {};
 AIN.data.added = [
   {
+    "yt": "umk4FYG7Kxs",
+    "title": "어마무시한 호주의 해킹 상황",
+    "channel": "Normaltic Place",
+    "sec": 1018,
+    "topic": "hacking",
+    "week": 12,
+    "level": "입문",
+    "lang": "ko",
+    "summary": "Normaltic Place 채널의 영상입니다. 교수님이 추천했습니다.",
+    "ask": "영상 속 공격을 막으려면 나와 병원은 각각 무엇을 미리 해 두어야 할까요?",
+    "added": "2026-12-26"
+  },
+  {
     "yt": "YmSh6IMoEkU",
     "title": "'자의식' 가진 AI?..인간의 의도와 '정렬' 가능할까 (유드코스키-김대식 대담) / SDF 2026",
     "channel": "SBS 뉴스",
