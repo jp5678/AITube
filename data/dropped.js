@@ -3,6 +3,13 @@ window.AIN = window.AIN || {};
 AIN.data = AIN.data || {};
 AIN.data.dropped = [
   {
+    "id": "v-karpathy-use",
+    "yt": "EWvNQjAaOHw",
+    "title": "How I use LLMs",
+    "channel": "Andrej Karpathy",
+    "added": "2026-12-26"
+  },
+  {
     "id": "v-fluency-limits",
     "yt": "W5cga7xipRI",
     "title": "AI Fluency 3B강: 능력과 한계",
