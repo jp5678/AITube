@@ -3,6 +3,19 @@ window.AIN = window.AIN || {};
 AIN.data = AIN.data || {};
 AIN.data.added = [
   {
+    "yt": "abH8sknEyak",
+    "title": "[SDF2026] \"AI 개발 경쟁의 유일한 승자는 AI\" | 엘리에저 유드코스키 / SBS",
+    "channel": "SBS D FORUM (SDF)",
+    "sec": 1683,
+    "topic": "basics",
+    "week": 0,
+    "level": "입문",
+    "lang": "ko",
+    "summary": "SBS D FORUM (SDF) 채널의 영상입니다. 교수님이 추천했습니다.",
+    "ask": "이 영상에서 새로 알게 된 것을 친구에게 한 문장으로 설명한다면 무엇이라고 하겠습니까?",
+    "added": "2026-12-26"
+  },
+  {
     "yt": "qWG4RCu31SM",
     "title": "박태웅 \"지능의 대폭발 직전 같다\"… AI 200만개가 AI를 만든다, 사람은 못 읽는다",
     "channel": "경제야! 놀자~",
