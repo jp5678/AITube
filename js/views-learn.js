@@ -17,12 +17,12 @@
     const stat = (value, label) => html`<div><strong>${value}</strong><span>${label}</span></div>`;
     const item = (w) => (v) => html`<li class="${seen(v.id) ? 'seen' : ''}"><a href="${U.watchUrl(v, `week-${w.n}`)}">${v.title}</a> <span>${duration(v.sec)}${seen(v.id) ? ', 열어 봄' : ''}</span></li>`;
     const more = (w) => (w.more.length ? html`<details class="more"><summary>더 볼 영상 ${w.more.length}편</summary><ul>${pick(D.videos, w.more).map(item(w))}</ul></details>` : '');
-    const row = (w) => html`<li class="week-card"><a class="week-no" href="#/week/${w.n}">${w.n}주<small>${U.weekVideos(w).filter(seen).length}/${U.weekVideos(w).length}</small></a>
-      <div><h3><a href="#/week/${w.n}">${w.title}</a>${st.done.includes(String(w.n)) ? html` <em class="stamp">완료</em>` : ''}</h3>
-      <ul>${pick(D.videos, w.videos).map(item(w))}</ul>${more(w)}</div></li>`;
-    const body = html`<div class="stats">${stat(`${all.filter(seen).length}/${all.length}`, '열어 본 영상')}${stat(`${Object.keys(st.quiz).length}/15`, '푼 퀴즈')}${stat(`${st.done.length}/15`, '마친 주차')}</div>
-      ${D.site.phases.map((p) => html`<section class="shelf"><h2>${p.name} <small>${p.note}</small></h2><ol class="weeks">${D.weeks.filter((w) => w.n >= p.from && w.n <= p.to).map(row)}</ol></section>`)}`;
-    return { title: '15주 로드맵', body: U.page('15주 로드맵', '순서대로 보면 좋지만, 필요한 주차부터 시작해도 됩니다.', body) };
+    const row = (w) => html`<li class="week-card"><div class="week-head"><a class="week-no" href="#/week/${w.n}">${w.n}주<small>${U.weekVideos(w).filter(seen).length}/${U.weekVideos(w).length}</small></a>
+      <h3><a href="#/week/${w.n}">${w.title}</a>${st.done.includes(String(w.n)) ? html` <em class="stamp">완료</em>` : ''}</h3></div>
+      <ul>${pick(D.videos, w.videos).map(item(w))}</ul>${more(w)}</li>`;
+    const stats = html`<div class="stats">${stat(`${all.filter(seen).length}/${all.length}`, '열어 본 영상')}${stat(`${Object.keys(st.quiz).length}/15`, '푼 퀴즈')}${stat(`${st.done.length}/15`, '마친 주차')}</div>`;
+    const body = html`${D.site.phases.map((p) => html`<section class="shelf"><h2>${p.name} <small>${p.note}</small></h2><ol class="weeks">${D.weeks.filter((w) => w.n >= p.from && w.n <= p.to).map(row)}</ol></section>`)}`;
+    return { title: '15주 로드맵', body: html`<div class="pinned">${U.page('15주 로드맵', '순서대로 보면 좋지만, 필요한 주차부터 시작해도 됩니다.', stats)}</div>${body}` };
   };
 
   V.week = (route) => {

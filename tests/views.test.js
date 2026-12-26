@@ -57,6 +57,14 @@ test('이어 보기: 멈춘 곳부터 재생하고, 끝까지 본 영상은 처�
   assert.match(draw('#/').body, /이어서 보기/);
   assert.match(draw('#/history').body, /LLM 설명/);
 });
+test('로드맵: 제목과 숫자는 고정 칸에, 주차 카드 15개는 그 아래에 있다', () => {
+  fresh();
+  const [top, rest] = draw('#/weeks').body.split(/<\/div><section/, 2);
+  assert.match(top, /^<div class="pinned"><header[\s\S]*<h1[\s\S]*열어 본 영상[\s\S]*마친 주차/);
+  assert.doesNotMatch(top, /week-card/);
+  assert.equal((draw('#/weeks').body.match(/<li class="week-card"><div class="week-head">/g) || []).length, 15);
+  assert.ok(rest);
+});
 test('내 학습의 영상 수는 지금 있는 영상만 세어 로드맵과 같다', () => {
   fresh();
   AIN.state.watch('v-llm-ko', 10, 1); AIN.state.watch('v-gone', 10, 2);
