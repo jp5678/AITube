@@ -3,6 +3,13 @@ window.AIN = window.AIN || {};
 AIN.data = AIN.data || {};
 AIN.data.dropped = [
   {
+    "id": "v-fluency-4d",
+    "yt": "W4Ua6XFfX9w",
+    "title": "AI Fluency 2B강: 4D 프레임워크",
+    "channel": "Anthropic",
+    "added": "2026-12-26"
+  },
+  {
     "id": "v-ppt-clean",
     "yt": "iSBG2dBcpHE",
     "title": "깔끔한 PPT를 만드는 5가지 방법",
