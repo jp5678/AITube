@@ -3,6 +3,19 @@ window.AIN = window.AIN || {};
 AIN.data = AIN.data || {};
 AIN.data.added = [
   {
+    "yt": "YmSh6IMoEkU",
+    "title": "'자의식' 가진 AI?..인간의 의도와 '정렬' 가능할까 (유드코스키-김대식 대담) / SDF 2026",
+    "channel": "SBS 뉴스",
+    "sec": 1063,
+    "topic": "future",
+    "week": 11,
+    "level": "입문",
+    "lang": "ko",
+    "summary": "SBS 뉴스 채널의 영상입니다. 교수님이 추천했습니다.",
+    "ask": "영상의 예측 가운데 근거가 충분한 것과 부족한 것을 하나씩 고른다면 무엇인가요?",
+    "added": "2026-12-26"
+  },
+  {
     "yt": "abH8sknEyak",
     "title": "[SDF2026] \"AI 개발 경쟁의 유일한 승자는 AI\" | 엘리에저 유드코스키 / SBS",
     "channel": "SBS D FORUM (SDF)",
