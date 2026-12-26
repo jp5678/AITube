@@ -3,6 +3,13 @@ window.AIN = window.AIN || {};
 AIN.data = AIN.data || {};
 AIN.data.dropped = [
   {
+    "id": "v-fluency-limits",
+    "yt": "W5cga7xipRI",
+    "title": "AI Fluency 3B강: 능력과 한계",
+    "channel": "Anthropic",
+    "added": "2026-12-26"
+  },
+  {
     "id": "v-factcheck",
     "yt": "TyPpjhjJCKY",
     "title": "팩트체크로 가짜 뉴스를 찾아라",
