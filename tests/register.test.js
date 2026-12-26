@@ -133,7 +133,7 @@ test('동향 소식 빼기와 되돌리기 요청을 반영한다', () => {
   [{ id: 'javascript:alert(1)' }, { id: 'y-short' }, { id: 7 }, { id: `https://a.kr/${'a'.repeat(600)}` }, { title: ' ' }].forEach((bad) =>
     assert.equal(handleFeed([], ask('hide', { ...NEWS, ...bad }), R, '2026-12-26').ok, false, JSON.stringify(bad)));
   assert.equal(handleFeed([], { title: '[동향 빼기] x', body: '' }, R, '2026-12-26').ok, false);
-  assert.deepEqual(['hide', 'show', 'add', 'remove', 'restore'].map((a) => target(ask(a, good), [good], R)), ['hidden', 'hidden', 'added', 'added', 'dropped']);
+  assert.deepEqual(['hide', 'show', 'add', 'remove'].map((a) => target(ask(a, good), [good], R)), ['hidden', 'hidden', 'added', 'added']);
   assert.equal(target(ask('remove', good), [], R), 'dropped', '직접 등록하지 않은 영상');
   assert.equal(target({ title: '[영상 빼기] x', body: '```json\nnull\n```' }, [good], R), 'dropped');
 });
@@ -151,7 +151,7 @@ test('뺀 소식은 다시 모아도 동향에 나오지 않고 되돌릴 수 �
   view.mount({ querySelector: (q) => parts[q] });
   assert.ok(out.innerHTML.includes('남는 소식'));
   assert.ok(!out.innerHTML.includes('광고'));
-  assert.equal((out.innerHTML.match(/>빼기</g) || []).length, 1, '자동으로 모은 소식에만 단추가 있다');
+  assert.equal((out.innerHTML.match(/<span>빼기</g) || []).length, 1, '자동으로 모은 소식에만 단추가 있다');
   assert.match(String(view.body), /&lt;b&gt;광고&lt;\/b&gt; 소식<\/span>[\s\S]*되돌리기/);
 });
 test('지금 모은 소식은 모두 뺄 수 있고, 저장된 목록은 형식에 맞는다', () => {

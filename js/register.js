@@ -1,6 +1,6 @@
 // 영상 등록: 웹 화면(js/views-register.js)과 자동 등록 프로그램(tools/register.js)이 함께 쓴다.
 AIN.register = (function () {
-  const TITLE = { add: '[영상 등록]', remove: '[영상 빼기]', restore: '[영상 되돌리기]', hide: '[동향 빼기]', show: '[동향 되돌리기]' };
+  const TITLE = { add: '[영상 등록]', remove: '[영상 빼기]', hide: '[동향 빼기]', show: '[동향 되돌리기]' };
   const LIMIT = { title: 100, channel: 60, summary: 200, ask: 150 };
   const LEVELS = ['입문', '중급', '심화'];
   const MAX_SEC = 12 * 3600;
@@ -108,9 +108,10 @@ AIN.register = (function () {
   function apply(data) {
     const dropped = data.dropped || [];
     const gone = new Set(dropped.map((x) => x.id));
-    const known = new Set([...data.videos, ...dropped].map((v) => v.yt));
+    const kept = data.videos.filter((v) => !gone.has(v.id));
+    const known = new Set(kept.map((v) => v.yt)); // 뺀 영상도 링크로 다시 등록하면 추천 영상으로 나온다
     const added = (data.added || []).filter((x) => !known.has(x.yt)).map(videoOf);
-    const videos = [...added, ...data.videos.filter((v) => !gone.has(v.id))];
+    const videos = [...added, ...kept];
     const weeks = data.weeks.map((w) => ({ ...w, videos: [...w.videos.filter((id) => !gone.has(id)), ...added.filter((v) => v.week === w.n).map((v) => v.id)] }));
     const placed = new Set(weeks.flatMap((w) => w.videos));
     const rest = videos.filter((v) => !placed.has(v.id)).map((v) => ({ id: v.id, n: weekOf(v) }));

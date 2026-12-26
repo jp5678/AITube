@@ -43,7 +43,7 @@ AIN.ui = (function () {
   const pick = (v) => (v.pick ? html` <span class="pick">교수 추천</span>` : '');
   const facts = (list) => list.filter(Boolean).map((x) => html`<span>${x}</span>`);
   // 교수자용 빼기: GitHub 요청 화면을 연다. 저장소 주인의 요청만 반영되므로 학생이 눌러도 바뀌지 않는다.
-  const cut = (href, what, cls) => html`<a class="pill ${cls || ''} cut" href="${href}" target="_blank" rel="noopener" title="교수자용: 열린 GitHub 화면에서 Create를 누르면 사이트에서 빠집니다" aria-label="이 ${what} 빼기 (교수자용, 새 창)">빼기</a>`;
+  const cut = (href, what, cls) => html`<a class="pill ${cls || ''} cut" href="${href}" target="_blank" rel="noopener" title="교수자용: 열린 GitHub 화면에서 Create를 누르면 사이트에서 빠집니다" aria-label="이 ${what} 빼기 (교수자용, 새 창)">${icon('trash')}<span>빼기</span></a>`;
   const cutVideo = (v, cls) => cut(AIN.register.issueUrl(D.site.repo, 'remove', { yt: v.yt, title: v.title }), '영상', cls);
   const video = (v, list, extra) => html`<article class="video"><a href="${watchUrl(v, list)}">${thumb(v)}<h3>${v.title}</h3></a>
     <p class="channel">${v.channel}${v.by ? html` <span class="by">${v.by}</span>` : ''}${pick(v)}</p>

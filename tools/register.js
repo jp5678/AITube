@@ -50,21 +50,19 @@ async function handle(list, issue, AIN, look, today) {
   const { item, errors } = R.clean(req.item, data);
   if (errors.length) return no(errors.join(' '));
   if (list.some((x) => x.yt === item.yt) || data.videos.some((v) => !v.pick && v.yt === item.yt)) return no('이미 사이트에 있는 영상입니다.');
-  if (data.dropped.some((x) => x.yt === item.yt)) return no('사이트에서 뺀 영상입니다. "추천 영상" 화면의 "뺀 영상 되돌리기"를 이용해 주세요.');
   const real = await look(item.yt);
   if (real.missing) return no('유튜브에서 영상을 찾을 수 없습니다. 비공개이거나 삭제된 영상일 수 있습니다.');
   const saved = R.clean({ ...item, channel: real.channel || item.channel }, data).item;
   const place = `${R.weekOf(saved)}주차와 "${data.site.topics[saved.topic]}" 주제`;
   return { list: [{ ...saved, added: today }, ...list], ok: true, text: `등록했습니다. ${place}에서 볼 수 있습니다.` };
 }
-// 처음부터 골라 둔 영상을 빼거나 되돌리는 요청 하나를 반영한다. 영상이 모자라게 된 주차가 있으면 답에 적는다.
+// 처음부터 골라 둔 영상을 빼는 요청 하나를 반영한다. 영상이 모자라게 된 주차가 있으면 답에 적는다.
 function handleDrop(dropped, issue, { register: R, data }, today) {
   const req = R.readIssue(issue.title, issue.body);
   const no = (text) => ({ list: dropped, ok: false, text });
   if (!req || !req.item) return no('요청 내용을 읽지 못했습니다. 사이트에서 다시 만들어 주세요.');
   const { yt } = req.item;
   const was = dropped.some((x) => x.yt === yt);
-  if (req.action === 'restore') return was ? { list: dropped.filter((x) => x.yt !== yt), ok: true, text: '영상을 원래 자리로 되돌렸습니다.' } : no('뺀 영상 가운데 찾지 못했습니다. 이미 되돌렸을 수 있습니다.');
   const v = data.videos.find((x) => !x.pick && x.yt === yt);
   if (was || !v) return no('사이트에서 찾지 못한 영상입니다. 이미 뺐을 수 있습니다.');
   const list = [{ id: v.id, yt: v.yt, title: v.title, channel: v.channel, added: today }, ...dropped];
@@ -90,7 +88,6 @@ function target(issue, added, R) {
   const req = R.readIssue(issue.title, issue.body);
   const is = (...names) => names.some((k) => String(issue.title).startsWith(R.TITLE[k]));
   if (is('hide', 'show')) return 'hidden';
-  if (is('restore')) return 'dropped';
   return is('remove') && !(req && req.item && added.some((x) => x.yt === req.item.yt)) ? 'dropped' : 'added';
 }
 async function run() {

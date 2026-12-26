@@ -255,8 +255,7 @@ blockquote { margin: 0 0 1rem; padding: 1rem; background: var(--paper); border: 
 .more { margin-top: .4rem; }
 .more summary { cursor: pointer; width: fit-content; min-height: 32px; font-size: .92rem; font-weight: 700; color: var(--accent); }
 
-/* 교수자용 빼기 단추: 밝은 화면과 어두운 화면에서 모두 흰 글씨가 잘 읽히는 빨강 */
-.pill.cut { background: #c62828; color: #fff; }
-.video .cut { color: #fff; }
+/* 교수자용 빼기 단추: 바탕은 다른 단추와 같고, 글씨와 아이콘만 옅은 빨강이다 */
+.pill.cut { color: #9a4040; }
+[data-theme=dark] .pill.cut { color: #d9a3a3; }
 .video .row { margin-top: .5rem; }
-.pill.cut:hover { background: #a81f1f; border-color: transparent; }
