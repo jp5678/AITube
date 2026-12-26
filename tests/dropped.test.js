@@ -56,6 +56,18 @@ test('뺀 영상은 모든 화면에서 사라지고, 적어 둔 노트와 되�
   const add = { title: R.issueTitle('add', v.title), body: new URL(R.issueUrl('a/b', 'add', again)).searchParams.get('body') };
   assert.match((await handle([], add, B, async () => ({}), '2026-12-26')).text, /뺀 영상 되돌리기/);
 });
+test('영상을 빼면 로드맵, 홈, 내 학습의 영상 수가 함께 줄어든다', () => {
+  const [cut, other] = curated.filter((v) => AIN.data.weeks[2].videos.includes(v.id));
+  const numbers = (B) => {
+    [cut, other].forEach((v) => B.state.watch(v.id, 10, 1));
+    return [/<strong>(\d+\/\d+)<\/strong><span>열어 본 영상/.exec(draw(B, '#/weeks'))[1], /<small>(\d+\/\d+)<\/small>/.exec(draw(B, '#/weeks').split('href="#/week/3">3주')[1])[1],
+      /국내외 영상 (\d+)편/.exec(draw(B, '#/home'))[1], /<strong>(\d+)편<\/strong>을 열어/.exec(draw(B, '#/my'))[1]];
+  };
+  const all = AIN.data.videos.length;
+  const week = AIN.ui.weekVideos(AIN.data.weeks[2]).length;
+  assert.deepEqual(numbers(site([])), [`2/${all}`, `2/${week}`, `${all}`, '2']);
+  assert.deepEqual(numbers(site([entry(cut)])), [`1/${all - 1}`, `1/${week - 1}`, `${all - 1}`, '1']);
+});
 test('영상을 모두 빼도 화면이 열린다', () => {
   const B = site(curated.map(entry));
   PAGES.forEach((p) => assert.doesNotMatch(draw(B, `#/${p}`), /undefined|NaN|\[object Object\]/, p));

@@ -29,7 +29,9 @@
       return { title: '오류', body: AIN.ui.page('화면을 열지 못했습니다', '새로고침해도 같으면 담당 교수자에게 알려 주세요.', '') };
     }
   }
+  let typed = false; // 이 화면에서 글을 쓰거나 답을 골랐는지
   AIN.render = function () {
+    typed = false;
     const r = route(location.hash);
     const view = build(r);
     AIN.player.stop();
@@ -91,6 +93,22 @@
   });
   // 탭을 여러 개 열어도 서로의 기록을 지우지 않게 한다.
   window.addEventListener('storage', (e) => { if (e.key === AIN.store.KEY || e.key === null) AIN.state.sync(); });
-  window.addEventListener('hashchange', () => { AIN.render(); main.querySelector('h1').focus({ preventScroll: true }); });
+  // 화면을 옮기거나 다른 창에서 돌아왔을 때, 그리고 잠시마다 새로 올라온 사이트가 있는지 본다.
+  const CHECK_EVERY = 60000;
+  const fresh = AIN.fresh.create({
+    mine: AIN.fresh.version([...document.scripts].map((s) => s.src).join(' ')),
+    read: async () => {
+      const res = await fetch('./', { cache: 'no-store', signal: AbortSignal.timeout(10000) });
+      if (!res.ok) throw new Error(`응답 ${res.status}`);
+      return res.text();
+    },
+    reload: () => location.reload(),
+    busy: () => typed || route(location.hash).name === 'watch',
+    clock: () => Date.now()
+  });
+  document.addEventListener('input', () => { typed = true; });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) fresh.check(); });
+  setInterval(() => { if (!document.hidden) fresh.check(); }, CHECK_EVERY);
+  window.addEventListener('hashchange', () => { AIN.render(); main.querySelector('h1').focus({ preventScroll: true }); fresh.check(); });
   AIN.render();
 })();
