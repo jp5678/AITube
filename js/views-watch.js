@@ -79,9 +79,6 @@
     draw();
   }
 
-  // 교수자용: GitHub 요청 화면을 연다. 저장소 주인의 요청만 반영되므로 학생이 눌러도 바뀌지 않는다.
-  const manage = (v) => html`<details class="manage"><summary>영상 관리 (교수자용)</summary><p>빼면 홈, 주제별, 주차, 재생목록에서 함께 사라집니다. 열린 GitHub 화면에서 로그인한 뒤 초록색 "Create" 단추를 누르면 몇 분 뒤 반영됩니다. ${v.pick ? '다시 넣으려면 링크로 새로 등록하세요.' : '"추천 영상" 화면에서 되돌릴 수 있습니다.'}</p>
-      <p class="row">${U.link(AIN.register.issueUrl(D.site.repo, 'remove', { yt: v.yt, title: v.title }), '이 영상 빼기', 'pill small cut')}</p></details>`;
   const debate = () => { const p = U.playlist('debate'); return p.videos.length ? html` <a href="${U.watchUrl(p.videos[0], p.id)}">찬반 재생목록</a>으로 다른 주장도 들어 보세요.` : ''; };
 
   AIN.views.watch = (route) => {
@@ -94,14 +91,14 @@
     const body = html`<div class="watch"><div class="watch-main"><div class="player">${player(v, url)}</div>
       <h1 tabindex="-1">${v.title}</h1>
       <div class="watch-bar"><p class="owner"><span class="avatar" aria-hidden="true">${v.channel.slice(0, 1)}</span><strong>${v.channel}</strong>${v.by ? html`<span class="by">${v.by}</span>` : ''}${U.pick(v)}</p>
-        <div class="row">${U.toggle('liked', v.id)}${U.toggle('later', v.id)}${needsCaption(v) && !isFile() ? html`<button type="button" class="pill" data-korean>${U.icon('caption')}<span>한국어 자막</span></button>` : ''}${U.link(url, 'YouTube에서 보기', 'pill')}</div></div>
+        <div class="row">${U.toggle('liked', v.id)}${U.toggle('later', v.id)}${needsCaption(v) && !isFile() ? html`<button type="button" class="pill" data-korean>${U.icon('caption')}<span>한국어 자막</span></button>` : ''}${U.link(url, 'YouTube에서 보기', 'pill')}${U.cutVideo(v)}</div></div>
       <section class="box"><p class="meta strong">${U.facts([U.seen(v), v.date && `${U.when(v)} (${U.dateText(v.date)})`, duration(v.sec), v.level, v.sub ? `영어 음성, ${U.SUB[v.sub]}` : `${U.LANG[v.lang]} 음성`])}</p>
         <p>${v.summary}</p><p class="row">${weeks.map((w) => html`<a class="tag" href="#/week/${w.n}">${w.n}주 ${w.title}</a>`)}<a class="tag tag-int" href="#/topics">${D.site.topics[v.topic]}</a></p></section>
       ${v.topic === 'future' ? html`<aside class="box plain" role="note"><p>영상에 나오는 시기와 확률은 말하는 사람의 예측이며 확정된 사실이 아닙니다. 전문가의 의견도 크게 갈립니다.${debate()}</p></aside>` : ''}
       <section class="box ask"><h2>토론 질문</h2><p>${v.ask}</p></section>
       <section class="box plain"><h2><label for="note">내 학습노트</label></h2><p class="row"><button type="button" class="pill" data-stamp>${U.icon('later')}<span>현재 시간 넣기</span></button></p>
         <textarea id="note" rows="5" maxlength="5000" aria-describedby="note-help" placeholder="보면서 떠오른 생각이나 토론 질문의 답을 적어 보세요.">${AIN.state.get().videoNotes[v.id] || ''}</textarea>
-        <div class="marks" hidden></div><p id="note-help" class="checked">이 브라우저에만 자동 저장됩니다. 환자 정보는 적지 마세요.</p></section>${manage(v)}</div>
+        <div class="marks" hidden></div><p id="note-help" class="checked">이 브라우저에만 자동 저장됩니다. 환자 정보는 적지 마세요.</p></section></div>
       ${aside(v, list)}</div>`;
     return { title: v.title, body, mount: (root) => {
       connect(root, v, list);

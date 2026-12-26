@@ -113,7 +113,7 @@
     const st = AIN.state.get();
     const res = D.resources.filter((r) => st.saved.includes(r.id));
     const body = html`${AIN.chart(st)}
-      <p>15주 중 <strong>${st.done.length}주</strong>를 마쳤고, 영상 <strong>${Object.keys(st.history).length}편</strong>을 열어 보았습니다.</p>
+      <p>15주 중 <strong>${st.done.length}주</strong>를 마쳤고, 영상 <strong>${D.videos.filter((v) => Object.hasOwn(st.history, v.id)).length}편</strong>을 열어 보았습니다.</p>
       <section class="shelf"><h2>저장한 자료</h2>${res.length ? res.map((r) => U.resource(r)) : U.empty('저장한 자료가 없습니다. 최신 동향이나 학습 도구에서 "저장"을 누르면 여기에 모입니다.')}</section>
       <section class="shelf"><h2>기록 관리</h2><p>기록은 지금 쓰는 브라우저에만 저장됩니다. 다른 기기로 옮겨지지 않으며, 공용 컴퓨터를 썼다면 마친 뒤 지우세요.</p><p class="row"><button type="button" class="btn" data-export>기록 내려받기</button><button type="button" class="btn danger" data-reset>기록 모두 지우기</button></p><p class="checked">${DOC_HELP}</p></section>`;
     return { title: '내 학습', body: U.page('내 학습', '', body), mount: (root) => {

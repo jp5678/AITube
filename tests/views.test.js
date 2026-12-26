@@ -45,7 +45,8 @@ test('검색 결과가 없으면 다음에 할 일을 알려 준다', () => asse
 test('시청 화면: 재생목록이 있으면 순서를 보여 주고, 맞지 않는 목록은 무시한다', () => {
   fresh();
   assert.match(draw('#/watch/v-pubmed-basic?list=pubmed').body, /2 \/ 4/);
-  assert.match(draw('#/watch/v-llm-ko?list=week-3').body, /1 \/ 5/);
+  // 교수자가 영상을 등록하면 주차의 영상 수가 달라지므로 자료에서 센다.
+  assert.match(draw('#/watch/v-llm-ko?list=week-3').body, new RegExp(`1 / ${AIN.ui.weekVideos(AIN.data.weeks[2]).length}<`));
   ['pubmed', 'none', 'week-99'].forEach((x) => assert.doesNotMatch(draw(`#/watch/v-llm-ko?list=${x}`).body, /class="queue"/, x));
 });
 test('이어 보기: 멈춘 곳부터 재생하고, 끝까지 본 영상은 처음부터 재생한다', () => {
@@ -55,6 +56,12 @@ test('이어 보기: 멈춘 곳부터 재생하고, 끝까지 본 영상은 처�
   assert.match(draw('#/watch/v-llm-ibm').body, /start=0&/);
   assert.match(draw('#/').body, /이어서 보기/);
   assert.match(draw('#/history').body, /LLM 설명/);
+});
+test('내 학습의 영상 수는 지금 있는 영상만 세어 로드맵과 같다', () => {
+  fresh();
+  AIN.state.watch('v-llm-ko', 10, 1); AIN.state.watch('v-gone', 10, 2);
+  assert.match(draw('#/my').body, /<strong>1편<\/strong>을 열어/);
+  assert.match(draw('#/weeks').body, new RegExp(`<strong>1/${AIN.data.videos.length}</strong>`));
 });
 test('영상 노트의 태그는 글자로만 나온다', () => {
   fresh();

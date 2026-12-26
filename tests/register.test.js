@@ -95,7 +95,7 @@ test('최신 동향의 영상마다 등록 단추가 있고, 누르면 링크가
   const root = { innerHTML: '' };
   // 날마다 바뀌는 수집 자료가 아니라 정해 둔 자료로 확인한다. 그래야 수집 결과 때문에 배포가 멈추지 않는다.
   const items = ['AAAAAAAAAA1', 'AAAAAAAAAA2'].map((yt) => ({ id: `y-${yt}`, kind: 'video', region: 'kr', date: '2026-12-25', org: '채널', title: yt, url: `https://www.youtube.com/watch?v=${yt}`, yt }));
-  const parts = { 'form.filters': { addEventListener() {} }, '.results': root, '.count': {}, '[data-update]': { addEventListener() {} }, '[data-edit]': { addEventListener() {} } };
+  const parts = { 'form.filters': { addEventListener() {} }, '.results': root, '.count': {}, '[data-update]': { addEventListener() {} } };
   const B = load(files, { ...place, FormData: function () { return []; } });
   B.state = B.store.create(null);
   B.data.latest = { at: '2026-12-25 06:00', items };
@@ -142,7 +142,7 @@ test('뺀 소식은 다시 모아도 동향에 나오지 않고 되돌릴 수 �
   const saved = vm.runInNewContext(`var window = {}, AIN = {}; ${serialize([{ id: NEWS.id, title: NEWS.title, added: '2026-12-26' }], 'hidden').replace('window.AIN = window.AIN || {};', '')} AIN.data.hidden`);
   const out = { innerHTML: '' };
   const stub = { addEventListener() {} };
-  const parts = { 'form.filters': stub, '.results': out, '.count': {}, '[data-update]': stub, '[data-edit]': stub };
+  const parts = { 'form.filters': stub, '.results': out, '.count': {}, '[data-update]': stub };
   const B = load(files, { ...place, FormData: function () { return []; } });
   B.state = B.store.create(null);
   B.data.latest = { at: '2026-12-25 06:00', items: [NEWS, { ...NEWS, id: 'https://example.com/keep', url: 'https://example.com/keep', title: '남는 소식' }] };
@@ -151,7 +151,7 @@ test('뺀 소식은 다시 모아도 동향에 나오지 않고 되돌릴 수 �
   view.mount({ querySelector: (q) => parts[q] });
   assert.ok(out.innerHTML.includes('남는 소식'));
   assert.ok(!out.innerHTML.includes('광고'));
-  assert.equal((out.innerHTML.match(/이 소식 빼기/g) || []).length, 1, '자동으로 모은 소식에만 단추가 있다');
+  assert.equal((out.innerHTML.match(/>빼기</g) || []).length, 1, '자동으로 모은 소식에만 단추가 있다');
   assert.match(String(view.body), /&lt;b&gt;광고&lt;\/b&gt; 소식<\/span>[\s\S]*되돌리기/);
 });
 test('지금 모은 소식은 모두 뺄 수 있고, 저장된 목록은 형식에 맞는다', () => {

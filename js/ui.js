@@ -42,9 +42,12 @@ AIN.ui = (function () {
   const when = (v) => (v.date ? ago(v.date) : '');
   const pick = (v) => (v.pick ? html` <span class="pick">교수 추천</span>` : '');
   const facts = (list) => list.filter(Boolean).map((x) => html`<span>${x}</span>`);
-  const video = (v, list) => html`<article class="video"><a href="${watchUrl(v, list)}">${thumb(v)}<h3>${v.title}</h3></a>
+  // 교수자용 빼기: GitHub 요청 화면을 연다. 저장소 주인의 요청만 반영되므로 학생이 눌러도 바뀌지 않는다.
+  const cut = (href, what, cls) => html`<a class="pill ${cls || ''} cut" href="${href}" target="_blank" rel="noopener" title="교수자용: 열린 GitHub 화면에서 Create를 누르면 사이트에서 빠집니다" aria-label="이 ${what} 빼기 (교수자용, 새 창)">빼기</a>`;
+  const cutVideo = (v, cls) => cut(AIN.register.issueUrl(D.site.repo, 'remove', { yt: v.yt, title: v.title }), '영상', cls);
+  const video = (v, list, extra) => html`<article class="video"><a href="${watchUrl(v, list)}">${thumb(v)}<h3>${v.title}</h3></a>
     <p class="channel">${v.channel}${v.by ? html` <span class="by">${v.by}</span>` : ''}${pick(v)}</p>
-    <p class="meta">${facts([seen(v), when(v), v.level])}</p></article>`;
+    <p class="meta">${facts([seen(v), when(v), v.level])}</p>${extra || ''}</article>`;
   const grid = (videos, list) => html`<div class="video-grid">${videos.map((v) => video(v, list))}</div>`;
   const shelf = (title, note, videos, list) => (videos.length ? html`<section class="shelf"><h2>${title}${note ? html` <small>${note}</small>` : ''}</h2><div class="video-grid lane">${videos.map((v) => video(v, list))}</div></section>` : '');
 
@@ -99,5 +102,5 @@ AIN.ui = (function () {
     return p ? { ...p, videos: p.videos.map((v) => D.videos.find((x) => x.id === v)).filter(Boolean) } : null;
   }
 
-  return { seen, when, pick, facts, icon, page, link, empty, toggle, LABELS, resource, video, grid, shelf, thumb, watchUrl, weekVideos, playlist, select, searchField, liveList, privacyNotice, copyAndSay, say, dateText, LANG, SUB, REGION, NEAR_END };
+  return { seen, when, pick, facts, icon, page, link, empty, toggle, LABELS, resource, video, cut, cutVideo, grid, shelf, thumb, watchUrl, weekVideos, playlist, select, searchField, liveList, privacyNotice, copyAndSay, say, dateText, LANG, SUB, REGION, NEAR_END };
 })();

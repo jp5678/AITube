@@ -22,6 +22,7 @@
         if (e.origin !== PLAYER || e.source !== frame.contentWindow) return;
         let data;
         try { data = JSON.parse(e.data); } catch (err) { return; } // 재생기와 관계없는 메시지
+        if (!data) return;
         if (data.event === 'onError') finish(reject, new Error('이 영상은 다른 사이트에서 재생할 수 없게 설정되어 있습니다. 다른 영상을 골라 주세요.'));
         else if (data.info && data.info.duration > 0) finish(resolve, Math.round(data.info.duration));
       };
@@ -44,7 +45,8 @@
       ${text('summary', '한 줄 소개 (선택)', '', R.LIMIT.summary, '비워 두면 기본 문장이 들어갑니다')}${text('ask', '토론 질문 (선택)', '', R.LIMIT.ask, '비워 두면 주제에 맞는 질문이 들어갑니다')}
       <button type="submit" class="btn">GitHub에서 등록 마치기</button>`;
   }
-  const mine = (list, action, label) => html`<ul class="added-list">${list.map((v) => html`<li><span>${v.title}</span>${U.link(R.issueUrl(D.site.repo, action, { yt: v.yt, title: v.title }), label, action === 'remove' ? 'pill cut' : 'pill')}</li>`)}</ul>`;
+  const goneList = () => html`<ul class="added-list">${D.dropped.map((v) => html`<li><span>${v.title}</span>${U.link(R.issueUrl(D.site.repo, 'restore', { yt: v.yt, title: v.title }), '되돌리기', 'pill')}</li>`)}</ul>`;
+  const cards = (list) => html`<div class="video-grid">${list.map((v) => U.video(v, '', html`<p class="row">${U.cutVideo(v, 'small')}</p>`))}</div>`;
 
   function connect(root) {
     const find = root.querySelector('[data-find]');
@@ -99,14 +101,13 @@
       <form data-save hidden></form>
       <section><h2>등록 방법</h2><ol class="points"><li>유튜브 링크를 붙여 넣고 "확인"을 누릅니다.</li><li>주제와 주차를 살펴보고 "GitHub에서 등록 마치기"를 누릅니다.</li><li>GitHub에 로그인한 뒤 초록색 "Create" 단추를 누릅니다. 저장소 주인이 올린 요청만 반영됩니다.</li></ol>
         <p>요청 내용은 GitHub에 공개되므로 학생이나 환자의 정보는 적지 마세요.</p></section>
-      ${picks.length ? html`<section><h2>등록한 영상 빼기</h2>${mine(picks, 'remove', '빼기')}</section>` : ''}
-      ${D.dropped.length ? html`<section><h2>뺀 영상 되돌리기</h2>${mine(D.dropped, 'restore', '되돌리기')}</section>` : ''}</details>`;
+      ${D.dropped.length ? html`<section><h2>뺀 영상 되돌리기</h2>${goneList()}</section>` : ''}</details>`;
   // 최신 동향의 "추천 영상으로 등록"을 누르면 #/picks?yt=영상번호 로 들어온다. 이때는 등록 칸을 위에 펴고 바로 확인한다.
   AIN.views.picks = (route) => {
     const yt = (route && route.query.yt) || '';
     const url = R.videoId(`https://youtu.be/${yt}`) ? `https://youtu.be/${yt}` : '';
     const mount = (root) => { connect(root); if (url) root.querySelector('[data-find]').requestSubmit(); };
     const picks = D.videos.filter((v) => v.pick);
-    return { title: '추천 영상', mount, body: U.page('추천 영상', '교수님이 직접 고른 영상입니다.', html`${url ? registerBox(picks, url) : ''}${picks.length ? U.grid(picks) : U.empty('아직 추천 영상이 없습니다.')}${url ? '' : registerBox(picks, '')}`) };
+    return { title: '추천 영상', mount, body: U.page('추천 영상', '교수님이 직접 고른 영상입니다.', html`${url ? registerBox(picks, url) : ''}${picks.length ? cards(picks) : U.empty('아직 추천 영상이 없습니다.')}${url ? '' : registerBox(picks, '')}`) };
   };
 })();

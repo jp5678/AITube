@@ -1,6 +1,7 @@
 // 자료와 영상의 주소가 살아 있는지 확인한다. 실행: node tools/check-links.js
 const { load } = require('../tests/load.js');
-const D = load(['data/site.js', 'data/resources.js', 'data/videos.js']).data;
+// 교수자가 등록한 영상은 더하고 뺀 영상은 없앤, 지금 사이트에 보이는 목록을 확인한다.
+const D = load(['data/site.js', 'data/resources.js', 'data/weeks.js', 'data/videos.js', 'data/added.js', 'data/dropped.js', 'js/register.js']).data;
 const AGENT = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/140 Safari/537.36';
 const TIMEOUT = 20000;
 const BLOCKED = [401, 403, 405, 412, 429];

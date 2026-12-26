@@ -28,8 +28,11 @@ const draw = (B, hash) => { const r = B.core.route(hash); return String(B.views[
 const PAGES = ['home', 'weeks', 'topics', 'playlists', 'picks', 'news', 'notes', 'my', 'search?q=AI', ...AIN.data.weeks.map((w) => `week/${w.n}`)];
 
 test('영상을 빼고 되돌리며, 모자라게 된 주차를 알려 준다', () => {
-  const v = curated.find((x) => x.id === AIN.data.weeks[0].videos[0]);
-  const cut = handleDrop([], issue('remove', v), AIN, '2026-12-26');
+  // 교수자가 등록한 영상이 있어도 결과가 같도록, 1주차를 골라 둔 영상 5편으로 맞춘다.
+  const weeks = AIN.data.weeks.map((w) => ({ ...w, videos: w.videos.filter((id) => curated.some((c) => c.id === id)).slice(0, 5) }));
+  const DATA = { register: R, data: { ...AIN.data, weeks } };
+  const v = curated.find((x) => x.id === weeks[0].videos[0]);
+  const cut = handleDrop([], issue('remove', v), DATA, '2026-12-26');
   assert.deepEqual([cut.ok, plain(cut.list)], [true, [plain(entry(v))]]);
   assert.match(cut.text, /1주차 영상이 4편 남았습니다/);
   assert.equal(handleDrop(cut.list, issue('remove', v), AIN, '2026-12-26').ok, false, '두 번 빼기');
@@ -58,9 +61,9 @@ test('영상을 모두 빼도 화면이 열린다', () => {
   PAGES.forEach((p) => assert.doesNotMatch(draw(B, `#/${p}`), /undefined|NaN|\[object Object\]/, p));
   B.data.videos.forEach((v) => assert.ok(draw(B, `#/watch/${v.id}`)));
 });
-test('시청 화면의 교수자용 칸에 빼기가 있고, 지금 뺀 목록은 형식에 맞는다', () => {
+test('모든 영상의 YouTube 단추 오른쪽에 빼기가 있고, 지금 뺀 목록은 형식에 맞는다', () => {
   AIN.state = AIN.store.create(null);
-  assert.match(draw(AIN, `#/watch/${curated[0].id}`), /영상 관리 \(교수자용\)[\s\S]*이 영상 빼기/);
+  AIN.data.videos.forEach((v) => assert.match(draw(AIN, `#/watch/${v.id}`), /YouTube에서 보기(?:(?!<\/div>)[\s\S])*class="pill (?:small)? cut"[^>]*>빼기<\/a><\/div>/, v.id));
   const now = plain(load(['data/dropped.js']).data.dropped);
   now.forEach((x) => { assert.match(x.id, /^v-/); assert.match(x.yt, /^[\w-]{11}$/); assert.ok(x.title && x.channel); });
   const B = site(now);
@@ -69,8 +72,10 @@ test('시청 화면의 교수자용 칸에 빼기가 있고, 지금 뺀 목록�
 test('빼기 단추는 빨강이고 되돌리기는 아니다', () => {
   const B = site([entry(curated[0])]);
   const picks = draw(B, '#/picks');
-  assert.match(picks, /class="pill cut"[^>]*>빼기/);
+  assert.equal((picks.match(/class="pill small cut"[^>]*>빼기/g) || []).length, B.data.videos.filter((v) => v.pick).length);
+  assert.doesNotMatch(picks, /등록한 영상 빼기/);
+  assert.doesNotMatch(draw(B, '#/home'), / cut"/, '빼기는 추천 영상 화면의 카드에만 있다');
   assert.match(picks, /class="pill"[^>]*>되돌리기/);
-  assert.match(draw(B, '#/news'), /class="pill small cut" data-edit/);
-  assert.match(draw(B, `#/watch/${curated[1].id}`), /class="pill small cut"[^>]*>이 영상 빼기/);
+  assert.doesNotMatch(draw(B, '#/news'), /소식 빼기 \(교수자용\)/);
+  assert.match(draw(B, `#/watch/${curated[1].id}`), /class="pill (?:small)? cut"[^>]*>빼기/);
 });

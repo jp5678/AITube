@@ -241,16 +241,8 @@ blockquote { margin: 0 0 1rem; padding: 1rem; background: var(--paper); border: 
 .more { margin-top: .4rem; }
 .more summary { cursor: pointer; width: fit-content; min-height: 32px; font-size: .92rem; font-weight: 700; color: var(--accent); }
 
-/* 최신 동향의 교수자용 소식 빼기 */
-.feed:not(.editing) .edit-only { display: none; }
-.feed { margin-top: 1.4rem; }
-.update-bar [data-edit] { margin-left: auto; }
-
-/* 시청 화면의 교수자용 영상 관리 */
-.manage { margin-top: 1rem; font-size: .9rem; color: var(--soft); }
-.manage summary { cursor: pointer; width: fit-content; min-height: 32px; }
-
 /* 교수자용 빼기 단추: 밝은 화면과 어두운 화면에서 모두 흰 글씨가 잘 읽히는 빨강 */
 .pill.cut { background: #c62828; color: #fff; }
+.video .cut { color: #fff; }
+.video .row { margin-top: .5rem; }
 .pill.cut:hover { background: #a81f1f; border-color: transparent; }
-.pill.cut[aria-pressed=true] { background: #8f1a1a; color: #fff; border-color: #ff9c9c; }
