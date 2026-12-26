@@ -3,6 +3,13 @@ window.AIN = window.AIN || {};
 AIN.data = AIN.data || {};
 AIN.data.dropped = [
   {
+    "id": "v-deepfake",
+    "yt": "B_9jPGOQTBA",
+    "title": "기술은 그 자체로 선한가? 딥페이크",
+    "channel": "경기도교육청 미디어교육센터",
+    "added": "2026-12-26"
+  },
+  {
     "id": "v-media-literacy",
     "yt": "zHkdaljwTdg",
     "title": "이제는 미디어 리터러시 시대",
