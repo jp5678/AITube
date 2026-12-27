@@ -3,6 +3,13 @@ window.AIN = window.AIN || {};
 AIN.data = AIN.data || {};
 AIN.data.dropped = [
   {
+    "id": "v-present",
+    "yt": "67UhmKDKiIA",
+    "title": "PPT로 발표 잘하는 세 가지 방법",
+    "channel": "김교수의 세 가지",
+    "added": "2026-12-27"
+  },
+  {
     "id": "v-karpathy-use",
     "yt": "EWvNQjAaOHw",
     "title": "How I use LLMs",
