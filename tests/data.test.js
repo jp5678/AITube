@@ -75,3 +75,9 @@ test('영상마다 조회수, 자막 정보, 토론 질문이 있고 재생목�
   D.videos.filter((v) => v.sub === 'auto').forEach((v) => assert.ok(v.base, v.id));
   D.playlists.forEach((p) => { assert.ok(p.name && p.desc && p.videos.length >= 3, p.id); p.videos.forEach((id) => assert.ok(ids(D.videos).has(id), id)); });
 });
+test('2주에는 정보를 가려 읽는 주제가 10개 이상 있고 새 영상과 용어가 이어진다', () => {
+  const w = D.weeks[1];
+  assert.ok(w.points.length >= 10 && w.videos.length >= 10 && w.resources.includes('r-kdca-portal'));
+  [/옆으로 읽/, /필터 버블/, /인과/, /63\.6%/, /날짜/].forEach((re) => assert.ok(w.points.some((p) => re.test(p)), String(re)));
+  ['필터 버블', '옆으로 읽기', '상관관계와 인과관계'].forEach((ko) => assert.equal(D.glossary.find((g) => g.ko === ko)?.week, 2, ko));
+});
