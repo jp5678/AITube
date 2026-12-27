@@ -3,6 +3,20 @@ window.AIN = window.AIN || {};
 AIN.data = AIN.data || {};
 AIN.data.dropped = [
   {
+    "id": "v-pubmed-asan",
+    "yt": "TW8nUYD0aJQ",
+    "title": "PubMed 검색과 활용 (기본편)",
+    "channel": "아산의학도서관",
+    "added": "2026-12-27"
+  },
+  {
+    "id": "v-kosis",
+    "yt": "v61aGJ4n8ZQ",
+    "title": "쉽고 빠르게 KOSIS 정복하기",
+    "channel": "대한민국 국가데이터처",
+    "added": "2026-12-27"
+  },
+  {
     "id": "v-voice-id",
     "yt": "9eDlFaKbURo",
     "title": "Voice ENR을 활용한 환자확인",
