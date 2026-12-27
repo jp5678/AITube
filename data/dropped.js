@@ -3,6 +3,13 @@ window.AIN = window.AIN || {};
 AIN.data = AIN.data || {};
 AIN.data.dropped = [
   {
+    "id": "v-voice-id",
+    "yt": "9eDlFaKbURo",
+    "title": "Voice ENR을 활용한 환자확인",
+    "channel": "대구가톨릭대학교병원[DCMC] PI팀",
+    "added": "2026-12-27"
+  },
+  {
     "id": "v-present",
     "yt": "67UhmKDKiIA",
     "title": "PPT로 발표 잘하는 세 가지 방법",
