@@ -1,7 +1,199 @@
 // 자동으로 만들어지는 파일입니다. 직접 고치지 마세요. (만드는 법: README.md)
 AIN.data.latest = {
- "at": "2026-12-27 09:56",
+ "at": "2026-12-28 10:20",
  "items": [
+  {
+   "id": "https://www.aitimes.com/news/articleView.html?idxno=218775",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-28",
+   "org": "AI타임스",
+   "title": "[AI리더의 서가] 백엔드 개발자를 위한 시스템 설계 with 클로드 코드",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=218775"
+  },
+  {
+   "id": "https://www.etnews.com/20261228000078",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-28",
+   "org": "전자신문",
+   "title": "이원진 삼성전자 사장 “에이전틱 AI로 TV 초개인화 시대 연다”",
+   "url": "https://www.etnews.com/20261228000078"
+  },
+  {
+   "id": "https://www.etnews.com/20261228000069",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-28",
+   "org": "전자신문",
+   "title": "유엔넷, AI 기반 자산관리 서비스 '핀트' 핵심 DB 인프라 전면 고도화",
+   "url": "https://www.etnews.com/20261228000069"
+  },
+  {
+   "id": "https://www.etnews.com/20261228000064",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-28",
+   "org": "전자신문",
+   "title": "티오리-병원정보보안협회, 의료기관 AI 보안 강화 맞손",
+   "url": "https://www.etnews.com/20261228000064"
+  },
+  {
+   "id": "https://www.etnews.com/20261228000029",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-28",
+   "org": "전자신문",
+   "title": "한국공학대, 시흥 중소기업 재직자 'AI 실무교육'…제조혁신 뒷받침",
+   "url": "https://www.etnews.com/20261228000029"
+  },
+  {
+   "id": "https://www.etnews.com/20261228000022",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-28",
+   "org": "전자신문",
+   "title": "인티큐브, 금융권 대형 사업 수주·AI 서비스 출시…AX 기업 도약",
+   "url": "https://www.etnews.com/20261228000022"
+  },
+  {
+   "id": "https://www.etnews.com/20261228000019",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-28",
+   "org": "전자신문",
+   "title": "오픈AI 사장 “AI 코드도 개발자가 책임져야…정부·민간 안보 표준 시급”",
+   "url": "https://www.etnews.com/20261228000019"
+  },
+  {
+   "id": "https://www.etnews.com/20261228000017",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-28",
+   "org": "전자신문",
+   "title": "“내년 체르노빌급 대재앙 올수도”…'AI 대부' 힌턴, 초지능 위험 경고",
+   "url": "https://www.etnews.com/20261228000017"
+  },
+  {
+   "id": "https://www.etnews.com/20261228000016",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-28",
+   "org": "전자신문",
+   "title": "경기도, 바이오 AI 산업 육성 첫 5개년 밑그림…'4대 전략' 제안",
+   "url": "https://www.etnews.com/20261228000016"
+  },
+  {
+   "id": "https://www.etnews.com/20261227000002",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-28",
+   "org": "전자신문",
+   "title": "코딩보다 동료의 성장…원준석 경기도 팀장이 꿈꾸는 '공직사회 AI 혁신'",
+   "url": "https://www.etnews.com/20261227000002"
+  },
+  {
+   "id": "https://www.etnews.com/20261228000010",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-28",
+   "org": "전자신문",
+   "title": "용인시의회, AI 연구모임 한 해 결산…'의정 혁신' 방향과 과제",
+   "url": "https://www.etnews.com/20261228000010"
+  },
+  {
+   "id": "https://www.etnews.com/20261228000009",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-28",
+   "org": "전자신문",
+   "title": "남양주시, 초등학교 앞 사거리 2곳에 AI '우회전알리미' 첫 도입",
+   "url": "https://www.etnews.com/20261228000009"
+  },
+  {
+   "id": "https://www.etnews.com/20261228000004",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-28",
+   "org": "전자신문",
+   "title": "집 계약엔 AI, 교통비는 환급…경기도, '2027년 생활정책' 개편",
+   "url": "https://www.etnews.com/20261228000004"
+  },
+  {
+   "id": "https://zdnet.co.kr/view/?no=20261228082928",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-28",
+   "org": "ZDNet Korea",
+   "title": "[AI 고속도로] 빚으로 짓는 AI 데이터센터…빅테크 투자에 '경고등'",
+   "url": "https://zdnet.co.kr/view/?no=20261228082928"
+  },
+  {
+   "id": "https://zdnet.co.kr/view/?no=20261228094204",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-28",
+   "org": "ZDNet Korea",
+   "title": "TTA, AI·6G 등 12대 핵심기술 표준화전략맵 발간",
+   "url": "https://zdnet.co.kr/view/?no=20261228094204"
+  },
+  {
+   "id": "https://zdnet.co.kr/view/?no=20261228093928",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-28",
+   "org": "ZDNet Korea",
+   "title": "허태수 GS 회장 \"AI 생태계 확장 속 이전에 없던 기회 열릴 것\"",
+   "url": "https://zdnet.co.kr/view/?no=20261228093928"
+  },
+  {
+   "id": "https://zdnet.co.kr/view/?no=20261228090213",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-28",
+   "org": "ZDNet Korea",
+   "title": "에이블런, HRD 담당 대상 AI 에이전트 실습 교육",
+   "url": "https://zdnet.co.kr/view/?no=20261228090213"
+  },
+  {
+   "id": "https://www.bbc.co.uk/news/articles/cj93rx4wy4dro?at_medium=RSS&at_campaign=rss",
+   "kind": "news",
+   "region": "int",
+   "date": "2026-12-28",
+   "org": "BBC News",
+   "title": "Indian courts have more than 50 million pending cases - can AI help?",
+   "url": "https://www.bbc.co.uk/news/articles/cj93rx4wy4dro?at_medium=RSS&at_campaign=rss"
+  },
+  {
+   "id": "y-28cK2X622p0",
+   "kind": "video",
+   "region": "kr",
+   "date": "2026-12-28",
+   "org": "YTN",
+   "title": "\"이미 초기 경고 신호 터졌다\"…AI 대부의 '대재앙' 우려 [지금이뉴스] / YTN",
+   "url": "https://www.youtube.com/watch?v=28cK2X622p0",
+   "yt": "28cK2X622p0"
+  },
+  {
+   "id": "y-HIzldmLb_zw",
+   "kind": "video",
+   "region": "kr",
+   "date": "2026-12-28",
+   "org": "EBSCulture (EBS 교양)",
+   "title": "[지식이 되는 10분] 나만의 AI 비서 만들기 (Gem 활용)",
+   "url": "https://www.youtube.com/watch?v=HIzldmLb_zw",
+   "yt": "HIzldmLb_zw"
+  },
+  {
+   "id": "y-SJ6Fd9g9HnI",
+   "kind": "video",
+   "region": "kr",
+   "date": "2026-12-28",
+   "org": "EBSCulture (EBS 교양)",
+   "title": "[지식이 되는 10분] AI로 작은 프로젝트 시작하기 — 첫 수익까지의 현실 로드맵",
+   "url": "https://www.youtube.com/watch?v=SJ6Fd9g9HnI",
+   "yt": "SJ6Fd9g9HnI"
+  },
   {
    "id": "https://zdnet.co.kr/view/?no=20261226094934",
    "kind": "news",
@@ -85,6 +277,96 @@ AIN.data.latest = {
    "yt": "V0Y0q1pvDJU"
   },
   {
+   "id": "https://www.docdocdoc.co.kr/news/articleView.html?idxno=3045751",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-27",
+   "org": "청년의사",
+   "title": "[언저리뉴스②] 앞치마 두른 의사들…AI 커닝이 바꾼 시험장",
+   "url": "https://www.docdocdoc.co.kr/news/articleView.html?idxno=3045751"
+  },
+  {
+   "id": "https://www.aitimes.com/news/articleView.html?idxno=218905",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-27",
+   "org": "AI타임스",
+   "title": "클로드, 하네스 스스로 고쳐 성능 향상...AI 7종 모두 자기개선 성공",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=218905"
+  },
+  {
+   "id": "https://www.aitimes.com/news/articleView.html?idxno=218903",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-27",
+   "org": "AI타임스",
+   "title": "EU 독자 AI '유로파' 수개월 내 공개...미중 최첨단 모델 경쟁 도전",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=218903"
+  },
+  {
+   "id": "https://www.aitimes.com/news/articleView.html?idxno=218901",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-27",
+   "org": "AI타임스",
+   "title": "[AI 모델 신작] 텐센트의 업무용 오픈 모델·이미지 레이어 분리 AI 등 6종",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=218901"
+  },
+  {
+   "id": "https://www.aitimes.com/news/articleView.html?idxno=218724",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-27",
+   "org": "AI타임스",
+   "title": "한국딥러닝 \"제조 AX의 해답은 OCR 넘어 데이터를 이해하는 AI\"",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=218724"
+  },
+  {
+   "id": "https://www.aitimes.com/news/articleView.html?idxno=218894",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-27",
+   "org": "AI타임스",
+   "title": "엔비디아, 코딩 AI로 'GPT-에이다' 영상 재현...3D 제작 도구 공개",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=218894"
+  },
+  {
+   "id": "https://www.aitimes.com/news/articleView.html?idxno=218892",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-27",
+   "org": "AI타임스",
+   "title": "AI 챗봇, 환자가 반박하자 의료 조언 번복...83%서 위험한 답변",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=218892"
+  },
+  {
+   "id": "https://www.aitimes.com/news/articleView.html?idxno=218895",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-27",
+   "org": "AI타임스",
+   "title": "AI가 만들어낸 가짜 논문 인용 급증...동료 평가도 절반 가까이 놓쳐",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=218895"
+  },
+  {
+   "id": "https://www.aitimes.com/news/articleView.html?idxno=218897",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-27",
+   "org": "AI타임스",
+   "title": "중국, AI 학습·추론용 데이터 규정 마련 속도...이용·보상 기준 구체화",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=218897"
+  },
+  {
+   "id": "https://www.aitimes.com/news/articleView.html?idxno=218896",
+   "kind": "news",
+   "region": "kr",
+   "date": "2026-12-27",
+   "org": "AI타임스",
+   "title": "싱킹머신즈, AI 통제 이탈로 학습 중단...스타트업서도 사고 잇따라",
+   "url": "https://www.aitimes.com/news/articleView.html?idxno=218896"
+  },
+  {
    "id": "y-nLtkTQXyOYI",
    "kind": "video",
    "region": "kr",
@@ -143,159 +425,6 @@ AIN.data.latest = {
    "url": "https://www.aitimes.com/news/articleView.html?idxno=218890"
   },
   {
-   "id": "https://www.aitimes.com/news/articleView.html?idxno=218889",
-   "kind": "news",
-   "region": "kr",
-   "date": "2026-12-26",
-   "org": "AI타임스",
-   "title": "4억달러 탈취한 북한 해커들, 범행 전반에 미국산 AI 활용",
-   "url": "https://www.aitimes.com/news/articleView.html?idxno=218889"
-  },
-  {
-   "id": "https://www.aitimes.com/news/articleView.html?idxno=218888",
-   "kind": "news",
-   "region": "kr",
-   "date": "2026-12-26",
-   "org": "AI타임스",
-   "title": "아마존, 오픈AI·메타와 쇼핑 제휴 협상...AI 차단 전략 바꾼다",
-   "url": "https://www.aitimes.com/news/articleView.html?idxno=218888"
-  },
-  {
-   "id": "https://www.aitimes.com/news/articleView.html?idxno=218887",
-   "kind": "news",
-   "region": "kr",
-   "date": "2026-12-26",
-   "org": "AI타임스",
-   "title": "'오픈AI 올인' 소프트뱅크, 데이터센터 자회사 상장 보류...차입 부담 커져",
-   "url": "https://www.aitimes.com/news/articleView.html?idxno=218887"
-  },
-  {
-   "id": "https://www.aitimes.com/news/articleView.html?idxno=218886",
-   "kind": "news",
-   "region": "kr",
-   "date": "2026-12-26",
-   "org": "AI타임스",
-   "title": "클레이 연구소, AI 해법 나온 밀레니엄 난제 3개 '미해결' 목록서 제외",
-   "url": "https://www.aitimes.com/news/articleView.html?idxno=218886"
-  },
-  {
-   "id": "https://www.aitimes.com/news/articleView.html?idxno=218885",
-   "kind": "news",
-   "region": "kr",
-   "date": "2026-12-26",
-   "org": "AI타임스",
-   "title": "클로드, 7700만줄로 양자 위상수학 체계화...AI 증명 검증 체계 구축",
-   "url": "https://www.aitimes.com/news/articleView.html?idxno=218885"
-  },
-  {
-   "id": "https://www.aitimes.com/news/articleView.html?idxno=218877",
-   "kind": "news",
-   "region": "kr",
-   "date": "2026-12-26",
-   "org": "AI타임스",
-   "title": "MS, AI에 윈도우 사진 앱 개발 맡겨...사람은 검증·승인",
-   "url": "https://www.aitimes.com/news/articleView.html?idxno=218877"
-  },
-  {
-   "id": "https://www.aitimes.com/news/articleView.html?idxno=218881",
-   "kind": "news",
-   "region": "kr",
-   "date": "2026-12-26",
-   "org": "AI타임스",
-   "title": "미니맥스 'M4', 중국산 설계 도구로 AI 가속기 설계·검증 완료",
-   "url": "https://www.aitimes.com/news/articleView.html?idxno=218881"
-  },
-  {
-   "id": "https://www.aitimes.com/news/articleView.html?idxno=218884",
-   "kind": "news",
-   "region": "kr",
-   "date": "2026-12-26",
-   "org": "AI타임스",
-   "title": "앤트그룹, 오픈 모델 지능 지수 2위...중국 AI 강자로 부상",
-   "url": "https://www.aitimes.com/news/articleView.html?idxno=218884"
-  },
-  {
-   "id": "https://www.aitimes.com/news/articleView.html?idxno=218883",
-   "kind": "news",
-   "region": "kr",
-   "date": "2026-12-26",
-   "org": "AI타임스",
-   "title": "일본, 독자 피지컬 AI 모델 개발에 7조원 편성...전년의 2.2배",
-   "url": "https://www.aitimes.com/news/articleView.html?idxno=218883"
-  },
-  {
-   "id": "https://www.aitimes.com/news/articleView.html?idxno=218869",
-   "kind": "news",
-   "region": "kr",
-   "date": "2026-12-26",
-   "org": "AI타임스",
-   "title": "[AI카툰] Bob, Senior IT guy - 밥, 대AI에이전트 시대 그의 선택은",
-   "url": "https://www.aitimes.com/news/articleView.html?idxno=218869"
-  },
-  {
-   "id": "https://www.etnews.com/20261226000043",
-   "kind": "news",
-   "region": "kr",
-   "date": "2026-12-26",
-   "org": "전자신문",
-   "title": "北 해커, 제미나이·챗GPT 등 美 AI로 암호화폐 탈취",
-   "url": "https://www.etnews.com/20261226000043"
-  },
-  {
-   "id": "https://www.etnews.com/20261226000041",
-   "kind": "news",
-   "region": "kr",
-   "date": "2026-12-26",
-   "org": "전자신문",
-   "title": "“AI 직원이 캐럴 부른다”…한컴, AI 워크포스 플랫폼 '노마디안' 활용 이색 마케팅",
-   "url": "https://www.etnews.com/20261226000041"
-  },
-  {
-   "id": "https://www.etnews.com/20261224000014",
-   "kind": "news",
-   "region": "kr",
-   "date": "2026-12-26",
-   "org": "전자신문",
-   "title": "[ET시선]피지컬 AI 원년에 부쳐",
-   "url": "https://www.etnews.com/20261224000014"
-  },
-  {
-   "id": "https://www.etnews.com/20261225000158",
-   "kind": "news",
-   "region": "kr",
-   "date": "2026-12-26",
-   "org": "전자신문",
-   "title": "[AI 선정 2026 해외 10대 뉴스] '미중 패권 경쟁' 부터 '앤트로픽 역대급 IPO'까지",
-   "url": "https://www.etnews.com/20261225000158"
-  },
-  {
-   "id": "https://zdnet.co.kr/view/?no=20261226213825",
-   "kind": "news",
-   "region": "kr",
-   "date": "2026-12-26",
-   "org": "ZDNet Korea",
-   "title": "[안광섭 AI 진테제] 클로드 사용 차단이 위험한 이유",
-   "url": "https://zdnet.co.kr/view/?no=20261226213825"
-  },
-  {
-   "id": "https://zdnet.co.kr/view/?no=20261226210021",
-   "kind": "news",
-   "region": "kr",
-   "date": "2026-12-26",
-   "org": "ZDNet Korea",
-   "title": "미 국방부, 사이버 작전 전반에 AI 적용",
-   "url": "https://zdnet.co.kr/view/?no=20261226210021"
-  },
-  {
-   "id": "https://zdnet.co.kr/view/?no=20261225163819",
-   "kind": "news",
-   "region": "kr",
-   "date": "2026-12-26",
-   "org": "ZDNet Korea",
-   "title": "교육용 AI 챗봇, 오히려 공부 방해…\"10대 인지 능력 떨어뜨려\"",
-   "url": "https://zdnet.co.kr/view/?no=20261225163819"
-  },
-  {
    "id": "https://www.bbc.co.uk/news/articles/c3rrr5gdreveo?at_medium=RSS&at_campaign=rss",
    "kind": "news",
    "region": "int",
@@ -323,6 +452,16 @@ AIN.data.latest = {
    "title": "AI 음악 차트 1위 터지기 전 이미 경고했다… 지금 지금 다시 보는 저작권·창작 강연｜나의두번째교과서｜알고e즘",
    "url": "https://www.youtube.com/watch?v=5ItDynk6qLI",
    "yt": "5ItDynk6qLI"
+  },
+  {
+   "id": "p-43243336",
+   "kind": "paper",
+   "region": "int",
+   "date": "2026-12-26",
+   "org": "Asian Nurs Res (Korean Soc Nurs Sci)",
+   "title": "Generative artificial intelligence in Nursing Simulation: From Application to Evidence and Governance",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/43243336/",
+   "doi": "10.1016/j.anr.2026.10.001"
   },
   {
    "id": "y-qll4qdTESbE",
@@ -355,42 +494,6 @@ AIN.data.latest = {
    "yt": "F1eJTSCCYI4"
   },
   {
-   "id": "https://www.etnews.com/20261225000026",
-   "kind": "news",
-   "region": "kr",
-   "date": "2026-12-25",
-   "org": "전자신문",
-   "title": "“아마존 CEO, 오픈AI 비판 영화 '아티피셜' 배급포기 지시”",
-   "url": "https://www.etnews.com/20261225000026"
-  },
-  {
-   "id": "https://www.etnews.com/20261225000023",
-   "kind": "news",
-   "region": "kr",
-   "date": "2026-12-25",
-   "org": "전자신문",
-   "title": "오픈AI, 첫 AI 기기 출시 채비…서울서도 마케팅 인력 채용",
-   "url": "https://www.etnews.com/20261225000023"
-  },
-  {
-   "id": "https://www.etnews.com/20261224000254",
-   "kind": "news",
-   "region": "kr",
-   "date": "2026-12-25",
-   "org": "전자신문",
-   "title": "[AI 선정 2026 국내 10대 뉴스]'수출 1조달러'·'AI發 해킹' 등",
-   "url": "https://www.etnews.com/20261224000254"
-  },
-  {
-   "id": "https://zdnet.co.kr/view/?no=20261224183943",
-   "kind": "news",
-   "region": "kr",
-   "date": "2026-12-25",
-   "org": "ZDNet Korea",
-   "title": "월스트리트 출신 데이터 과학자의 도전…AI로 빅테크 뛰어넘었다",
-   "url": "https://zdnet.co.kr/view/?no=20261224183943"
-  },
-  {
    "id": "y-KOmqDskhB_Q",
    "kind": "video",
    "region": "kr",
@@ -418,15 +521,6 @@ AIN.data.latest = {
    "org": "간호사신문",
    "title": "심평원, ‘AX 혁신본부’ 신설…AI 기반 심사·평가 전환 추진",
    "url": "https://www.nursenews.co.kr/news/articleView.html?idxno=49434"
-  },
-  {
-   "id": "https://www.etnews.com/20261225000143",
-   "kind": "news",
-   "region": "kr",
-   "date": "2026-12-25",
-   "org": "전자신문",
-   "title": "휴가 없는 AI 해커에…호주, 연말연시 정부 온라인서비스 중단",
-   "url": "https://www.etnews.com/20261225000143"
   },
   {
    "id": "p-43239264",
@@ -524,42 +618,6 @@ AIN.data.latest = {
    "title": "Abandonment of safe medical advice by large language models under patient resistance",
    "url": "https://pubmed.ncbi.nlm.nih.gov/43239884/",
    "doi": "10.1126/science.ael6556"
-  },
-  {
-   "id": "https://www.etnews.com/20261224000220",
-   "kind": "news",
-   "region": "kr",
-   "date": "2026-12-24",
-   "org": "전자신문",
-   "title": "AI·문화예술 융합 'AI콘 서울' 31일 개최…42 소사이어티 출범",
-   "url": "https://www.etnews.com/20261224000220"
-  },
-  {
-   "id": "https://www.etnews.com/20261224000204",
-   "kind": "news",
-   "region": "kr",
-   "date": "2026-12-24",
-   "org": "전자신문",
-   "title": "한국디지털자산학회, 학술지 '디지털자산연구' 창간…AI시대 디지털자산 미래 모색",
-   "url": "https://www.etnews.com/20261224000204"
-  },
-  {
-   "id": "https://www.etnews.com/20261224000202",
-   "kind": "news",
-   "region": "kr",
-   "date": "2026-12-24",
-   "org": "전자신문",
-   "title": "코난테크놀로지, AI 동시통역 '링고엑스' 국방·안보 분야로 확대",
-   "url": "https://www.etnews.com/20261224000202"
-  },
-  {
-   "id": "https://www.etnews.com/20261224000199",
-   "kind": "news",
-   "region": "kr",
-   "date": "2026-12-24",
-   "org": "전자신문",
-   "title": "[르포] AI가 '풍덩' 소리 감지하고 드론 출동…한강에 뜬 피지컬 AI 구조대",
-   "url": "https://www.etnews.com/20261224000199"
   },
   {
    "id": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/",
@@ -867,16 +925,6 @@ AIN.data.latest = {
    "url": "https://www.bbc.co.uk/news/articles/cwgklldrp8lko?at_medium=RSS&at_campaign=rss"
   },
   {
-   "id": "p-43216455",
-   "kind": "paper",
-   "region": "int",
-   "date": "2026-12-19",
-   "org": "Nurse Educ Today",
-   "title": "Academic stress, impulsivity, and loneliness in ChatGPT reliance among nursing students: A cross-sectional multigroup SEM study",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/43216455/",
-   "doi": "10.1016/j.nedt.2026.107564"
-  },
-  {
    "id": "y-T_mWyOxGuYI",
    "kind": "video",
    "region": "int",
@@ -1123,24 +1171,6 @@ AIN.data.latest = {
    "org": "MIT News",
    "title": "Could AI be used to predict pregnancy complications?",
    "url": "https://news.mit.edu/2026/could-ai-be-used-predict-pregnancy-complications-1203"
-  },
-  {
-   "id": "https://news.mit.edu/2026/seeing-future-with-enterprise-ai-kalyan-veeramachaneni-1203",
-   "kind": "news",
-   "region": "int",
-   "date": "2026-12-04",
-   "org": "MIT News",
-   "title": "Seeing the future with enterprise AI",
-   "url": "https://news.mit.edu/2026/seeing-future-with-enterprise-ai-kalyan-veeramachaneni-1203"
-  },
-  {
-   "id": "https://spectrum.ieee.org/aws-greenlight-formal-logic-agents",
-   "kind": "news",
-   "region": "int",
-   "date": "2026-12-02",
-   "org": "IEEE Spectrum",
-   "title": "AWS Bets Formal Logic Can Keep AI Agents in Line",
-   "url": "https://spectrum.ieee.org/aws-greenlight-formal-logic-agents"
   },
   {
    "id": "y-IAvy0eL1cqs",
