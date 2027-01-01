@@ -37,10 +37,10 @@ jobs:
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         continue-on-error: true
         run: node tools/update.js
-      - name: 로드맵의 새 영상 바꾸기 (일요일)
-        if: github.event_name == 'schedule'
+      - name: 로드맵의 새 영상 바꾸기 (일요일, 또는 Actions 화면에서 직접 실행할 때)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         continue-on-error: true
-        run: node tools/weekly.js ${{ github.event.schedule == '3 9 * * 0' && 'now' || '' }}
+        run: node tools/weekly.js ${{ (github.event.schedule == '3 9 * * 0' || github.event_name == 'workflow_dispatch') && 'now' || '' }}
       - name: 영상 등록 요청 반영
         run: node tools/register.js
         env:
