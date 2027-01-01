@@ -15,7 +15,7 @@
   }
   const request = (action, x) => AIN.register.issueUrl(D.site.repo, action, AIN.register.cleanFeed(x).item);
   const row = (x) => html`<article class="video"><a href="${x.url}" target="_blank" rel="noopener"><span class="thumb"><img src="https://i.ytimg.com/vi/${x.yt}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></span><h3>${x.title}<span class="sr"> (새 창)</span></h3></a>
-    <p class="meta"><span>${U.REGION[x.region]}</span><span class="org">${x.org}</span><time datetime="${x.date}" title="${U.dateText(x.date)}">${U.when(x)}</time></p>
+    <p class="meta"><span>${U.REGION[x.region]}</span><span>${x.org}</span><time datetime="${x.date}" title="${U.dateText(x.date)}">${U.when(x)}</time></p>
     <p class="row"><a class="pill small" href="#/picks?yt=${x.yt}" aria-label="추천 영상으로 등록" title="추천 영상으로 등록">${U.icon('picks')}<span>추천 등록</span></a>${U.cut(request('hide', x), '영상', 'small')}</p></article>`;
 
   // 수집 파일을 다시 읽는다. 파일로 연 화면에서도 되도록 script 태그를 쓴다.
@@ -74,7 +74,7 @@
       <p class="feed-note" role="note"><strong>자동으로 모은 영상이며 내용을 검토하지 않았습니다.</strong> 과제에 쓰기 전에 끝까지 보고 출처를 확인하세요.</p>
       <form class="filters">${U.searchField('국내외 AI 영상 검색')}${U.select('region', '지역', U.REGION)}</form><p class="count" role="status"></p><div class="results"></div>${restoreBox()}`;
     return { title: '국내외 AI 동향', body: U.page('국내외 AI 동향', '국내외 AI 관련 영상을 최신순으로 모았습니다. 제목을 누르면 YouTube에서 열립니다.', body), mount: (root) => {
-      U.liveList(root, collected(), ['title', 'org'], row, 'feed-grid');
+      U.liveList(root, collected(), ['title', 'org'], row, 'video-grid');
       bind(root);
     } };
   };

@@ -254,13 +254,5 @@ blockquote { margin: 0 0 1rem; padding: 1rem; background: var(--paper); border: 
 .pill.cut { color: #9a4040; }
 [data-theme=dark] .pill.cut { color: #d9a3a3; }
 .video .row { margin-top: .5rem; }
-/* 최신 동향: 한 화면에 많이 보이는 작은 카드 */
+/* 최신 동향 (카드는 .video-grid를 함께 쓴다) */
 .feed-note { margin: 0 0 1rem; font-size: .95rem; }
-.feed-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 1.2rem .9rem; }
-.feed-grid h3 { margin-top: .45rem; font-size: .92rem; line-height: 1.4; }
-.feed-grid .meta { flex-wrap: nowrap; gap: .5rem; font-size: .8rem; white-space: nowrap; }
-.feed-grid .org { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.feed-grid .row { gap: .4rem; margin-top: .4rem; }
-.feed-grid .pill.small { min-height: 32px; padding: 0 .6rem; gap: .25rem; font-size: .78rem; }
-.feed-grid .pill .ico { width: 1rem; height: 1rem; }
-@media (max-width: 560px) { .feed-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem .7rem; } .feed-grid .pill .ico { display: none; } }

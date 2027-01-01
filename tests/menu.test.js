@@ -90,7 +90,8 @@ test('최신 동향은 여러 칸으로 놓이는 카드이고, 줄인 단추에
   const stub = { addEventListener() {} };
   const parts = { 'form.filters': stub, '.results': out, '.count': {}, '[data-update]': stub };
   B.views.news().mount({ querySelector: (q) => parts[q] });
-  assert.match(out.className, /feed-grid/);
+  assert.match(out.className, /\bvideo-grid\b/, '추천 영상과 같은 카드 틀');
+  assert.doesNotMatch(out.className, /feed-grid/);
   assert.match(out.innerHTML, /<article class="video">/);
   assert.match(out.innerHTML, /aria-label="추천 영상으로 등록"[^>]*>[\s\S]*추천 등록/);
 });
