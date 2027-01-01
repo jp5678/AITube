@@ -18,12 +18,16 @@ test('업데이트 단추는 동향 화면에만 하나 있다', () => {
   [['home', 0], ['news', 1]].forEach(([name, n]) => assert.equal((String(AIN.views[name]().body).match(/data-update/g) || []).length, n, name));
 });
 test('홈에는 동향 소식을 두지 않는다', () => assert.doesNotMatch(String(AIN.views.home().body), /국내외 AI 동향/));
-test('업데이트 안내: 새로 모으지 못한 뉴스는 모은 때를 밝힌다', () => {
-  const say = (x) => AIN.news.message({ all: false, added: 0, papersOk: true, fileOk: true, at: '2026-12-25 11:19', ...x });
-  assert.equal(say({ all: true, added: 3 }), '새 자료 3개를 추가했습니다.');
+test('업데이트 안내: 바로 모으지 못하면 영상을 모은 때를 밝힌다', () => {
+  const say = (x) => AIN.news.message({ all: false, added: 0, fileOk: true, at: '2026-12-25 11:19', ...x });
+  assert.equal(say({ all: true, added: 3 }), '새 영상 3편을 추가했습니다.');
   assert.match(say({}), /2026-12-25 11:19에 모은/);
-  assert.match(say({ papersOk: false }), /논문은 가져오지 못/);
-  assert.match(say({ papersOk: false, fileOk: false }), /인터넷 연결/);
+  assert.match(say({ fileOk: false }), /인터넷 연결/);
+});
+test('동향 화면은 영상만 다루고 자료 종류를 고르는 칸이 없다', () => {
+  const body = String(AIN.views.news().body);
+  assert.doesNotMatch(body, /자료 종류|뉴스|논문|정책|연구|영상만 보기/);
+  assert.match(body, /국내외 AI 관련 영상을 최신순으로/);
 });
 test('학습 도구: 문헌 데이터베이스 없이 AI 연구 도구가 묶음마다 있다', () => {
   const ids = AIN.data.toolGroups.flatMap((g) => g.tools);
@@ -68,7 +72,13 @@ test('왼쪽 메뉴에 추천 영상이 있고 등록 칸은 그 화면 안에 �
 test('홈 위쪽에는 주차 영상 단추를 두지 않는다', () => assert.doesNotMatch(String(AIN.views.home().body), /주 영상 보기/));
 test('사이트 안내 화면과 메뉴가 없다', () => { assert.equal(AIN.views.about, undefined); assert.doesNotMatch(page, /사이트 안내/); });
 test('푸터에 생성형 AI 활용을 밝힌다', () => assert.match(page, /<footer[\s\S]*생성형 AI의 도움을 받아 만들었습니다[\s\S]*<\/footer>/));
-test('홈 배너에 영상을 마지막으로 모은 날짜가 나온다', () => {
-  const day = AIN.data.latest.at.slice(0, 10);
-  assert.match(String(AIN.views.home().body), new RegExp(`<header class="hero">[\\s\\S]*최종 영상 수집일: <time datetime="${day}">[\\s\\S]*</header>`));
+test('홈 배너의 수집일은 최신 동향이 아니라 15주 로드맵 영상을 모은 날이다', () => {
+  const home = (weekly) => { const B = load(scripts().filter((f) => f !== 'js/app.js'), { location: { protocol: 'https:', hash: '', origin: 'https://example.test' } }); B.state = B.store.create(null); B.data.weekly = weekly; B.data.latest = { at: '2027-01-08 10:00', items: [] }; return String(B.views.home().body); };
+  assert.match(home({ at: '2027-01-03 18:10', items: [] }), /<header class="hero">[\s\S]*최종 영상 수집일: <time datetime="2027-01-03">2027\. 01\. 03<[\s\S]*<\/header>/);
+  assert.doesNotMatch(home({ at: '', items: [] }), /최종 영상 수집일/);
+});
+test('없어진 기능을 안내하지 않는다: 저장은 읽을 자료와 학습 도구에서 한다', () => assert.doesNotMatch(String(AIN.views.my().body), /최신 동향이나/));
+test('수집이 실패해도 영상 등록과 배포는 멈추지 않는다', () => {
+  const yml = require('node:fs').readFileSync(require('node:path').join(__dirname, '../.github/workflows/update.yml'), 'utf8');
+  assert.equal((yml.match(/continue-on-error: true\n\s+run: node tools\/(update|weekly)\.js/g) || []).length, 2);
 });

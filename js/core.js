@@ -90,10 +90,11 @@ AIN.core = (function () {
   const stamps = (text) => new Safe(escape(text).replace(/\[(?:(\d{1,2}):)?(\d{1,2}):(\d{2})\]/g, (all, h, m, s) =>
     `<button type="button" class="stamp-btn" data-seek="${Number(h || 0) * 3600 + Number(m) * 60 + Number(s)}">${all.slice(1, -1)}</button>`));
 
-  const length = (sec) => (sec <= 300 ? 'short' : sec <= 1200 ? 'mid' : 'long');
+  const length = (sec) => (!sec ? '' : sec <= 300 ? 'short' : sec <= 1200 ? 'mid' : 'long');
   function order(videos, by) {
     if (by === 'views') return [...videos].sort((a, b) => b.views - a.views);
-    return by === 'short' ? [...videos].sort((a, b) => a.sec - b.sec) : newest(videos);
+    const size = (v) => v.sec || Number.MAX_SAFE_INTEGER; // 길이를 모르면 맨 뒤
+    return by === 'short' ? [...videos].sort((a, b) => size(a) - size(b)) : newest(videos);
   }
   // 내려받을 문서의 내용. js/docx.js가 문서 파일로 바꾼다.
   const written = (text) => Boolean(text && text.trim());

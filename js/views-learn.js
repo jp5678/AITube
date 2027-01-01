@@ -6,8 +6,8 @@
   const V = AIN.views;
   const findWeek = (arg) => D.weeks.find((w) => String(w.n) === arg);
   const pick = (list, ids) => ids.map((id) => list.find((x) => x.id === id)).filter(Boolean);
-  const noted = () => [...D.videos, ...D.dropped]; // 교수자가 뺀 영상에 적은 노트도 잃지 않게 한다
-  const noteLink = (v) => (D.dropped.includes(v) ? `https://www.youtube.com/watch?v=${v.yt}` : U.watchUrl(v));
+  const noted = () => [...D.videos, ...D.dropped, ...D.past]; // 교수자가 뺀 영상과 새 영상으로 바뀐 지난 영상에 적은 노트도 잃지 않게 한다
+  const noteLink = (v) => (!D.videos.includes(v) ? `https://www.youtube.com/watch?v=${v.yt}` : U.watchUrl(v));
   U.term = (g) => html`<div><dt>${g.ko} <small lang="en">${g.en}</small></dt><dd>${g.def} <a href="#/week/${g.week}">${g.week}주</a></dd></div>`;
 
   V.weeks = () => {
@@ -15,14 +15,16 @@
     const seen = (id) => Object.hasOwn(st.history, id);
     const all = [...new Set(D.weeks.flatMap(U.weekVideos))];
     const stat = (value, label) => html`<div><strong>${value}</strong><span>${label}</span></div>`;
-    const item = (w) => (v) => html`<li class="${seen(v.id) ? 'seen' : ''}"><a href="${U.watchUrl(v, `week-${w.n}`)}">${v.title}</a> <span>${duration(v.sec)}${seen(v.id) ? ', 열어 봄' : ''}</span></li>`;
+    const item = (w) => (v) => html`<li class="${seen(v.id) ? 'seen' : ''}"><a href="${U.watchUrl(v, `week-${w.n}`)}">${v.title}</a>${v.auto ? html` <span class="new">새 영상</span>` : ''} <span>${[v.sec && duration(v.sec), seen(v.id) && '열어 봄'].filter(Boolean).join(', ')}</span></li>`;
     const more = (w) => (w.more.length ? html`<details class="more"><summary>더 볼 영상 ${w.more.length}편</summary><ul>${pick(D.videos, w.more).map(item(w))}</ul></details>` : '');
     const row = (w) => html`<li class="week-card"><div class="week-head"><a class="week-no" href="#/week/${w.n}">${w.n}주<small>${U.weekVideos(w).filter(seen).length}/${U.weekVideos(w).length}</small></a>
       <h3><a href="#/week/${w.n}">${w.title}</a>${st.done.includes(String(w.n)) ? html` <em class="stamp">완료</em>` : ''}</h3></div>
-      <ul>${pick(D.videos, w.videos).map(item(w))}</ul>${more(w)}</li>`;
+      <ul>${pick(D.videos, [...w.videos, ...w.fresh]).map(item(w))}</ul>${more(w)}</li>`;
     const stats = html`<div class="stats">${stat(`${all.filter(seen).length}/${all.length}`, '열어 본 영상')}${stat(`${Object.keys(st.quiz).length}/15`, '푼 퀴즈')}${stat(`${st.done.length}/15`, '마친 주차')}</div>`;
+    const at = (D.weekly || {}).at;
+    const updated = at ? ` 새 영상은 매주 일요일 저녁에 더합니다. (마지막 갱신 ${U.dateText(at.slice(0, 10))})` : '';
     const body = html`${D.site.phases.map((p) => html`<section class="shelf"><h2>${p.name} <small>${p.note}</small></h2><ol class="weeks">${D.weeks.filter((w) => w.n >= p.from && w.n <= p.to).map(row)}</ol></section>`)}`;
-    return { title: '15주 로드맵', body: html`<div class="pinned">${U.page('15주 로드맵', '순서대로 보면 좋지만, 필요한 주차부터 시작해도 됩니다.', stats)}</div>${body}` };
+    return { title: '15주 로드맵', body: html`<div class="pinned">${U.page('15주 로드맵', `순서대로 보면 좋지만, 필요한 주차부터 시작해도 됩니다.${updated}`, stats)}</div>${body}` };
   };
 
   V.week = (route) => {
@@ -33,6 +35,7 @@
     const next = findWeek(String(w.n + 1));
     const body = html`<section><h2>핵심 내용</h2><ul class="points">${w.points.map((p) => html`<li>${p}</li>`)}</ul></section>
       <section><h2>영상</h2>${U.grid(pick(D.videos, w.videos), `week-${w.n}`)}</section>
+      ${w.fresh.length ? html`<section><h2>새로 모은 영상 <small>${w.fresh.length}편</small></h2><p>매주 일요일에 자동으로 모은 영상입니다. 교수님이 아직 검토하지 않았으니 출처를 확인하며 보세요.</p>${U.grid(pick(D.videos, w.fresh), `week-${w.n}`)}</section>` : ''}
       ${w.more.length ? html`<section><h2>더 볼 영상 <small>${w.more.length}편</small></h2><p>이번 주 주제와 관련된 영상입니다. 어려운 영상도 있으니 필요한 것만 골라 보세요.</p>${U.grid(pick(D.videos, w.more), `week-${w.n}`)}</section>` : ''}
       <section class="do"><h2>해 보기</h2><p>${w.activity}</p><p class="row"><a class="btn" href="#/lab">실습실 열기</a></p><h2>이야기해 보기</h2><p>${w.discuss}</p></section>
       <section><h2>읽을 자료</h2>${pick(D.resources, w.resources).map((x) => U.resource(x))}</section>
@@ -114,7 +117,7 @@
     const res = D.resources.filter((r) => st.saved.includes(r.id));
     const body = html`${AIN.chart(st)}
       <p>15주 중 <strong>${st.done.length}주</strong>를 마쳤고, 영상 <strong>${D.videos.filter((v) => Object.hasOwn(st.history, v.id)).length}편</strong>을 열어 보았습니다.</p>
-      <section class="shelf"><h2>저장한 자료</h2>${res.length ? res.map((r) => U.resource(r)) : U.empty('저장한 자료가 없습니다. 최신 동향이나 학습 도구에서 "저장"을 누르면 여기에 모입니다.')}</section>
+      <section class="shelf"><h2>저장한 자료</h2>${res.length ? res.map((r) => U.resource(r)) : U.empty('저장한 자료가 없습니다. 주차의 "읽을 자료"나 학습 도구에서 "저장"을 누르면 여기에 모입니다.')}</section>
       <section class="shelf"><h2>기록 관리</h2><p>기록은 지금 쓰는 브라우저에만 저장됩니다. 다른 기기로 옮겨지지 않으며, 공용 컴퓨터를 썼다면 마친 뒤 지우세요.</p><p class="row"><button type="button" class="btn" data-export>기록 내려받기</button><button type="button" class="btn danger" data-reset>기록 모두 지우기</button></p><p class="checked">${DOC_HELP}</p></section>`;
     return { title: '내 학습', body: U.page('내 학습', '', body), mount: (root) => {
       AIN.chart.place(root);

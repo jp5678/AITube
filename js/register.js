@@ -50,8 +50,10 @@ AIN.register = (function () {
   // 영어 낱말은 따로 떨어진 낱말로 찾는다(canva가 canvas에 맞지 않게). 끝에 *가 있으면 뒤에 글자가 더 있어도 된다(nurs* = nurse, nursing).
   const found = (text, word) => (/^[a-z0-9 ]+\*?$/.test(word)
     ? new RegExp(`(^|[^a-z0-9])${word.replace('*', '')}${word.endsWith('*') ? '' : '([^a-z0-9]|$)'}`).test(text) : text.includes(word));
+  // 분류를 헷갈리게 하는 말: 해커톤과 해커스(어학원), 시험 운영, 방송 이름(더 프롬프트+), 제목에 붙은 방송 날짜(2027.01.01)
+  const NOISE = /해커(톤|스)|시험 ?(운영|가동|생산|운행)|더 프롬프트|20\d\d\s*[.년/-]\s*\d{1,2}(\s*[.월/-]\s*\d{1,2}일?)?\.?/g;
   function classify(title) {
-    const text = String(title || '').normalize('NFC').toLowerCase().replace(/해커(톤|스)/g, ' '); // 해커톤, 해커스(어학원)는 해킹이 아니다
+    const text = String(title || '').normalize('NFC').toLowerCase().replace(NOISE, ' ');
     const scores = RULES.map(([week, topic, words, common]) => ({ week, topic, common, hits: words.filter((w) => found(text, w)).length }));
     const top = (list) => list.reduce((a, b) => (b.hits > a.hits ? b : a));
     const special = top(scores.filter((x) => !x.common));
@@ -85,13 +87,16 @@ AIN.register = (function () {
     return { item: { ...item, summary: item.summary || `${item.channel} 채널의 영상입니다. 교수님이 추천했습니다.` }, errors };
   }
 
-  // 최신 동향에서 뺄 소식의 번호: 영상(y-), 논문(p-), 뉴스(기사 주소)
+  // 최신 동향에서 뺄 영상의 번호(y-). 예전에 뺀 논문(p-)과 뉴스(기사 주소)의 번호도 읽는다.
   const FEED_ID = /^(y-[\w-]{11}|p-\d{1,12}|https?:\/\/\S{1,500})$/;
   function cleanFeed(raw) {
     const r = raw && typeof raw === 'object' ? raw : {};
     const item = { id: typeof r.id === 'string' && FEED_ID.test(r.id) ? r.id : '', title: line(r.title, LIMIT.title) };
-    return { item, errors: [!item.id && '소식의 번호가 올바르지 않습니다.', !item.title && '제목이 비어 있습니다.'].filter(Boolean) };
+    return { item, errors: [!item.id && '영상의 번호가 올바르지 않습니다.', !item.title && '제목이 비어 있습니다.'].filter(Boolean) };
   }
+
+  // 이미 골라 두었거나 등록한 영상. 자동으로 모은 영상은 추천 영상으로 등록할 수 있으므로 찾지 않는다.
+  const taken = (videos, yt) => videos.find((v) => !v.auto && v.yt === yt);
 
   const issueTitle = (action, title) => `${TITLE[action]} ${title}`;
   function issueUrl(repo, action, item) {
@@ -106,19 +111,26 @@ AIN.register = (function () {
   }
 
   const videoOf = (x) => ({ views: 0, date: '', by: '', sub: '', base: '', ...x, id: `v-yt-${x.yt}`, pick: true, checked: x.added });
-  // 교수자가 뺀 영상을 없애고, 등록한 영상을 더하고, 주차에 없는 영상을 알맞은 주차의 "더 볼 영상"(more)에 나누어 넣은 새 자료를 만든다.
+  // 매주 일요일에 자동으로 모은 영상(data/weekly.js). 교수자가 뺐거나 직접 등록한 영상은 여기에서 뺀다.
+  const freshOf = (x) => ({ views: 0, by: '', sub: '', base: '', ...x, id: `v-wk-${x.yt}`, auto: true, checked: x.added, ask: ASK[x.topic] || '', summary: `${x.channel} 채널에서 자동으로 모은 영상입니다. 교수님이 아직 검토하지 않았습니다.` });
+  // 교수자가 뺀 영상을 없애고, 등록한 영상과 새로 모은 영상을 더하고, 주차에 없는 영상을 알맞은 주차의 "더 볼 영상"(more)에 나누어 넣은 새 자료를 만든다.
   function apply(data) {
     const dropped = data.dropped || [];
     const gone = new Set(dropped.map((x) => x.id));
     const kept = data.videos.filter((v) => !gone.has(v.id));
     const known = new Set(kept.map((v) => v.yt)); // 뺀 영상도 링크로 다시 등록하면 추천 영상으로 나온다
     const added = (data.added || []).filter((x) => !known.has(x.yt)).map(videoOf);
-    const videos = [...added, ...kept];
-    const weeks = data.weeks.map((w) => ({ ...w, videos: [...w.videos.filter((id) => !gone.has(id)), ...added.filter((v) => v.week === w.n).map((v) => v.id)] }));
-    const placed = new Set(weeks.flatMap((w) => w.videos));
+    const skip = new Set([...known, ...added.map((v) => v.yt), ...dropped.map((x) => x.yt)]);
+    const auto = ((data.weekly || {}).items || []).filter((x) => !skip.has(x.yt)).map(freshOf);
+    const videos = [...added, ...kept, ...auto];
+    const weeks = data.weeks.map((w) => ({ ...w, videos: [...w.videos.filter((id) => !gone.has(id)), ...added.filter((v) => v.week === w.n).map((v) => v.id)], fresh: auto.filter((v) => v.week === w.n).map((v) => v.id) }));
+    const placed = new Set(weeks.flatMap((w) => [...w.videos, ...w.fresh]));
     const rest = videos.filter((v) => !placed.has(v.id)).map((v) => ({ id: v.id, n: weekOf(v) }));
-    return { dropped, videos, weeks: weeks.map((w) => ({ ...w, more: rest.filter((x) => x.n === w.n).map((x) => x.id) })) };
+    const here = new Set([...videos, ...dropped].map((v) => v.id));
+    const { items = [], past: old = [] } = data.weekly || {};
+    const past = [...items, ...old].map((x) => ({ id: `v-wk-${x.yt}`, yt: x.yt, title: x.title, channel: x.channel })).filter((x) => !here.has(x.id));
+    return { dropped, past, videos, weeks: weeks.map((w) => ({ ...w, more: rest.filter((x) => x.n === w.n).map((x) => x.id) })) };
   }
-  return { TITLE, LIMIT, LEVELS, ASK, videoId, classify, weekOf, clean, cleanFeed, issueTitle, issueUrl, readIssue, apply };
+  return { TITLE, LIMIT, LEVELS, ASK, videoId, classify, weekOf, clean, cleanFeed, taken, issueTitle, issueUrl, readIssue, apply };
 })();
 if (AIN.data && AIN.data.videos && AIN.data.weeks) Object.assign(AIN.data, AIN.register.apply(AIN.data));

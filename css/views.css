@@ -234,6 +234,7 @@ blockquote { margin: 0 0 1rem; padding: 1rem; background: var(--paper); border: 
 .box + .filters { margin-top: 1.4rem; }
 
 /* 영상 등록 */
+.new { padding: 0 .4rem; border-radius: 6px; background: var(--red-bg); color: var(--red-text); font-size: .78rem; font-weight: 700; white-space: nowrap; }
 .pick { padding: 0 .4rem; border-radius: 6px; background: var(--tint); color: var(--accent); font-size: .82rem; font-weight: 700; }
 .pill.small { min-height: 36px; padding: 0 .9rem; font-size: .85rem; }
 .fresh .row { margin: .5rem 0 0; }

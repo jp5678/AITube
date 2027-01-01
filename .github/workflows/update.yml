@@ -1,8 +1,9 @@
-# 매일 새 자료를 모으고, 영상 등록 요청을 반영해 사이트를 GitHub Pages에 올린다.
+# 매일 새 영상을 모으고, 영상 등록 요청을 반영해 사이트를 GitHub Pages에 올린다.
 name: update-and-deploy
 on:
   schedule:
     - cron: '17 21 * * *' # 한국 시간 오전 6시 17분. 정각은 GitHub에 예약이 몰려 늦거나 빠지기 쉽다
+    - cron: '3 9 * * 0' # 한국 시간 일요일 오후 6시 3분. 로드맵의 새 영상까지 바꾼다
   push:
     branches: [index]
   issues:
@@ -31,9 +32,15 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - name: 새 자료 모으기
+      # 유튜브가 잠시 막혀도 영상 등록과 배포는 계속한다. 모은 영상은 이전 것을 그대로 쓴다
+      - name: 새 영상 모으기
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
         run: node tools/update.js
+      - name: 로드맵의 새 영상 바꾸기 (일요일)
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        run: node tools/weekly.js ${{ github.event.schedule == '3 9 * * 0' && 'now' || '' }}
       - name: 영상 등록 요청 반영
         run: node tools/register.js
         env:
@@ -43,7 +50,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/latest.js data/added.js data/dropped.js data/hidden.js
+          git add data/latest.js data/added.js data/dropped.js data/hidden.js data/weekly.js
           git diff --cached --quiet || (git commit -m "chore: update site data" && git push)
       - name: 사이트 파일만 담기
         # 주소 끝에 번호를 붙여, 브라우저가 예전 파일과 새 파일을 섞어 쓰지 않게 한다

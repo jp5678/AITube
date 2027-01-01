@@ -6,8 +6,8 @@ const root = path.join(__dirname, '..');
 
 function scripts() {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-  // 교수자가 어떤 영상을 빼도 테스트가 깨져 배포가 멈추지 않도록, 뺀 영상 목록은 따로 확인한다(tests/dropped.test.js).
-  return [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]).filter((f) => f !== 'data/dropped.js');
+  // 교수자가 어떤 영상을 빼도 테스트가 깨져 배포가 멈추지 않도록, 뺀 영상과 자동으로 모은 영상 목록은 따로 확인한다(tests/dropped.test.js, tests/weekly.test.js).
+  return [...html.matchAll(/<script src="([^"]+)"/g)].map((m) => m[1]).filter((f) => !['data/dropped.js', 'data/weekly.js'].includes(f));
 }
 function load(files, extra) {
   const window = Object.assign({ URLSearchParams, TextEncoder, console, addEventListener() {} }, extra);

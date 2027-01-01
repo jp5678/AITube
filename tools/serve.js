@@ -1,4 +1,4 @@
-// 내 컴퓨터에서 사이트를 연다. 화면의 "최신 자료 업데이트" 단추가 뉴스까지 바로 모을 수 있다. 실행: node tools/serve.js
+// 내 컴퓨터에서 사이트를 연다. 화면의 "최신 영상 업데이트" 단추가 새 영상을 바로 모을 수 있다. 실행: node tools/serve.js
 const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');

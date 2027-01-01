@@ -31,16 +31,16 @@ AIN.ui = (function () {
   const NEAR_END = 15;
   const watched = (v) => {
     const h = AIN.state.get().history[v.id];
-    if (!h) return '';
+    if (!h || !v.sec) return ''; // 자동으로 모은 영상은 길이를 모를 수 있다
     const rate = Math.min(100, Math.max(4, Math.round((h.pos / v.sec) * 100)));
     return html`<progress max="100" value="${v.sec - h.pos < NEAR_END ? 100 : rate}">${rate}% 시청</progress>`;
   };
-  const thumb = (v) => html`<span class="thumb"><img src="https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="badge ${v.sub ? '' : 'badge-ko'}">${v.sub ? SUB[v.sub] : LANG[v.lang]}</span><span class="time">${duration(v.sec)}</span>${watched(v)}</span>`;
+  const thumb = (v) => html`<span class="thumb"><img src="https://i.ytimg.com/vi/${v.yt}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="badge ${v.sub ? '' : 'badge-ko'}">${v.sub ? SUB[v.sub] : LANG[v.lang]}</span>${v.sec ? html`<span class="time">${duration(v.sec)}</span>` : ''}${watched(v)}</span>`;
   const watchUrl = (v, list) => `#/watch/${v.id}${list ? `?list=${list}` : ''}`;
   // 등록한 영상은 조회수나 게시일을 모를 수 있다. 모르면 표시하지 않는다.
   const seen = (v) => (v.views ? `조회수 ${compact(v.views)}회` : '');
   const when = (v) => (v.date ? ago(v.date) : '');
-  const pick = (v) => (v.pick ? html` <span class="pick">교수 추천</span>` : '');
+  const pick = (v) => (v.pick ? html` <span class="pick">교수 추천</span>` : v.auto ? html` <span class="new">새 영상</span>` : '');
   const facts = (list) => list.filter(Boolean).map((x) => html`<span>${x}</span>`);
   // 교수자용 빼기: GitHub 요청 화면을 연다. 저장소 주인의 요청만 반영되므로 학생이 눌러도 바뀌지 않는다.
   const cut = (href, what, cls) => html`<a class="pill ${cls || ''} cut" href="${href}" target="_blank" rel="noopener" title="교수자용: 열린 GitHub 화면에서 Create를 누르면 사이트에서 빠집니다" aria-label="이 ${what} 빼기 (교수자용, 새 창)">${icon('trash')}<span>빼기</span></a>`;
@@ -62,9 +62,9 @@ AIN.ui = (function () {
     const update = () => {
       const { q, ...rest } = Object.fromEntries(new FormData(form));
       const found = AIN.core.search(AIN.core.filter(items, rest), q, fields);
-      count.textContent = `${found.length}개`;
+      count.textContent = `${found.length}편`;
       out.className = `results ${found.length ? cls : ''}`;
-      out.innerHTML = String(found.length ? html`${found.map((x) => draw(x))}` : empty('조건에 맞는 자료가 없습니다. 검색어를 줄이거나 조건을 "전체"로 바꿔 보세요.'));
+      out.innerHTML = String(found.length ? html`${found.map((x) => draw(x))}` : empty('조건에 맞는 영상이 없습니다. 검색어를 줄이거나 조건을 "전체"로 바꿔 보세요.'));
     };
     form.addEventListener('input', update);
     form.addEventListener('submit', (e) => e.preventDefault());
@@ -93,7 +93,7 @@ AIN.ui = (function () {
   }
   const copyAndSay = async (text) => say((await copy(text)) ? '복사했습니다.' : '복사하지 못했습니다. 글을 직접 선택해 복사하세요.');
 
-  const weekVideos = (w) => [...w.videos, ...w.more]; // 필수 영상 다음에 더 볼 영상
+  const weekVideos = (w) => [...w.videos, ...w.fresh, ...w.more]; // 필수 영상, 새로 모은 영상, 더 볼 영상
   // 재생목록 찾기: week-3 처럼 주차 번호이거나 data/playlists.js의 id
   function playlist(id) {
     const week = /^week-(\d+)$/.exec(id || '');

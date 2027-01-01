@@ -26,7 +26,7 @@
       ${vids.length ? html`<h2>영상</h2>${U.grid(vids)}` : ''}
       ${weeks.length ? html`<h2>주차 학습</h2><ul class="links">${weeks.map((w) => html`<li><a href="#/week/${w.n}">${w.n}주 ${w.title}</a></li>`)}</ul>` : ''}
       ${words.length ? html`<h2>용어</h2><dl class="glossary">${words.map(AIN.ui.term)}</dl>` : ''}
-      ${res.length ? html`<h2>소식, 논문, 도구</h2>${res.map((x) => U.resource(x))}` : ''}`
+      ${res.length ? html`<h2>읽을 자료와 도구</h2>${res.map((x) => U.resource(x))}` : ''}`
       : U.empty('찾은 자료가 없습니다. 더 짧은 낱말로 검색하거나 15주 로드맵에서 찾아보세요.');
     return { title: '검색', body: U.page(`"${q}" 검색 결과`, `${total}개를 찾았습니다.`, body) };
   };

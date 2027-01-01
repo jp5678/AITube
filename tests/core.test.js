@@ -118,3 +118,7 @@ test('다른 탭에서 적은 기록을 다시 읽어 덮어쓰지 않는다', (
   two.setNote(2, '둘째 탭의 메모');
   assert.deepEqual({ ...A.store.create(shared).get().notes }, { 1: '첫 탭의 메모', 2: '둘째 탭의 메모' });
 });
+test('길이를 모르는 영상은 짧은 영상으로 치지 않고 짧은 순에서 맨 뒤에 둔다', () => {
+  assert.equal(core.length(0), '');
+  assert.deepEqual(Array.from(core.order([{ id: 'x', sec: 0 }, { id: 'b', sec: 90 }, { id: 'a', sec: 30 }], 'short'), (v) => v.id), ['a', 'b', 'x']);
+});

@@ -61,7 +61,7 @@
       if (location.protocol === 'file:') { status.textContent = '파일로 연 화면에서는 등록할 수 없습니다. 인터넷에 올린 사이트에서 등록해 주세요.'; return; }
       renew();
       if (!yt) { status.textContent = '유튜브 영상 주소를 붙여 넣어 주세요. 재생목록이나 채널 주소는 쓸 수 없습니다.'; return; }
-      const old = D.videos.find((v) => v.yt === yt);
+      const old = R.taken(D.videos, yt);
       if (old) { status.innerHTML = String(html`이미 있는 영상입니다: <a href="${U.watchUrl(old)}">${old.title}</a>`); return; }
       status.textContent = '영상을 확인하는 중입니다.';
       frame.hidden = false;
