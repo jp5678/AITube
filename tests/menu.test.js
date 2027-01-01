@@ -82,3 +82,15 @@ test('수집이 실패해도 영상 등록과 배포는 멈추지 않는다', ()
   const yml = require('node:fs').readFileSync(require('node:path').join(__dirname, '../.github/workflows/update.yml'), 'utf8');
   assert.equal((yml.match(/continue-on-error: true\n\s+run: node tools\/(update|weekly)\.js/g) || []).length, 2);
 });
+test('최신 동향은 여러 칸으로 놓이는 카드이고, 줄인 단추에도 전체 이름이 있다', () => {
+  const B = load(scripts().filter((f) => f !== 'js/app.js'), { FormData: function () { return []; }, location: { protocol: 'https:', hash: '', origin: 'https://example.test' } });
+  B.state = B.store.create(null);
+  B.data.latest = { at: '2027-01-01 10:00', items: [{ id: 'y-AAAAAAAAAA1', kind: 'video', region: 'kr', date: '2027-01-01', org: '채널', title: '제목', url: 'https://www.youtube.com/watch?v=AAAAAAAAAA1', yt: 'AAAAAAAAAA1' }] };
+  const out = { innerHTML: '' };
+  const stub = { addEventListener() {} };
+  const parts = { 'form.filters': stub, '.results': out, '.count': {}, '[data-update]': stub };
+  B.views.news().mount({ querySelector: (q) => parts[q] });
+  assert.match(out.className, /feed-grid/);
+  assert.match(out.innerHTML, /<article class="video">/);
+  assert.match(out.innerHTML, /aria-label="추천 영상으로 등록"[^>]*>[\s\S]*추천 등록/);
+});
