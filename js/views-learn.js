@@ -4,6 +4,7 @@
   const D = AIN.data;
   const U = AIN.ui;
   const V = AIN.views;
+  const TOP = 5; // 로드맵 카드에 먼저 보이는 영상 수
   const findWeek = (arg) => D.weeks.find((w) => String(w.n) === arg);
   const pick = (list, ids) => ids.map((id) => list.find((x) => x.id === id)).filter(Boolean);
   const noted = () => [...D.videos, ...D.dropped, ...D.past]; // 교수자가 뺀 영상과 새 영상으로 바뀐 지난 영상에 적은 노트도 잃지 않게 한다
@@ -16,10 +17,16 @@
     const all = [...new Set(D.weeks.flatMap(U.weekVideos))];
     const stat = (value, label) => html`<div><strong>${value}</strong><span>${label}</span></div>`;
     const item = (w) => (v) => html`<li class="${seen(v.id) ? 'seen' : ''}"><a href="${U.watchUrl(v, `week-${w.n}`)}">${v.title}</a>${v.auto ? html` <span class="new">새 영상</span>` : ''} <span>${[v.sec && duration(v.sec), seen(v.id) && '열어 봄'].filter(Boolean).join(', ')}</span></li>`;
-    const more = (w) => (w.more.length ? html`<details class="more"><summary>더 볼 영상 ${w.more.length}편</summary><ul>${pick(D.videos, w.more).map(item(w))}</ul></details>` : '');
+    // 이 주차로 등록한 교수 추천, 필수 영상, 새 영상, 더 볼 영상 순으로 앞의 몇 편만 보이고 나머지는 접어 둔다.
+    const ranked = (w) => {
+      const main = (v) => v.pick && w.videos.includes(v.id); // 주차를 정하지 않은 추천 영상은 자동으로 들어온 것이라 올리지 않는다
+      const list = pick(D.videos, U.weekVideos(w));
+      return [...list.filter(main), ...list.filter((v) => !main(v))];
+    };
+    const more = (w, rest) => (rest.length ? html`<details class="more"><summary>더 볼 영상 ${rest.length}편${rest.some((v) => v.auto) ? html` <span class="new">새 영상</span>` : ''}</summary><ul>${rest.map(item(w))}</ul></details>` : '');
     const row = (w) => html`<li class="week-card"><div class="week-head"><a class="week-no" href="#/week/${w.n}">${w.n}주<small>${U.weekVideos(w).filter(seen).length}/${U.weekVideos(w).length}</small></a>
       <h3><a href="#/week/${w.n}">${w.title}</a>${st.done.includes(String(w.n)) ? html` <em class="stamp">완료</em>` : ''}</h3></div>
-      <ul>${pick(D.videos, [...w.videos, ...w.fresh]).map(item(w))}</ul>${more(w)}</li>`;
+      <ul>${ranked(w).slice(0, TOP).map(item(w))}</ul>${more(w, ranked(w).slice(TOP))}</li>`;
     const stats = html`<div class="stats">${stat(`${all.filter(seen).length}/${all.length}`, '열어 본 영상')}${stat(`${Object.keys(st.quiz).length}/15`, '푼 퀴즈')}${stat(`${st.done.length}/15`, '마친 주차')}</div>`;
     const at = (D.weekly || {}).at;
     const updated = at ? ` 새 영상은 매주 일요일 저녁에 더합니다. (마지막 갱신 ${U.dateText(at.slice(0, 10))})` : '';

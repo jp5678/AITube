@@ -123,3 +123,23 @@ test('바꾸기: 교수자가 뺀 영상은 자리를 차지하지 않고, 지�
   assert.deepEqual(next.items.map((x) => x.yt), [four[2].yt, four[3].yt]);
   assert.equal(choose([feed(1, 'AI 프롬프트 잘 쓰는 법')], { past: [{ yt: feed(1, '').yt }] }).length, 0);
 });
+test('로드맵 카드: 주차마다 5편만 먼저 보이고 나머지는 "더 볼 영상"에 접힌다', () => {
+  const pick = { ...entry(7, '프롬프트 교수 추천'), week: 4 };
+  const loose = { ...entry(8, '주차 없는 추천'), week: 0, topic: 'basics' };
+  const B = site([entry(1, 'AI 프롬프트 새 영상')], `AIN.data.added = ${JSON.stringify([pick, loose])};`);
+  const cards = draw(B, '#/weeks').split('<li class="week-card">').slice(1);
+  assert.equal(cards.length, 15);
+  cards.forEach((card, i) => {
+    const w = B.data.weeks[i];
+    const total = B.ui.weekVideos(w).length;
+    const [top, more = ''] = card.split('<details');
+    const count = (text) => (text.match(/href="#\/watch\//g) || []).length;
+    assert.equal(count(top), Math.min(5, total), `${w.n}주`);
+    assert.equal(count(more), Math.max(0, total - 5), `${w.n}주`);
+    if (total > 5) assert.match(more, new RegExp(`더 볼 영상 ${total - 5}편`));
+  });
+  assert.doesNotMatch(cards[0].split('<details')[0].slice(0, 700), /주차 없는 추천/, '주차를 정하지 않은 추천은 맨 위로 올리지 않는다');
+  const [top, more] = cards[3].split('<details');
+  assert.match(top, /<ul><li class=""><a [^>]*>프롬프트 교수 추천/, '교수 추천이 맨 위');
+  assert.match(more, /<summary>더 볼 영상[^<]*<span class="new">새 영상/, '접힌 곳에 새 영상이 있으면 알린다');
+});
