@@ -1,6 +1,6 @@
 // 자동으로 만들어지는 파일입니다. 직접 고치지 마세요. (만드는 법: README.md)
 AIN.data.latest = {
- "at": "2027-01-01 14:29",
+ "at": "2027-01-02 11:01",
  "items": [
   {
    "id": "y-W25NDIhz0So",
@@ -31,6 +31,26 @@ AIN.data.latest = {
    "title": "[지식이 되는 10분] 질문하는 법 — AI한테 잘 묻는 사람이 이기는 세상",
    "url": "https://www.youtube.com/watch?v=HFwb90E12Nk",
    "yt": "HFwb90E12Nk"
+  },
+  {
+   "id": "y-RDUwz4NP8lc",
+   "kind": "video",
+   "region": "kr",
+   "date": "2027-01-01",
+   "org": "EBSCulture (EBS 교양)",
+   "title": "이 사람을 EBS에서 본다고? 제미나이 만든 제프 딘 AI의 과거와 미래｜넥스트 비전｜알고e즘",
+   "url": "https://www.youtube.com/watch?v=RDUwz4NP8lc",
+   "yt": "RDUwz4NP8lc"
+  },
+  {
+   "id": "y-FyGjn93dymc",
+   "kind": "video",
+   "region": "kr",
+   "date": "2027-01-01",
+   "org": "EBSCulture (EBS 교양)",
+   "title": "AI 다음은 로봇 세상? 거품이 꺼진 뒤 누가 돈을 벌까｜카이스트 김대식 교수가 주목한 휴머노이드｜클래스e #몰아볼교양",
+   "url": "https://www.youtube.com/watch?v=FyGjn93dymc",
+   "yt": "FyGjn93dymc"
   },
   {
    "id": "y-MRw1l_Iq6Kc",
@@ -118,7 +138,7 @@ AIN.data.latest = {
    "region": "int",
    "date": "2026-12-31",
    "org": "AI In Context",
-   "title": "who was it and what did they steal??",
+   "title": "but what did they steal??",
    "url": "https://www.youtube.com/watch?v=Lw3knC0xUwM",
    "yt": "Lw3knC0xUwM"
   },
@@ -293,16 +313,6 @@ AIN.data.latest = {
    "yt": "A_-kyqWj7Pc"
   },
   {
-   "id": "y-5ItDynk6qLI",
-   "kind": "video",
-   "region": "kr",
-   "date": "2026-12-26",
-   "org": "EBSCulture (EBS 교양)",
-   "title": "AI 음악 차트 1위 터지기 전 이미 경고했다… 지금 지금 다시 보는 저작권·창작 강연｜나의두번째교과서｜알고e즘",
-   "url": "https://www.youtube.com/watch?v=5ItDynk6qLI",
-   "yt": "5ItDynk6qLI"
-  },
-  {
    "id": "y-q9x_eHEMX2c",
    "kind": "video",
    "region": "int",
@@ -311,6 +321,26 @@ AIN.data.latest = {
    "title": "Overwhelmed by AI? You have more power than you think #TEDTalks",
    "url": "https://www.youtube.com/watch?v=q9x_eHEMX2c",
    "yt": "q9x_eHEMX2c"
+  },
+  {
+   "id": "y-CEZZj0rRjkk",
+   "kind": "video",
+   "region": "int",
+   "date": "2026-12-22",
+   "org": "AI In Context",
+   "title": "not buying the comparison",
+   "url": "https://www.youtube.com/watch?v=CEZZj0rRjkk",
+   "yt": "CEZZj0rRjkk"
+  },
+  {
+   "id": "y-NzBelP6Srgo",
+   "kind": "video",
+   "region": "int",
+   "date": "2026-12-09",
+   "org": "AI In Context",
+   "title": "Dear OpenAI, Anthropic and Google Employees",
+   "url": "https://www.youtube.com/watch?v=NzBelP6Srgo",
+   "yt": "NzBelP6Srgo"
   },
   {
    "id": "y-1Qw999DKtPs",
@@ -351,6 +381,26 @@ AIN.data.latest = {
    "title": "Dr Siobhan O’Connor from King’s College London discusses AI ethics in nursing and midwifery",
    "url": "https://www.youtube.com/watch?v=KspGOomZqNA",
    "yt": "KspGOomZqNA"
+  },
+  {
+   "id": "y-o4QE4YFp2Ng",
+   "kind": "video",
+   "region": "int",
+   "date": "2026-11-10",
+   "org": "AI In Context",
+   "title": "OpenAI Asked for Their Phones. A Week Later, They Were Gone.",
+   "url": "https://www.youtube.com/watch?v=o4QE4YFp2Ng",
+   "yt": "o4QE4YFp2Ng"
+  },
+  {
+   "id": "y-xFYUo0ZmK-A",
+   "kind": "video",
+   "region": "int",
+   "date": "2026-10-21",
+   "org": "AI In Context",
+   "title": "This might be the worst AI warning we get.",
+   "url": "https://www.youtube.com/watch?v=xFYUo0ZmK-A",
+   "yt": "xFYUo0ZmK-A"
   }
  ]
 };
